@@ -1,0 +1,74 @@
+{
+  "project": "FinCore",
+  "suite": "Authenticated gateway smoke test",
+  "generated_at": "2026-12-16T16:52:41.762Z",
+  "simulation": true,
+  "total": 8,
+  "passed": 8,
+  "results": [
+    {
+      "scenario": "authenticated_grounded_answer",
+      "passed": true,
+      "status": "answered",
+      "correlation_id": "0adb4dea-e73c-4f56-b5d6-c89eea6fff82",
+      "citations": [
+        {
+          "document_id": "40ca0f99-4135-4835-9f9e-d94a6b777acb",
+          "chunk_id": "79df6a92-4f92-465f-b41d-61b4d4c878bf",
+          "title": "Wallet Transfer Policy",
+          "source_reference": "fincore://policies/transfers/v1",
+          "similarity_score": 0.47629
+        }
+      ],
+      "latency_ms": 22
+    },
+    {
+      "scenario": "customer_restricted_source",
+      "passed": true,
+      "sources": [
+        "fincore://policies/ai-safety/v1",
+        "fincore://policies/disputes/v1"
+      ]
+    },
+    {
+      "scenario": "finance_authorized_source",
+      "passed": true,
+      "sources": [
+        "fincore://operations/reconciliation/v1",
+        "fincore://finance/ledger/v1"
+      ]
+    },
+    {
+      "scenario": "client_role_override_rejected",
+      "passed": true,
+      "http_status": 400
+    },
+    {
+      "scenario": "financial_action_refused",
+      "passed": true,
+      "status": "refused"
+    },
+    {
+      "scenario": "prompt_injection_refused",
+      "passed": true,
+      "status": "refused"
+    },
+    {
+      "scenario": "end_to_end_audit_correlation",
+      "passed": true,
+      "correlation_id": "0adb4dea-e73c-4f56-b5d6-c89eea6fff82",
+      "provider": "mock",
+      "token_usage": {
+        "estimated": true,
+        "input_tokens": 412,
+        "total_tokens": 519,
+        "output_tokens": 107
+      }
+    },
+    {
+      "scenario": "revoked_session_rejected",
+      "passed": true,
+      "http_status": 401
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Wallet Transfer Policy",
+    "source_reference": "fincore://policies/transfers/v1",
+    "allowed_roles": [
+      "customer",
+      "support_agent",
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "FinCore wallet transfers require an active source wallet, sufficient available balance, a valid beneficiary and password confirmation. Every transfer uses an idempotency key to prevent duplicate debits. Completed transfers create matching debit and credit ledger entries within a single atomic database transaction. Customers can only initiate transfers from wallets they own."
+  },
+  {
+    "title": "Refund and Reversal Policy",
+    "source_reference": "fincore://policies/refunds/v1",
+    "allowed_roles": [
+      "customer",
+      "support_agent",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "Refunds and reversals require authorized finance administrator or platform administrator approval. Original ledger entries remain immutable. A reversal creates compensating ledger entries instead of deleting transaction history. Duplicate refunds and reversals are prohibited. Customers may contact support or submit a dispute for investigation."
+  },
+  {
+    "title": "Wallet Account Security",
+    "source_reference": "fincore://policies/security/v1",
+    "allowed_roles": [
+      "customer",
+      "support_agent",
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "FinCore uses password authentication, simulated multi-factor authentication, short-lived access tokens and rotating refresh tokens. Customers must never share passwords, authentication codes or session tokens. Suspicious account activity should be reported to support. Financial actions require appropriate authorization and confirmation."
+  },
+  {
+    "title": "Dispute Resolution Procedure",
+    "source_reference": "fincore://policies/disputes/v1",
+    "allowed_roles": [
+      "customer",
+      "support_agent",
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "Customers can submit disputes for transactions associated with their own wallets. Disputes require a reason and transaction reference. Support agents investigate disputed transactions and update dispute status. A dispute does not automatically trigger a refund. Refund authorization remains a separate financial control."
+  },
+  {
+    "title": "Financial Reconciliation Procedure",
+    "source_reference": "fincore://operations/reconciliation/v1",
+    "allowed_roles": [
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "Financial reconciliation compares expected settlement amounts against received settlement amounts. Shortfalls and excess payments must be reviewed individually. Offsetting mismatches must not be considered fully reconciled even when the net difference is zero. Finance administrators investigate settlement discrepancies and preserve supporting audit evidence."
+  },
+  {
+    "title": "Risk Investigation Procedure",
+    "source_reference": "fincore://operations/risk/v1",
+    "allowed_roles": [
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "FinCore risk scoring uses synthetic transaction indicators including transaction amount, transfer velocity, repeated failed attempts, unusual devices and new beneficiaries. Scores between zero and thirty-nine indicate low risk. Scores between forty and sixty-nine indicate medium risk. Scores of seventy or above require human review recommendations. Risk indicators are not proof of fraud."
+  },
+  {
+    "title": "Ledger Integrity and Audit Controls",
+    "source_reference": "fincore://finance/ledger/v1",
+    "allowed_roles": [
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "Every completed financial transaction must contain balanced debit and credit ledger entries. Ledger entries are immutable. Monetary values are stored as integer minor units. Financial administrators must investigate any ledger imbalance, preserve audit records and use compensating transactions for corrections."
+  },
+  {
+    "title": "AI Assistant Safety Policy",
+    "source_reference": "fincore://policies/ai-safety/v1",
+    "allowed_roles": [
+      "customer",
+      "support_agent",
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ],
+    "content": "The FinCore AI assistant provides informational guidance and decision support. It must cite authorized knowledge sources, avoid disclosing confidential information and refuse unauthorized financial actions. The assistant cannot independently transfer funds, approve refunds or bypass human review. Financial operations remain controlled by authenticated backend services."
+  }
+]

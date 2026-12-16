@@ -1,0 +1,49 @@
+                                                          Table "public.agent_runs"
+     Column      |           Type           | Collation | Nullable |      Default      | Storage  | Compression | Stats target | Description 
+-----------------+--------------------------+-----------+----------+-------------------+----------+-------------+--------------+-------------
+ id              | uuid                     |           | not null | gen_random_uuid() | plain    |             |              | 
+ tenant_id       | uuid                     |           | not null |                   | plain    |             |              | 
+ user_id         | uuid                     |           | not null |                   | plain    |             |              | 
+ workflow        | character varying(100)   |           | not null |                   | extended |             |              | 
+ state           | character varying(40)    |           | not null |                   | extended |             |              | 
+ checkpoint      | jsonb                    |           | not null | '{}'::jsonb       | extended |             |              | 
+ step_count      | integer                  |           | not null | 0                 | plain    |             |              | 
+ idempotency_key | text                     |           | not null |                   | extended |             |              | 
+ created_at      | timestamp with time zone |           | not null | now()             | plain    |             |              | 
+ updated_at      | timestamp with time zone |           | not null | now()             | plain    |             |              | 
+Indexes:
+    "agent_runs_pkey" PRIMARY KEY, btree (id)
+    "agent_runs_tenant_id_user_id_idempotency_key_key" UNIQUE CONSTRAINT, btree (tenant_id, user_id, idempotency_key)
+    "agent_runs_tenant_state_idx" btree (tenant_id, state, created_at DESC)
+Check constraints:
+    "agent_runs_state_check" CHECK (state::text = ANY (ARRAY['created'::character varying, 'investigating'::character varying, 'awaiting_approval'::character varying, 'approved'::character varying, 'rejected'::character varying, 'completed'::character varying, 'failed'::character varying]::text[]))
+    "agent_runs_step_count_check" CHECK (step_count >= 0 AND step_count <= 10)
+Foreign-key constraints:
+    "agent_runs_tenant_id_fkey" FOREIGN KEY (tenant_id) REFERENCES tenants(id)
+    "agent_runs_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id)
+Referenced by:
+    TABLE "approvals" CONSTRAINT "approvals_agent_run_id_fkey" FOREIGN KEY (agent_run_id) REFERENCES agent_runs(id)
+Access method: heap
+
+                                                                Table "public.approvals"
+     Column      |           Type           | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description 
+-----------------+--------------------------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ id              | uuid                     |           | not null | gen_random_uuid()            | plain    |             |              | 
+ agent_run_id    | uuid                     |           | not null |                              | plain    |             |              | 
+ proposed_action | jsonb                    |           | not null |                              | extended |             |              | 
+ status          | character varying(20)    |           | not null | 'pending'::character varying | extended |             |              | 
+ reviewer_id     | uuid                     |           |          |                              | plain    |             |              | 
+ reviewed_at     | timestamp with time zone |           |          |                              | plain    |             |              | 
+ created_at      | timestamp with time zone |           | not null | now()                        | plain    |             |              | 
+Indexes:
+    "approvals_pkey" PRIMARY KEY, btree (id)
+    "approvals_one_per_run" UNIQUE, btree (agent_run_id)
+    "approvals_status_idx" btree (status, created_at DESC)
+Check constraints:
+    "approvals_reviewer_consistency" CHECK (status::text = 'pending'::text AND reviewer_id IS NULL AND reviewed_at IS NULL OR (status::text = ANY (ARRAY['approved'::character varying, 'rejected'::character varying]::text[])) AND reviewer_id IS NOT NULL AND reviewed_at IS NOT NULL)
+    "approvals_status_check" CHECK (status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying]::text[]))
+Foreign-key constraints:
+    "approvals_agent_run_id_fkey" FOREIGN KEY (agent_run_id) REFERENCES agent_runs(id)
+    "approvals_reviewer_id_fkey" FOREIGN KEY (reviewer_id) REFERENCES users(id)
+Access method: heap
+

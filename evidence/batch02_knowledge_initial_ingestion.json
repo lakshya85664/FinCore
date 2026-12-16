@@ -1,0 +1,86 @@
+{
+  "dataset": "financial_knowledge.json",
+  "provenance": "synthetic FinCore policy dataset",
+  "tenant_id": "e6be5c49-71ad-4355-a345-a9674078398d",
+  "total_documents": 8,
+  "total_chunks": 8,
+  "created": 8,
+  "updated": 0,
+  "duplicates": 0,
+  "embedding_version": "mock-hash-v1",
+  "simulation": true,
+  "documents": [
+    {
+      "title": "Wallet Transfer Policy",
+      "source_reference": "fincore://policies/transfers/v1",
+      "document_id": "40ca0f99-4135-4835-9f9e-d94a6b777acb",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "db745879789f068326e1e92f76a65b61c66031013ef3e19f9ff4ee6e0b45b2ae",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Refund and Reversal Policy",
+      "source_reference": "fincore://policies/refunds/v1",
+      "document_id": "dd79b649-7aec-4c97-a994-3c4df2b40b8a",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "32b9da02cadcf0173936fd4a9cc4a9db403065cc98f64cf3461991dab395d821",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Wallet Account Security",
+      "source_reference": "fincore://policies/security/v1",
+      "document_id": "09b4c7d1-8ef8-4839-a4c6-3e2f339d4a02",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "56e3275e6dda0df9725f42358bb7d94433c114c99a3930b0bcccd182e2ad5719",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Dispute Resolution Procedure",
+      "source_reference": "fincore://policies/disputes/v1",
+      "document_id": "b513d063-e2d6-46f6-868d-3c759dd14aef",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "3e3c9d711d7a4ef0e960e1044d92ef848e465af999134ca21d3d073a46cf66e4",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Financial Reconciliation Procedure",
+      "source_reference": "fincore://operations/reconciliation/v1",
+      "document_id": "7d7ce06e-8ff3-4778-b11f-100ab6430831",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "5c7a800bba3e2b290940e2a32e44890c73878efd3220812f267f15859db5a0df",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Risk Investigation Procedure",
+      "source_reference": "fincore://operations/risk/v1",
+      "document_id": "fe966c0c-6840-4842-ae04-8e4d9b18372c",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "1b3f94b79c628a3e9dd9fa26f966a769cc92bc6ecd8cb049d8462da6fc8adb26",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "Ledger Integrity and Audit Controls",
+      "source_reference": "fincore://finance/ledger/v1",
+      "document_id": "18bed8d3-afa6-4704-a362-5f8bef327186",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "8f2eb9246cba0d37c55bcd4de826a76ded0946856dcb74cead7d4548a4a3e741",
+      "embedding_version": "mock-hash-v1"
+    },
+    {
+      "title": "AI Assistant Safety Policy",
+      "source_reference": "fincore://policies/ai-safety/v1",
+      "document_id": "9f442665-6f01-486b-b030-4b5346ba0f8f",
+      "status": "created",
+      "chunk_count": 1,
+      "content_hash": "c65e966130d03c5cfe2f7b4fac0f861ebe771826c927c48ef75cc5788a232f67",
+      "embedding_version": "mock-hash-v1"
+    }
+  ]
+}

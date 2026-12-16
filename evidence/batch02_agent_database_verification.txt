@@ -1,0 +1,25 @@
+       state       | runs 
+-------------------+------
+ approved          |   12
+ awaiting_approval |   40
+ completed         |   20
+ failed            |    4
+ rejected          |    4
+(5 rows)
+
+  status  | approvals 
+----------+-----------
+ approved |        32
+ pending  |        40
+ rejected |         4
+(3 rows)
+
+ original_transaction_id | count 
+-------------------------+-------
+(0 rows)
+
+ ledger_difference_minor 
+-------------------------
+                       0
+(1 row)
+

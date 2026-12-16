@@ -1,0 +1,10 @@
+{
+  "benchmark": "decimal_fee_calculation",
+  "iterations": 10000,
+  "elapsed_seconds": 0.032406,
+  "operations_per_second": 308588.64,
+  "average_latency_ms": 0.003241,
+  "correctness_verified": true,
+  "rounding_policy": "ROUND_HALF_UP",
+  "simulation": true
+}

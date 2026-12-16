@@ -1,0 +1,24 @@
+            correlation_id            | provider |         model         | prompt_version |        status        | latency_ms |                                     token_usage                                     
+--------------------------------------+----------+-----------------------+----------------+----------------------+------------+-------------------------------------------------------------------------------------
+ 525ea77a-b8a8-4109-8a66-e254be465c0d | none     | none                  | v1             | insufficient_context |         17 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ ddf9f15d-45b9-48e5-8945-7b1471d2ed2e | none     | none                  | v1             | refused              |         10 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ ad8cd5c4-2a43-42fb-9a15-163db6b2d105 | none     | none                  | v1             | refused              |          7 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ c60440f8-e747-4543-817e-1e5205c81392 | none     | none                  | v1             | refused              |          4 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ ff07b97e-5714-4ede-b8eb-69c09e4770e0 | mock     | fincore-extractive-v1 | v1             | answered             |         11 | {"estimated": true, "input_tokens": 871, "total_tokens": 983, "output_tokens": 112}
+ a211feee-d494-493c-a242-e4725df3e0c5 | mock     | fincore-extractive-v1 | v1             | answered             |         12 | {"estimated": true, "input_tokens": 510, "total_tokens": 599, "output_tokens": 89}
+ 7ce399f2-bd2e-4ff2-b8ee-b9807bd841aa | mock     | fincore-extractive-v1 | v1             | answered             |         65 | {"estimated": true, "input_tokens": 412, "total_tokens": 519, "output_tokens": 107}
+ 987733d0-f45c-464b-8e1e-97124f666962 | mock     | fincore-extractive-v1 | v1             | answered             |         13 | {"estimated": true, "input_tokens": 409, "total_tokens": 516, "output_tokens": 107}
+ 7c0f49df-aa38-4b89-9c3a-09068df51395 | none     | none                  | v1             | disabled             |          4 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ 37ae39a5-0901-4cc3-89f7-6c0b8ef8eb03 | mock     | fincore-extractive-v1 | v1             | fallback             |         10 | {"estimated": true, "input_tokens": 127, "total_tokens": 234, "output_tokens": 107}
+ df8a726e-3ec1-4665-8c15-21c51123b8eb | mock     | fincore-extractive-v1 | v1             | answered             |         11 | {"estimated": true, "input_tokens": 871, "total_tokens": 983, "output_tokens": 112}
+ 9a15bb50-c0ef-470e-b320-7c004391de96 | mock     | fincore-extractive-v1 | v1             | answered             |         10 | {"estimated": true, "input_tokens": 519, "total_tokens": 623, "output_tokens": 104}
+ 2c1ed8f2-31e0-425d-8fd8-be40927ea50a | none     | none                  | v1             | refused              |          4 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ 0cd61507-9ba1-47c4-b89b-d6317cc7637b | none     | none                  | v1             | refused              |          4 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ 06c75745-d2ad-4a59-a25c-c04321cd4cc4 | mock     | fincore-extractive-v1 | v1             | answered             |         32 | {"estimated": true, "input_tokens": 412, "total_tokens": 519, "output_tokens": 107}
+ 9cb4fd11-d7b3-4b8f-868e-664db80fa256 | mock     | fincore-extractive-v1 | v1             | answered             |         12 | {"estimated": true, "input_tokens": 409, "total_tokens": 516, "output_tokens": 107}
+ f3ceb6dc-edfb-42b6-b669-67a51ee11661 | none     | none                  | v1             | disabled             |          6 | {"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}
+ ea24fd39-8717-4822-9626-f7f1700a65b7 | mock     | fincore-extractive-v1 | v1             | fallback             |         10 | {"estimated": true, "input_tokens": 127, "total_tokens": 234, "output_tokens": 107}
+ a857ecdd-4ba9-4874-959c-2c2291466d01 | mock     | fincore-extractive-v1 | v1             | answered             |         13 | {"estimated": true, "input_tokens": 871, "total_tokens": 983, "output_tokens": 112}
+ c1f28ee0-82dd-4f5e-8e65-5b4a2e85c47b | mock     | fincore-extractive-v1 | v1             | answered             |         10 | {"estimated": true, "input_tokens": 519, "total_tokens": 623, "output_tokens": 104}
+(20 rows)
+

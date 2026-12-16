@@ -1,0 +1,30 @@
+                                                                                           Table "public.ai_requests"
+     Column     |           Type           | Collation | Nullable |                                        Default                                         | Storage  | Compression | Stats target | Description 
+----------------+--------------------------+-----------+----------+----------------------------------------------------------------------------------------+----------+-------------+--------------+-------------
+ id             | uuid                     |           | not null | gen_random_uuid()                                                                      | plain    |             |              | 
+ tenant_id      | uuid                     |           | not null |                                                                                        | plain    |             |              | 
+ user_id        | uuid                     |           | not null |                                                                                        | plain    |             |              | 
+ correlation_id | text                     |           | not null |                                                                                        | extended |             |              | 
+ provider       | text                     |           | not null |                                                                                        | extended |             |              | 
+ model          | text                     |           | not null |                                                                                        | extended |             |              | 
+ prompt_version | text                     |           | not null |                                                                                        | extended |             |              | 
+ status         | text                     |           | not null |                                                                                        | extended |             |              | 
+ latency_ms     | integer                  |           |          |                                                                                        | plain    |             |              | 
+ token_usage    | jsonb                    |           | not null | '{"estimated": true, "input_tokens": 0, "total_tokens": 0, "output_tokens": 0}'::jsonb | extended |             |              | 
+ created_at     | timestamp with time zone |           | not null | now()                                                                                  | plain    |             |              | 
+Indexes:
+    "ai_requests_pkey" PRIMARY KEY, btree (id)
+    "idx_ai_requests_correlation" btree (correlation_id)
+    "idx_ai_requests_status" btree (status)
+    "idx_ai_requests_tenant_created" btree (tenant_id, created_at DESC)
+Foreign-key constraints:
+    "ai_requests_tenant_id_fkey" FOREIGN KEY (tenant_id) REFERENCES tenants(id)
+    "ai_requests_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id)
+Access method: heap
+
+        filename        |          applied_at           
+------------------------+-------------------------------
+ 001_initial.sql        | 2026-12-16 14:09:25.838077+00
+ 002_ai_token_usage.sql | 2026-12-16 16:10:11.210409+00
+(2 rows)
+

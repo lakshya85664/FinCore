@@ -8,6 +8,8 @@ import { pool } from "./config/db";
 import { authRouter } from "./modules/auth";
 import { financeRouter } from "./modules/finance";
 import { asyncHandler, errorHandler } from "./utils/errors";
+import { assistantRouter } from "./modules/assistant";
+import { agentsRouter } from "./modules/agents";
 
 export const app = express();
 
@@ -78,6 +80,8 @@ app.get("/ready", asyncHandler(async (_req, res) => {
 }));
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1", assistantRouter);
+app.use("/api/v1", agentsRouter);
 app.use("/api/v1", financeRouter);
 
 app.use((_req, res) => {

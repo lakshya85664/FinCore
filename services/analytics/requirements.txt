@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pydantic>=2,<3
+pydantic-settings
+python-dotenv
+httpx
+psycopg[binary,pool]
+pgvector
+numpy
+redis
+tenacity
+pytest
+pytest-asyncio
+pytest-cov

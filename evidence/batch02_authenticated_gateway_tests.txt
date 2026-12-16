@@ -1,0 +1,15 @@
+◇ injected env (46) from ..\..\.env
+PASS: authenticated_grounded_answer
+PASS: customer_restricted_source
+PASS: finance_authorized_source
+PASS: client_role_override_rejected
+PASS: financial_action_refused
+PASS: prompt_injection_refused
+PASS: end_to_end_audit_correlation
+PASS: revoked_session_rejected
+
+============================================================
+AUTHENTICATED GATEWAY SUMMARY
+Passed: 8/8
+Evidence: E:\Tayana_Major_Projects\FinCore\evidence\batch02_authenticated_gateway.json
+============================================================

@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- E:\Tayana_Major_Projects\FinCore\services\analytics\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Tayana_Major_Projects\FinCore\services\analytics
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 36 items
+
+tests/test_analytics_api.py::test_health PASSED                          [  2%]
+tests/test_analytics_api.py::test_database_readiness PASSED              [  5%]
+tests/test_analytics_api.py::test_missing_internal_token PASSED          [  8%]
+tests/test_analytics_api.py::test_invalid_internal_token PASSED          [ 11%]
+tests/test_analytics_api.py::test_fee_endpoint PASSED                    [ 13%]
+tests/test_analytics_api.py::test_risk_endpoint PASSED                   [ 16%]
+tests/test_analytics_api.py::test_invalid_input PASSED                   [ 19%]
+tests/test_analytics_api.py::test_openapi_schema PASSED                  [ 22%]
+tests/test_calculations.py::test_round_half_up PASSED                    [ 25%]
+tests/test_calculations.py::test_round_below_half PASSED                 [ 27%]
+tests/test_calculations.py::test_percentage_fee PASSED                   [ 30%]
+tests/test_calculations.py::test_fixed_fee PASSED                        [ 33%]
+tests/test_calculations.py::test_minimum_fee PASSED                      [ 36%]
+tests/test_calculations.py::test_maximum_fee PASSED                      [ 38%]
+tests/test_calculations.py::test_invalid_fee_limits PASSED               [ 41%]
+tests/test_calculations.py::test_annual_interest PASSED                  [ 44%]
+tests/test_calculations.py::test_zero_day_interest PASSED                [ 47%]
+tests/test_calculations.py::test_statement_calculation PASSED            [ 50%]
+tests/test_calculations.py::test_empty_statement PASSED                  [ 52%]
+tests/test_calculations.py::test_reconciliation_matched PASSED           [ 55%]
+tests/test_calculations.py::test_reconciliation_mismatch PASSED          [ 58%]
+tests/test_calculations.py::test_offsetting_mismatches_are_not_reconciled PASSED [ 61%]
+tests/test_calculations.py::test_duplicate_reconciliation_reference PASSED [ 63%]
+tests/test_calculations.py::test_negative_amount_rejected PASSED         [ 66%]
+tests/test_risk.py::test_low_risk_transaction PASSED                     [ 69%]
+tests/test_risk.py::test_high_value_transaction PASSED                   [ 72%]
+tests/test_risk.py::test_velocity_risk PASSED                            [ 75%]
+tests/test_risk.py::test_failed_attempts PASSED                          [ 77%]
+tests/test_risk.py::test_new_beneficiary PASSED                          [ 80%]
+tests/test_risk.py::test_unusual_device PASSED                           [ 83%]
+tests/test_risk.py::test_unusual_amount PASSED                           [ 86%]
+tests/test_risk.py::test_new_account PASSED                              [ 88%]
+tests/test_risk.py::test_high_risk_requires_human_review PASSED          [ 91%]
+tests/test_risk.py::test_score_is_capped PASSED                          [ 94%]
+tests/test_risk.py::test_decision_support_disclaimer PASSED              [ 97%]
+tests/test_risk.py::test_invalid_transaction_amount PASSED               [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Tayana_Major_Projects\FinCore\services\analytics\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.9-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+app\__init__.py                    0      0   100%
+app\agents\__init__.py             0      0   100%
+app\core\__init__.py               0      0   100%
+app\core\config.py                41      4    90%   50, 59-62
+app\core\database.py              28      3    89%   41, 55-56
+app\core\security.py               8      0   100%
+app\main.py                       22      0   100%
+app\models\__init__.py             0      0   100%
+app\models\finance.py             42      0   100%
+app\models\risk.py                18      0   100%
+app\routers\__init__.py            0      0   100%
+app\routers\analytics.py          28      8    71%   39-40, 48, 53, 58-62
+app\services\__init__.py           0      0   100%
+app\services\calculations.py      36      0   100%
+app\services\risk.py              35      0   100%
+------------------------------------------------------------
+TOTAL                            258     15    94%
+======================== 36 passed, 1 warning in 2.26s ========================

@@ -1,0 +1,32 @@
+
+> fincore-api@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Tayana_Major_Projects/FinCore/services/api[39m
+
+[90mstderr[2m | tests/finance.test.ts
+[22m[39m◇ injected env (45) from ..\..\.env
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mreturns healthy status
+[22m[39m{"level":"info","requestId":"ea88cb1d-4f5c-48bf-a8f6-8eba7ad045c9","method":"GET","path":"/health","status":200,"latencyMs":4}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mverifies database readiness
+[22m[39m{"level":"info","requestId":"86afba67-e67e-4f45-bd69-401478880a00","method":"GET","path":"/ready","status":200,"latencyMs":2}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects unauthenticated wallet access
+[22m[39m{"level":"info","requestId":"9dfc4178-3fc8-4739-8972-418d875d7e2b","method":"GET","path":"/api/v1/wallets","status":401,"latencyMs":1}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects invalid JWT
+[22m[39m{"level":"info","requestId":"51407137-de62-43d0-ba5a-a3d0c0d5f7ca","method":"GET","path":"/api/v1/wallets","status":401,"latencyMs":1}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects invalid registration input
+[22m[39m{"level":"info","requestId":"e4dc809e-2ec4-45f6-bb20-9c2a1b9bd75b","method":"POST","path":"/api/v1/auth/register","status":400,"latencyMs":12}
+
+ [32m✓[39m tests/finance.test.ts [2m([22m[2m17 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 21:48:34
+[2m   Duration [22m 1.01s[2m (import 65%, tests 28%, transform 7%, worker 1%)[22m
+
