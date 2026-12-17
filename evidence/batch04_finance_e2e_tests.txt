@@ -1,0 +1,30 @@
+
+> fincore-web@1.0.0 test:e2e
+> playwright test
+
+
+Running 21 tests using 2 workers
+
+  ✓   1 [chromium] › tests\e2e\auth.spec.ts:20:1 › login displays credential fields (1.8s)
+  ✓   2 [chromium] › tests\e2e\auth.spec.ts:3:1 › landing page opens login (2.1s)
+  ✓   3 [chromium] › tests\e2e\auth.spec.ts:32:1 › registration displays required fields (1.2s)
+  ✓   5 [chromium] › tests\e2e\auth.spec.ts:52:1 › session refresh rejects missing cookies (83ms)
+  ✓   6 [chromium] › tests\e2e\auth.spec.ts:67:1 › session bridge rejects cross-origin requests (69ms)
+  ✓   7 [chromium] › tests\e2e\auth.spec.ts:82:1 › session bridge rejects malformed MFA input (56ms)
+  ✓   8 [chromium] › tests\e2e\auth.spec.ts:102:1 › session bridge rejects unknown operations (56ms)
+  ✓   4 [chromium] › tests\e2e\auth.spec.ts:44:1 › anonymous dashboard access redirects to login (1.4s)
+  ✓   9 [chromium] › tests\e2e\finance.spec.ts:12:3 › anonymous access to /wallets redirects to login (1.3s)
+  ✓  10 [chromium] › tests\e2e\finance.spec.ts:12:3 › anonymous access to /beneficiaries redirects to login (1.2s)
+  ✓  11 [chromium] › tests\e2e\finance.spec.ts:12:3 › anonymous access to /transfers redirects to login (1.1s)
+  ✓  13 [chromium] › tests\e2e\finance.spec.ts:31:3 › /api/v1/wallets requires authentication (67ms)
+  ✓  14 [chromium] › tests\e2e\finance.spec.ts:31:3 › /api/v1/beneficiaries requires authentication (26ms)
+  ✓  15 [chromium] › tests\e2e\finance.spec.ts:31:3 › /api/v1/transactions requires authentication (21ms)
+  ✓  16 [chromium] › tests\e2e\finance.spec.ts:50:1 › unauthenticated wallet creation is rejected (23ms)
+  ✓  17 [chromium] › tests\e2e\finance.spec.ts:66:1 › unauthenticated beneficiary creation is rejected (28ms)
+  ✓  18 [chromium] › tests\e2e\finance.spec.ts:84:1 › unauthenticated fund transfer is rejected (25ms)
+  ✓  12 [chromium] › tests\e2e\finance.spec.ts:12:3 › anonymous access to /transactions redirects to login (1.1s)
+  ✓  20 [chromium] › tests\e2e\foundation.spec.ts:22:1 › protected wallet API requires authentication (45ms)
+  ✓  21 [chromium] › tests\e2e\foundation.spec.ts:32:1 › protected notification API requires authentication (23ms)
+  ✓  19 [chromium] › tests\e2e\foundation.spec.ts:6:1 › FinCore frontend loads successfully (732ms)
+
+  21 passed (8.1s)

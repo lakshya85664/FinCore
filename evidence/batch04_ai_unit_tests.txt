@@ -1,0 +1,95 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Tayana_Major_Projects/FinCore/apps/web[39m
+
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22maccepts a valid financial question[32m 2[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mtrims surrounding whitespace[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects an invalid short question: [32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects an invalid short question:   [32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects an invalid short question: ab[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22maccepts the maximum question length[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects oversized questions[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects client-supplied role overrides[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant question validation[2m > [22mrejects client-supplied tenant overrides[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22maccepts a complete grounded response[32m 2[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22msupports assistant status answered[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22msupports assistant status insufficient_context[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22msupports assistant status refused[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22msupports assistant status fallback[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22msupports assistant status disabled[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects unknown response statuses[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects invalid correlation identifiers[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects empty answers[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects oversized answers[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects negative response latency[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22mrejects more than five citations[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22maccepts a refusal without citations[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant response validation[2m > [22maccepts fallback metadata[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant metadata[2m > [22maccepts valid citation metadata[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant metadata[2m > [22mrejects malformed citation identifiers[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant metadata[2m > [22maccepts estimated token usage[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant metadata[2m > [22mrejects negative token counts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAssistant metadata[2m > [22mrejects fractional token counts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts a valid investigation request[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects malformed transaction identifiers[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects invalid execution budget 0[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects invalid execution budget -1[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects invalid execution budget 11[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects invalid execution budget 1.5[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts execution budget boundary 1[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts execution budget boundary 10[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects injected workflow state[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts an approval decision[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts a rejection decision[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects unsupported review decisions[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrequires a review confirmation password[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22maccepts a valid execution confirmation[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects execution without confirmation[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects injected execution amounts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrequires human approval in proposed actions[32m 1[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrejects nonpositive refund amounts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent input validation[2m > [22mrequires approval in refund evaluations[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22maccepts a pending approval workflow[32m 2[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22maccepts an approved workflow[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22maccepts a completed refund workflow[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22mrejects unsupported workflow types[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22mrejects invalid step counts[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state created[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state investigating[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state awaiting_approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state approved[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state rejected[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state completed[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports workflow state failed[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports registered tool inspect_transaction[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports registered tool evaluate_refund[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22msupports registered tool execute_refund[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent workflow contracts[2m > [22mrejects unregistered financial tools[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mauthorizes reviewer role finance_admin[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mauthorizes reviewer role platform_admin[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mdenies reviewer role customer[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mdenies reviewer role support_agent[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mdenies reviewer role operations_analyst[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mallows independent finance administrator approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mallows independent platform administrator approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mprevents customer approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mprevents self-approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mprevents repeated approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mFinancial reviewer permissions[2m > [22mprevents approval without an approval record[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mallows execution by the approving reviewer[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents execution before human approval[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents execution by a different reviewer[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents customer execution[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents execution by the workflow owner[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents repeated execution after completion[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents execution of rejected workflows[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent execution authorization[2m > [22mprevents execution without an approval record[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent checkpoint recovery permissions[2m > [22mallows the owner to resume a created workflow[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent checkpoint recovery permissions[2m > [22mprevents another user from resuming a workflow[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent checkpoint recovery permissions[2m > [22mprevents resuming a completed workflow[32m 0[2mms[22m[39m
+ [32m✓[39m tests/unit/ai.test.ts[2m > [22mAgent checkpoint recovery permissions[2m > [22mprevents resuming a workflow awaiting approval[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m86 passed[39m[22m[90m (86)[39m
+[2m   Start at [22m 16:44:18
+[2m   Duration [22m 1.95s[2m (environment 69%, setup 21%, import 7%, tests 1%, transform 1%, worker 1%)[22m
+

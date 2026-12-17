@@ -1,0 +1,13 @@
+
+Running 8 tests using 2 workers
+
+  ✓  2 [chromium] › tests\e2e\ai.spec.ts:21:3 › AI workspace access protection › anonymous agent access redirects to login (2.2s)
+  ✓  1 [chromium] › tests\e2e\ai.spec.ts:11:3 › AI workspace access protection › anonymous assistant access redirects to login (2.2s)
+  ✓  3 [chromium] › tests\e2e\ai.spec.ts:33:3 › AI API authentication protection › anonymous assistant request is rejected (90ms)
+  ✓  4 [chromium] › tests\e2e\ai.spec.ts:48:3 › AI API authentication protection › anonymous agent creation is rejected (89ms)
+  ✓  6 [chromium] › tests\e2e\ai.spec.ts:77:3 › AI API authentication protection › anonymous workflow recovery is rejected (26ms)
+  ✓  5 [chromium] › tests\e2e\ai.spec.ts:67:3 › AI API authentication protection › anonymous workflow retrieval is rejected (30ms)
+  ✓  7 [chromium] › tests\e2e\ai.spec.ts:87:3 › AI API authentication protection › anonymous approval is rejected (21ms)
+  ✓  8 [chromium] › tests\e2e\ai.spec.ts:103:3 › AI API authentication protection › anonymous refund execution is rejected (22ms)
+
+  8 passed (3.5s)

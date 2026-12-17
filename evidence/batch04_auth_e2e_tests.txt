@@ -1,0 +1,20 @@
+
+> fincore-web@1.0.0 test:e2e
+> playwright test
+
+
+Running 11 tests using 8 workers
+
+  ✓   3 [chromium] › tests\e2e\auth.spec.ts:52:1 › session refresh rejects missing cookies (154ms)
+  ✓   6 [chromium] › tests\e2e\auth.spec.ts:67:1 › session bridge rejects cross-origin requests (220ms)
+  ✓   7 [chromium] › tests\e2e\auth.spec.ts:102:1 › session bridge rejects unknown operations (202ms)
+  ✓   8 [chromium] › tests\e2e\auth.spec.ts:82:1 › session bridge rejects malformed MFA input (209ms)
+  ✓  11 [chromium] › tests\e2e\foundation.spec.ts:32:1 › protected notification API requires authentication (98ms)
+  ✓  10 [chromium] › tests\e2e\foundation.spec.ts:22:1 › protected wallet API requires authentication (111ms)
+  ✓   9 [chromium] › tests\e2e\foundation.spec.ts:6:1 › FinCore frontend loads successfully (4.2s)
+  ✓   1 [chromium] › tests\e2e\auth.spec.ts:20:1 › login displays credential fields (4.8s)
+  ✓   2 [chromium] › tests\e2e\auth.spec.ts:3:1 › landing page opens login (6.4s)
+  ✓   5 [chromium] › tests\e2e\auth.spec.ts:44:1 › anonymous dashboard access redirects to login (6.5s)
+  ✓   4 [chromium] › tests\e2e\auth.spec.ts:32:1 › registration displays required fields (6.6s)
+
+  11 passed (11.7s)

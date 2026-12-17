@@ -1,0 +1,36 @@
+
+> fincore-web@1.0.0 build
+> next build
+
+▲ Next.js 16.5.2 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 138ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.5s
+  Running TypeScript ...
+  Finished TypeScript in 5.8s ...
+  Collecting page data using 13 workers ...
+  Generating static pages using 13 workers (0/11) ...
+  Generating static pages using 13 workers (2/11) 
+  Generating static pages using 13 workers (5/11) 
+  Generating static pages using 13 workers (8/11) 
+✓ Generating static pages using 13 workers (11/11) in 395ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/session/[action]
+├ ○ /beneficiaries
+├ ○ /dashboard
+├ ○ /login
+├ ○ /register
+├ ○ /transactions
+├ ○ /transfers
+└ ○ /wallets
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,16 @@
+
+Running 11 tests using 2 workers
+
+  ✓   2 [chromium] › tests\e2e\operations.spec.ts:12:3 › anonymous access to /reconciliation redirects to login (2.5s)
+  ✓   1 [chromium] › tests\e2e\operations.spec.ts:12:3 › anonymous access to /operations redirects to login (2.5s)
+  ✓   4 [chromium] › tests\e2e\operations.spec.ts:12:3 › anonymous access to /audit redirects to login (1.3s)
+  ✓   3 [chromium] › tests\e2e\operations.spec.ts:12:3 › anonymous access to /support redirects to login (1.3s)
+  ✓   5 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/operations/summary (51ms)
+  ✓   6 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/operations/notification-summary (28ms)
+  ✓   7 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/operations/payment-reconciliation (21ms)
+  ✓   9 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/disputes (13ms)
+  ✓   8 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/operations/payment-reconciliation/ffed4efc-cf92-4889-9050-3e7f17bb246f/findings (15ms)
+  ✓  10 [chromium] › tests\e2e\operations.spec.ts:33:3 › anonymous API access is rejected: /api/v1/operations/audit (14ms)
+  ✓  11 [chromium] › tests\e2e\operations.spec.ts:42:1 › anonymous dispute mutation is rejected (16ms)
+
+  11 passed (5.1s)

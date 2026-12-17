@@ -1,0 +1,12 @@
+
+> fincore-web@1.0.0 test:e2e
+> playwright test
+
+
+Running 3 tests using 3 workers
+
+  ✓  1 [chromium] › tests\e2e\foundation.spec.ts:22:1 › protected wallet API requires authentication (188ms)
+  ✓  2 [chromium] › tests\e2e\foundation.spec.ts:32:1 › protected notification API requires authentication (103ms)
+  ✓  3 [chromium] › tests\e2e\foundation.spec.ts:6:1 › FinCore frontend loads successfully (1.5s)
+
+  3 passed (3.4s)

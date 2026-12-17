@@ -1,0 +1,6 @@
+  status   | reconciliation_status | count 
+-----------+-----------------------+-------
+ completed | matched               |     7
+ failed    | mismatch              |     5
+(2 rows)
+

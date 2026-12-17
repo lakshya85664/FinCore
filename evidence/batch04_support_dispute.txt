@@ -1,0 +1,5 @@
+                  id                  |    status     |                                         resolution                                          
+--------------------------------------+---------------+---------------------------------------------------------------------------------------------
+ ffed4efc-cf92-4889-9050-3e7f17bb246f | investigating | Original transfer and refund ledger entries verified. Customer case is under investigation.
+(1 row)
+

@@ -1,0 +1,118 @@
+
+> fincore-web@1.0.0 build
+> next build
+
+▲ Next.js 16.5.2 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 146ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1241ms
+  Running TypeScript ...
+
+<--- Last few GCs --->
+
+[26740:000001851B71C000]     2235 ms: Scavenge (interleaved) 167.4 (233.1) -> 147.2 (253.6) MB, pooled: 0 MB, 32.38 / 0.53 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+[26740:000001851B71C000]     2489 ms: Scavenge (interleaved) 189.5 (254.6) -> 175.3 (278.3) MB, pooled: 0 MB, 62.22 / 0.03 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+
+
+<--- Last few GCs --->
+
+[26740:000001851B71C000]     2235 ms: Scavenge (interleaved) 167.4 (233.1) -> 147.2 (253.6) MB, pooled: 0 MB, 32.38 / 0.53 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+[26740:000001851B71C000]     2489 ms: Scavenge (interleaved) 189.5 (254.6) -> 175.3 (278.3) MB, pooled: 0 MB, 62.22 / 0.03 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+
+
+<--- Last few GCs --->
+
+[26740:000001851B71C000]     2235 ms: Scavenge (interleaved) 167.4 (233.1) -> 147.2 (253.6) MB, pooled: 0 MB, 32.38 / 0.53 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+[26740:000001851B71C000]     2489 ms: Scavenge (interleaved) 189.5 (254.6) -> 175.3 (278.3) MB, pooled: 0 MB, 62.22 / 0.03 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+
+
+<--- Last few GCs --->
+
+[26740:000001851B71C000]     2235 ms: Scavenge (interleaved) 167.4 (233.1) -> 147.2 (253.6) MB, pooled: 0 MB, 32.38 / 0.53 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+[26740:000001851B71C000]     2489 ms: Scavenge (interleaved) 189.5 (254.6) -> 175.3 (278.3) MB, pooled: 0 MB, 62.22 / 0.03 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+----- Native stack trace -----
+
+----- Native stack trace -----
+
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+
+<--- Last few GCs --->
+
+[26740:000001851B71C000]     2235 ms: Scavenge (interleaved) 167.4 (233.1) -> 147.2 (253.6) MB, pooled: 0 MB, 32.38 / 0.53 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+[26740:000001851B71C000]     2489 ms: Scavenge (interleaved) 189.5 (254.6) -> 175.3 (278.3) MB, pooled: 0 MB, 62.22 / 0.03 ms  (average mu = 0.994, current mu = 0.994) allocation failure; 
+
+FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF77B63BAA6 
+ 1: 00007FF77B63BAA6 
+ 2: 00007FF77B63BE99 
+ 3: 00007FF77AA9201C 
+ 4: 00007FF77AA91FB5 
+ 2: 00007FF77B63BE99 
+ 1: 00007FF77B63BAA6 
+ 3: 00007FF77AA9201C 
+ 5: 00007FF77A4105A7 
+ 4: 00007FF77AA91FB5 
+ 6: 00007FF77A0E0F0A 
+ 5: 00007FF77A4105A7 
+ 1: 00007FF77B63BAA6 
+ 2: 00007FF77B63BE99 
+ 6: 00007FF77A0E0F0A 
+ 3: 00007FF77AA9201C 
+ 2: 00007FF77B63BE99 
+ 4: 00007FF77AA91FB5 
+ 7: 00007FF7799315FE 
+ 5: 00007FF77A4105A7 
+ 8: 00007FF77993135A 
+ 6: 00007FF77A0E0F0A 
+ 9: 00007FF779930E7C 
+ 7: 00007FF7799315FE 
+10: 00007FF77984D20A 
+ 3: 00007FF77AA9201C 
+11: 00007FF779A70E50 
+ 8: 00007FF77993135A 
+12: 00007FF779C509B4 
+ 9: 00007FF779930E7C 
+13: 00007FF77A3B80B3 
+10: 00007FF77984D20A 
+14: 00007FFFE9D5DDA7 
+11: 00007FF779A70E50 
+15: 00007FFFEAF39C6C 
+12: 00007FF779C509B4 
+ 4: 00007FF77AA91FB5 
+ 5: 00007FF77A4105A7 
+ 6: 00007FF77A0E0F0A 
+ 7: 00007FF7799315FE 
+ 7: 00007FF7799315FE 
+13: 00007FF77A3B80B3 
+14: 00007FFFE9D5DDA7 
+15: 00007FFFEAF39C6C 
+ 8: 00007FF77993135A 
+ 9: 00007FF779930E7C 
+10: 00007FF77984D20A 
+11: 00007FF779A70E50 
+12: 00007FF779C509B4 
+13: 00007FF77A3B80B3 
+14: 00007FFFE9D5DDA7 
+15: 00007FFFEAF39C6C 
+ 8: 00007FF77993135A 
+ 9: 00007FF779930E7C 
+10: 00007FF77984D20A 
+11: 00007FF779A70E50 
+12: 00007FF779C509B4 
+13: 00007FF77A3B80B3 
+14: 00007FFFE9D5DDA7 
+15: 00007FFFEAF39C6C 
+Failed to type check.
+

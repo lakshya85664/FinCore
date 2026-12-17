@@ -1,0 +1,73 @@
+{
+  "project": "FinCore",
+  "batch": "Batch 04",
+  "stage": "Stage 4.4 - Customer Services",
+  "verification_date": "2026-12-17",
+  "environment": "development",
+  "simulation_mode": true,
+  "test_account": "alice@fincore.test",
+  "payment": {
+    "payment_id": "30cadd24-c5df-4f6a-9e32-75b79a9f0303",
+    "provider": "mock",
+    "currency": "INR",
+    "amount_minor": 50000,
+    "webhook_accepted": true,
+    "final_status": "succeeded",
+    "settlement_verified": true,
+    "repeated_simulation_blocked": true,
+    "additional_event_sent_on_repeat": false,
+    "funding_transaction_id": "82d7fd8f-4c77-4ad4-b7fa-cc88460fe54a"
+  },
+  "wallet_verification": {
+    "primary_wallet_before_minor": 490000,
+    "primary_wallet_after_minor": 540000,
+    "secondary_wallet_before_minor": 10000,
+    "secondary_wallet_after_minor": 10000,
+    "total_before_minor": 500000,
+    "total_after_minor": 550000,
+    "expected_increase_minor": 50000,
+    "actual_increase_minor": 50000,
+    "unexpected_difference_minor": 0,
+    "verified": true
+  },
+  "statement_verification": {
+    "initial_funding_minor": 500000,
+    "transfer_debit_minor": 10000,
+    "payment_credit_minor": 50000,
+    "expected_balance_minor": 540000,
+    "actual_balance_minor": 540000,
+    "ledger_entries_visible": true,
+    "csv_export_user_confirmed": true,
+    "verified": true
+  },
+  "dispute_verification": {
+    "transaction_id": "7b93e226-93bc-4f53-8c3a-d78002219278",
+    "submission_successful": true,
+    "status": "open",
+    "resolution": "Awaiting review",
+    "verified": true
+  },
+  "notification_verification": {
+    "event": "Payment Succeeded",
+    "channel": "email",
+    "status": "sent",
+    "delivery_mode": "mock",
+    "payment_reference_matched": true,
+    "observed_delivery_delay_seconds": 2,
+    "verified": true
+  },
+  "infrastructure": {
+    "postgresql": "healthy",
+    "redis": "healthy",
+    "payment_worker": "processing verified",
+    "notification_worker": "delivery verified"
+  },
+  "limitations": [
+    "Payment processing uses a mock provider.",
+    "Notification delivery is simulated.",
+    "Repeated simulation exits before sending another webhook.",
+    "Webhook replay protection is covered separately by backend tests.",
+    "CSV export completion was confirmed by the user."
+  ],
+  "overall_manual_verification": "passed"
+}

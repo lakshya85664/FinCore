@@ -1,0 +1,5 @@
+     action      | resource_type |             resource_id              |          metadata           |          created_at          
+-----------------+---------------+--------------------------------------+-----------------------------+------------------------------
+ DISPUTE_UPDATED | dispute       | ffed4efc-cf92-4889-9050-3e7f17bb246f | {"status": "investigating"} | 2026-12-17 11:34:18.11294+00
+(1 row)
+
