@@ -1,0 +1,22 @@
+origin	https://github.com/lakshya85664/FinCore.git (fetch)
+origin	https://github.com/lakshya85664/FinCore.git (push)
+* main 994bc8f [origin/main] fix: scope Gitleaks exclusions to verified historical false positives
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	evidence/batch05_github_integration.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+994bc8f fix: scope Gitleaks exclusions to verified historical false positives
+667ad63 test: verify repository secret scanning and document finding resolution
+72079d5 fix: provide isolated synthetic configuration for analytics CI smoke test
+ec91f0c feat: implement CI regression AI quality gates and container security scanning
+078948b feat: implement secure Nginx gateway routing and internal host-port isolation
+684737d feat: containerize FinCore services and workers with non-root runtime images
+a44b72f feat: harden authentication validation session security and error handling
+aac7a9d feat: integrate FinCore frontend financial workspaces AI assistant and administration
+18acadf feat: implement asynchronous payments settlements notifications and reconciliation
+b983418 feat: implement financial analytics secure RAG AI assistant and supervised agent workflows
+4135be6 feat: implement FinCore financial database authentication and atomic ledger
