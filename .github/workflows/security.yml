@@ -1,0 +1,48 @@
+
+name: FinCore Security
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Repository secret scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare evidence directory
+        run: mkdir -p security-evidence
+
+      - name: Scan Git history
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/repo" \
+            ghcr.io/gitleaks/gitleaks:v8.24.3 \
+            git /repo \
+            --redact \
+            --report-format json \
+            --report-path /repo/security-evidence/gitleaks.json
+
+      - name: Upload security evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fincore-secret-scan
+          path: security-evidence/
+          retention-days: 14
+          if-no-files-found: warn

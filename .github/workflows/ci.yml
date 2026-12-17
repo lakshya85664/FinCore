@@ -1,0 +1,244 @@
+
+name: FinCore CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fincore-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Full-stack regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    env:
+      CI: "true"
+      CI_POSTGRES_PASSWORD: fincore_ci_disposable_password
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: fincore
+          POSTGRES_PASSWORD: fincore_ci_disposable_password
+          POSTGRES_DB: fincore
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U fincore -d fincore"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            services/api/package-lock.json
+            apps/web/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            services/analytics/requirements-lock.txt
+
+      - name: Prepare CI environment
+        run: |
+          mkdir -p ci-evidence
+          python infrastructure/scripts/prepare_ci_env.py
+
+      - name: Install API dependencies
+        working-directory: services/api
+        run: npm ci
+
+      - name: Install Python dependencies
+        working-directory: services/analytics
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip check
+
+      - name: Install frontend dependencies
+        working-directory: apps/web
+        run: npm ci
+
+      - name: Apply database migrations
+        working-directory: services/api
+        run: |
+          set -o pipefail
+          npm run migrate 2>&1 | tee ../../ci-evidence/migrations.txt
+
+      - name: Seed demonstration database
+        working-directory: services/api
+        run: npm run seed > /tmp/fincore-seed.log 2>&1
+
+      - name: Ingest financial knowledge
+        working-directory: services/analytics
+        run: |
+          set -o pipefail
+          python -m scripts.ingest_knowledge \
+            2>&1 | tee ../../ci-evidence/knowledge-ingestion.txt
+
+      - name: Build Express API
+        working-directory: services/api
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee ../../ci-evidence/api-build.txt
+
+      - name: Start analytics service
+        working-directory: services/analytics
+        run: |
+          python run_server.py > /tmp/fincore-analytics.log 2>&1 &
+
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8100/ready; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Analytics readiness failed."
+          exit 1
+
+      - name: Run API regression tests
+        working-directory: services/api
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee ../../ci-evidence/api-tests.txt
+
+      - name: Run Python regression tests
+        working-directory: services/analytics
+        run: |
+          set -o pipefail
+          python -m pytest -q \
+            --cov=app \
+            --cov-report=term-missing \
+            --cov-report=xml:../../ci-evidence/python-coverage.xml \
+            2>&1 | tee ../../ci-evidence/python-tests.txt
+
+      - name: Start Express API
+        working-directory: services/api
+        run: |
+          node dist/server.js > /tmp/fincore-api.log 2>&1 &
+
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4100/ready; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Express readiness failed."
+          exit 1
+
+      - name: Frontend unit tests
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee ../../ci-evidence/frontend-tests.txt
+
+      - name: Frontend type checking
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm run typecheck 2>&1 | tee ../../ci-evidence/typecheck.txt
+
+      - name: Frontend lint
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm run lint 2>&1 | tee ../../ci-evidence/lint.txt
+
+      - name: Frontend production build
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee ../../ci-evidence/frontend-build.txt
+
+      - name: Install Playwright Chromium
+        working-directory: apps/web
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser regression tests
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm run test:e2e 2>&1 | tee ../../ci-evidence/playwright-tests.txt
+
+      - name: AI evaluation quality gates
+        working-directory: services/analytics
+        run: |
+          set -o pipefail
+          python -m scripts.evaluate_assistant \
+            --output ../../ci-evidence/ai-evaluation.json \
+            2>&1 | tee ../../ci-evidence/ai-evaluation.txt
+
+      - name: API dependency audit
+        working-directory: services/api
+        run: |
+          set -o pipefail
+          npm audit --audit-level=high \
+            2>&1 | tee ../../ci-evidence/api-audit.txt
+
+      - name: Frontend dependency audit
+        working-directory: apps/web
+        run: |
+          set -o pipefail
+          npm audit --audit-level=high \
+            2>&1 | tee ../../ci-evidence/frontend-audit.txt
+
+      - name: Python dependency vulnerability audit
+        run: |
+          python -m pip install pip-audit
+          set -o pipefail
+          python -m pip_audit \
+            -r services/analytics/requirements-lock.txt \
+            2>&1 | tee ci-evidence/python-dependency-audit.txt
+
+      - name: Upload regression evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fincore-regression-evidence
+          path: ci-evidence/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Remove temporary environment
+        if: always()
+        run: |
+          rm -f .env
+          rm -f /tmp/fincore-seed.log
+          rm -f /tmp/fincore-api.log
+          rm -f /tmp/fincore-analytics.log

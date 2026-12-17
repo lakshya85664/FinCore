@@ -1,0 +1,7 @@
+Gateway health: 200
+Gateway readiness: 200
+Unauthenticated profile: 401
+Unauthenticated wallets: 401
+Direct refresh: 403
+Direct MFA: 403
+Internal analytics: 404

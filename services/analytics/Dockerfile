@@ -5,14 +5,14 @@ ENV PIP_NO_CACHE_DIR=1
 
 WORKDIR /build
 
-COPY requirements.txt ./
+COPY requirements-lock.txt ./
 
 RUN python -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH"
 
 RUN pip install --upgrade pip && \
-    pip install -r requirements.txt
+    pip install -r requirements-lock.txt
 
 
 FROM python:3.13-slim AS runtime
