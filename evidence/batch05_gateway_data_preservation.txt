@@ -1,0 +1,3 @@
+Comparing files EVIDENCE\batch05_isolation_before.txt and EVIDENCE\BATCH05_ISOLATION_AFTER.TXT
+FC: no differences encountered
+

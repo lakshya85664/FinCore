@@ -1,0 +1,126 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:37 GMT
+Content-Type: application/json
+Content-Length: 48
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"service":"fincore-gateway","status":"healthy"}HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:41 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 65
+Connection: keep-alive
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+X-Request-ID: a5a21b14-62c0-4c0f-9c10-d7969e4b415f
+RateLimit-Policy: 300;w=60
+RateLimit-Limit: 300
+RateLimit-Remaining: 299
+RateLimit-Reset: 60
+ETag: W/"41-j0WDORxlqksvZgK/bgUsjXlMV28"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"service":"fincore-api","status":"ready","database":"connected"}HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:45 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 136
+Connection: keep-alive
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+X-Request-ID: 8e33bcc1-31ce-4a0a-a54d-866eeb18fc51
+RateLimit-Policy: 300;w=60
+RateLimit-Limit: 300
+RateLimit-Remaining: 298
+RateLimit-Reset: 57
+ETag: W/"88-C9eKkMCm2T76eVTbzUj3Lx4npiQ"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"success":false,"error":{"code":"UNAUTHORIZED","message":"Authentication required"},"requestId":"8e33bcc1-31ce-4a0a-a54d-866eeb18fc51"}HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:47 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 136
+Connection: keep-alive
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+X-Request-ID: dfd0772e-adda-445b-bf05-9fa96f24abb6
+RateLimit-Policy: 300;w=60
+RateLimit-Limit: 300
+RateLimit-Remaining: 297
+RateLimit-Reset: 54
+ETag: W/"88-y3Ce/mfC1VBa9tmcA+90ralXZqo"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"success":false,"error":{"code":"UNAUTHORIZED","message":"Authentication required"},"requestId":"dfd0772e-adda-445b-bf05-9fa96f24abb6"}HTTP/1.1 403 Forbidden
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:52 GMT
+Content-Type: application/json
+Content-Length: 95
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"success":false,"error":{"code":"SESSION_BRIDGE_REQUIRED","message":"Use the session bridge"}}HTTP/1.1 403 Forbidden
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:55 GMT
+Content-Type: application/json
+Content-Length: 95
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"success":false,"error":{"code":"SESSION_BRIDGE_REQUIRED","message":"Use the session bridge"}}HTTP/1.1 404 Not Found
+Server: nginx
+Date: Thu, 17 Dec 2026 13:53:59 GMT
+Content-Type: application/json
+Content-Length: 77
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+{"success":false,"error":{"code":"NOT_FOUND","message":"Endpoint not found"}}

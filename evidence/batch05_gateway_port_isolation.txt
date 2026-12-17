@@ -1,0 +1,16 @@
+NAMES                           STATUS                    PORTS
+fincore-web                     Up 49 minutes (healthy)   3000/tcp
+fincore-api                     Up 49 minutes (healthy)   4100/tcp
+fincore-analytics               Up 49 minutes (healthy)   8000/tcp
+fincore-redis                   Up 49 minutes (healthy)   6379/tcp
+fincore-postgres                Up 49 minutes (healthy)   5432/tcp
+fincore-gateway                 Up 57 minutes (healthy)   127.0.0.1:8082->8082/tcp
+fincore-notification-worker     Up 49 minutes             4100/tcp
+fincore-reconciliation-worker   Up 49 minutes             4100/tcp
+fincore-payment-worker          Up 49 minutes             4100/tcp
+worksphere-web                  Up 4 hours (healthy)      127.0.0.1:3000->3000/tcp
+worksphere-analytics            Up 4 hours (healthy)      127.0.0.1:8000->8000/tcp
+worksphere-api                  Up 4 hours (healthy)      127.0.0.1:4000->4000/tcp
+worksphere-gateway              Up 4 hours                127.0.0.1:8080->8080/tcp
+worksphere-postgres             Up 4 hours (healthy)      127.0.0.1:5432->5432/tcp
+worksphere-redis                Up 4 hours (healthy)      127.0.0.1:6379->6379/tcp

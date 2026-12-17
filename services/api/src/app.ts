@@ -22,11 +22,20 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+const allowedOrigins = [
+  "http://localhost:3100",
+  "http://127.0.0.1:3100",
+  "http://localhost:8082",
+  "http://127.0.0.1:8082",
+  process.env.APP_ORIGIN
+].filter(
+  (origin): origin is string =>
+    typeof origin === "string" &&
+    origin.length > 0
+);
+
 app.use(cors({
-  origin: [
-    "http://localhost:3100",
-    "http://127.0.0.1:3100"
-  ]
+  origin: allowedOrigins
 }));
 
 app.use((req, res, next) => {
