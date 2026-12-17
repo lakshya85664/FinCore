@@ -6,3 +6,9 @@
 
 # Intentional synthetic credential used in AI output safety testing.
 b983418f83f5f4702d5f09b442bb91047ec65f87:services/analytics/tests/test_ai_assistant.py:generic-api-key:126
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/analytics_alpine.json:generic-api-key:71
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/analytics_alpine.json:generic-api-key:240
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/python_alpine_base.json:generic-api-key:65
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/python_alpine_base.json:generic-api-key:115
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/analytics_hardened.json:generic-api-key:65
+24c299bec56faf0a43f8d1917bc4a10c82137018:evidence/container-security/analytics_hardened.json:generic-api-key:234
