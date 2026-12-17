@@ -1,4 +1,5 @@
-FROM node:24-bookworm-slim AS dependencies
+
+FROM node:24-alpine AS dependencies
 
 WORKDIR /app
 
@@ -25,13 +26,26 @@ RUN mkdir -p public
 RUN npm run build
 
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24-alpine AS runtime
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 ENV API_PROXY_TARGET=http://api:4100
+
+# Apply available operating system security updates.
+RUN apk upgrade --no-cache
+
+# Remove unnecessary package-management tooling.
+RUN rm -rf /usr/local/lib/node_modules/npm \
+           /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm \
+           /usr/local/bin/npx \
+           /usr/local/bin/corepack \
+           /usr/local/bin/yarn \
+           /usr/local/bin/yarnpkg \
+           /opt/yarn*
 
 WORKDIR /app
 

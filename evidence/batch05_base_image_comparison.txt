@@ -1,0 +1,134 @@
+======================================================================
+FINCORE BASE IMAGE SECURITY COMPARISON
+======================================================================
+
+Node.js Debian hardened
+----------------------------------------------------------------------
+OS: debian
+Version: 12.15
+Total: 10
+HIGH: 9
+CRITICAL: 1
+Fix available: 0
+No fix available: 10
+  CVE-2026-91094 | debian | HIGH | dpkg | Installed: 1.21.23 | Fixed: Unavailable
+  CVE-2026-41992 | debian | HIGH | gzip | Installed: 1.12-1 | Fixed: Unavailable
+  CVE-2026-54369 | debian | HIGH | libacl1 | Installed: 2.3.1-3 | Fixed: Unavailable
+  CVE-2026-16742 | debian | HIGH | libsystemd0 | Installed: 252.39-1~deb12u2 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | libtinfo6 | Installed: 6.4-4 | Fixed: Unavailable
+  CVE-2026-16742 | debian | HIGH | libudev1 | Installed: 252.39-1~deb12u2 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | ncurses-base | Installed: 6.4-4 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | ncurses-bin | Installed: 6.4-4 | Fixed: Unavailable
+  CVE-2026-9538 | debian | HIGH | perl-base | Installed: 5.36.0-7+deb12u4 | Fixed: Unavailable
+  CVE-2023-45853 | debian | CRITICAL | zlib1g | Installed: 1:1.2.13.dfsg-1+deb12u1 | Fixed: Unavailable
+
+Python Debian hardened
+----------------------------------------------------------------------
+OS: debian
+Version: 13.8
+Total: 49
+HIGH: 49
+CRITICAL: 0
+Fix available: 0
+No fix available: 49
+  CVE-2026-76642 | debian | HIGH | bsdutils | Installed: 1:2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | bsdutils | Installed: 1:2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | bsdutils | Installed: 1:2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | bsdutils | Installed: 1:2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-91094 | debian | HIGH | dpkg | Installed: 1.22.22 | Fixed: Unavailable
+  CVE-2026-54369 | debian | HIGH | libacl1 | Installed: 2.3.2-2+b1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | libblkid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | libblkid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | libblkid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | libblkid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | liblastlog2-2 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | liblastlog2-2 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | liblastlog2-2 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | liblastlog2-2 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | libmount1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | libmount1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | libmount1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | libmount1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | libncursesw6 | Installed: 6.5+20250216-2 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | libsmartcols1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | libsmartcols1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | libsmartcols1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | libsmartcols1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-119373 | debian | HIGH | libsqlite3-0 | Installed: 3.46.1-7+deb13u2 | Fixed: Unavailable
+  CVE-2026-119374 | debian | HIGH | libsqlite3-0 | Installed: 3.46.1-7+deb13u2 | Fixed: Unavailable
+  CVE-2026-119379 | debian | HIGH | libsqlite3-0 | Installed: 3.46.1-7+deb13u2 | Fixed: Unavailable
+  CVE-2026-119586 | debian | HIGH | libsqlite3-0 | Installed: 3.46.1-7+deb13u2 | Fixed: Unavailable
+  CVE-2026-16742 | debian | HIGH | libsystemd0 | Installed: 257.13-1~deb13u1 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | libtinfo6 | Installed: 6.5+20250216-2 | Fixed: Unavailable
+  CVE-2026-16742 | debian | HIGH | libudev1 | Installed: 257.13-1~deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | libuuid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | libuuid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | libuuid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | libuuid1 | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | login | Installed: 1:4.16.0-2+really2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | login | Installed: 1:4.16.0-2+really2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | login | Installed: 1:4.16.0-2+really2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | login | Installed: 1:4.16.0-2+really2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | mount | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | mount | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | mount | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | mount | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | ncurses-base | Installed: 6.5+20250216-2 | Fixed: Unavailable
+  CVE-2025-69720 | debian | HIGH | ncurses-bin | Installed: 6.5+20250216-2 | Fixed: Unavailable
+  CVE-2026-9538 | debian | HIGH | perl-base | Installed: 5.40.1-6+deb13u1 | Fixed: Unavailable
+  CVE-2026-76642 | debian | HIGH | util-linux | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78408 | debian | HIGH | util-linux | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78409 | debian | HIGH | util-linux | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+  CVE-2026-78410 | debian | HIGH | util-linux | Installed: 2.41.5-0+deb13u1 | Fixed: Unavailable
+
+Node.js Alpine base
+----------------------------------------------------------------------
+OS: alpine
+Version: 3.25.1
+Total: 22
+HIGH: 22
+CRITICAL: 0
+Fix available: 22
+No fix available: 0
+  CVE-2026-140118 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140119 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140229 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140230 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140231 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140234 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140235 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140236 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140238 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140239 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140240 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.2
+  CVE-2026-140241 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140242 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 7.5.24
+  CVE-2026-140244 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140245 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140246 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140247 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140248 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140249 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140250 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140251 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+  CVE-2026-140252 | node-pkg | HIGH | tar | Installed: 7.5.22 | Fixed: 8.0.0
+
+Python Alpine base
+----------------------------------------------------------------------
+OS: alpine
+Version: 3.25.1
+Total: 6
+HIGH: 6
+CRITICAL: 0
+Fix available: 6
+No fix available: 0
+  CVE-2026-119586 | alpine | HIGH | sqlite-libs | Installed: 3.54.1-r0 | Fixed: 3.54.1-r1
+  CVE-2026-114613 | python-pkg | HIGH | msgpack | Installed: 1.1.2 | Fixed: 1.2.3
+  GHSA-6v7p-g79w-8964 | python-pkg | HIGH | msgpack | Installed: 1.1.2 | Fixed: 1.2.1
+  CVE-2025-47273 | python-pkg | HIGH | setuptools | Installed: 70.3.0 | Fixed: 78.1.1
+  CVE-2026-97687 | python-pkg | HIGH | urllib3 | Installed: 2.7.0 | Fixed: 2.8.0
+  CVE-2026-97689 | python-pkg | HIGH | urllib3 | Installed: 2.7.0 | Fixed: 2.8.0
+
+======================================================================
+BASE IMAGE COMPARISON COMPLETE
+======================================================================

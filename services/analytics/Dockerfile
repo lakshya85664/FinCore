@@ -1,4 +1,5 @@
-FROM python:3.13-slim AS builder
+
+FROM python:3.13-alpine AS builder
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 ENV PIP_NO_CACHE_DIR=1
@@ -11,11 +12,15 @@ RUN python -m venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN pip install --upgrade pip && \
-    pip install -r requirements-lock.txt
+RUN python -m pip install --upgrade pip && \
+    python -m pip install --only-binary=:all: -r requirements-lock.txt && \
+    python -m pip check
+
+# Remove the installer from the application environment.
+RUN python -m pip uninstall -y pip
 
 
-FROM python:3.13-slim AS runtime
+FROM python:3.13-alpine AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -23,8 +28,16 @@ ENV RUNNING_IN_DOCKER=true
 ENV ANALYTICS_PORT=8000
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN groupadd --system fincore && \
-    useradd --system --gid fincore --create-home fincore
+# Apply available operating system security updates.
+RUN apk upgrade --no-cache
+
+# Remove unnecessary Python packaging tools.
+RUN /usr/local/bin/python -m pip uninstall -y pip && \
+    rm -rf /usr/local/lib/python3.13/ensurepip
+
+# Create an unprivileged application user.
+RUN addgroup -S fincore && \
+    adduser -S -G fincore fincore
 
 WORKDIR /app
 

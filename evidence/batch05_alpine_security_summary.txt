@@ -1,0 +1,49 @@
+======================================================================
+FINCORE ALPINE SECURITY VERIFICATION
+======================================================================
+
+API IMAGE
+----------------------------------------------------------------------
+OS: alpine
+Version: 3.25.1
+Original findings: 50
+Hardened Debian findings: 10
+Alpine findings: 0
+HIGH: 0
+CRITICAL: 0
+Scan gate: PASS
+
+ANALYTICS IMAGE
+----------------------------------------------------------------------
+OS: alpine
+Version: 3.25.1
+Original findings: 65
+Hardened Debian findings: 49
+Alpine findings: 0
+HIGH: 0
+CRITICAL: 0
+Scan gate: PASS
+
+WEB IMAGE
+----------------------------------------------------------------------
+OS: alpine
+Version: 3.25.1
+Original findings: 50
+Hardened Debian findings: 10
+Alpine findings: 0
+HIGH: 0
+CRITICAL: 0
+Scan gate: PASS
+
+======================================================================
+COMBINED SECURITY RESULTS
+======================================================================
+Original occurrences: 165
+Hardened Debian occurrences: 69
+Invalid or missing reports: 0
+Alpine occurrences: 0
+Remaining HIGH: 0
+Remaining CRITICAL: 0
+Net reduction: 100.00%
+Overall scan gate: PASS
+Scanner coverage and database freshness require review.

@@ -1,0 +1,135 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.57kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24-alpine
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 222B done
+#3 DONE 0.0s
+
+#4 [dependencies 1/4] FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 4.58kB 0.0s done
+#5 DONE 0.0s
+
+#6 [dependencies 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [dependencies 3/4] COPY package.json package-lock.json ./
+#7 DONE 0.1s
+
+#8 [runtime 2/8] RUN apk upgrade --no-cache
+#8 1.839 (1/3) Upgrading busybox (1.38.0-r9 -> 1.38.0-r12)
+#8 1.930   Executing busybox-1.38.0-r12.post-upgrade
+#8 1.972 (2/3) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r12)
+#8 1.986 (3/3) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r12)
+#8 2.003 Executing busybox-1.38.0-r12.trigger
+#8 2.011 OK: 10.9 MiB in 19 packages
+#8 DONE 2.1s
+
+#9 [runtime 3/8] RUN rm -rf /usr/local/lib/node_modules/npm            /usr/local/lib/node_modules/corepack            /usr/local/bin/npm            /usr/local/bin/npx            /usr/local/bin/corepack            /usr/local/bin/yarn            /usr/local/bin/yarnpkg            /opt/yarn*
+#9 DONE 1.1s
+
+#10 [dependencies 4/4] RUN npm ci
+#10 ...
+
+#11 [runtime 4/8] WORKDIR /app
+#11 DONE 0.0s
+
+#10 [dependencies 4/4] RUN npm ci
+#10 14.74 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#10 44.51 
+#10 44.51 added 531 packages, and audited 532 packages in 44s
+#10 44.51 
+#10 44.51 176 packages are looking for funding
+#10 44.51   run `npm fund` for details
+#10 44.52 
+#10 44.52 found 0 vulnerabilities
+#10 44.52 npm notice
+#10 44.52 npm notice New major version of npm available! 11.21.3 -> 12.2.3
+#10 44.52 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#10 44.52 npm notice To update run: npm install -g npm@12.2.3
+#10 44.52 npm notice
+#10 DONE 45.0s
+
+#12 [builder 1/4] WORKDIR /app
+#12 DONE 0.0s
+
+#13 [builder 2/4] COPY . .
+#13 DONE 0.1s
+
+#14 [builder 3/4] RUN mkdir -p public
+#14 DONE 0.8s
+
+#15 [builder 4/4] RUN npm run build
+#15 0.742 
+#15 0.742 > fincore-web@1.0.0 build
+#15 0.742 > next build
+#15 0.742 
+#15 1.363 ▲ Next.js 16.5.2 (Turbopack)
+#15 1.557 ✓ Running next.config.ts took 193ms
+#15 1.578 
+#15 1.611   Creating an optimized production build ...
+#15 7.011 ✓ Compiled successfully in 5.4s
+#15 7.027   Running TypeScript ...
+#15 15.01   Finished TypeScript in 8.0s ...
+#15 15.01   Collecting page data using 15 workers ...
+#15 16.02   Generating static pages using 15 workers (0/21) ...
+#15 16.39   Generating static pages using 15 workers (5/21) 
+#15 16.63   Generating static pages using 15 workers (10/21) 
+#15 16.64   Generating static pages using 15 workers (15/21) 
+#15 16.79 ✓ Generating static pages using 15 workers (21/21) in 777ms
+#15 16.80   Finalizing page optimization ...
+#15 17.37 
+#15 17.38 Route (app)
+#15 17.38 ┌ ○ /
+#15 17.38 ├ ○ /_not-found
+#15 17.38 ├ ○ /agents
+#15 17.38 ├ ƒ /api/session/[action]
+#15 17.38 ├ ○ /assistant
+#15 17.38 ├ ○ /audit
+#15 17.38 ├ ○ /beneficiaries
+#15 17.38 ├ ○ /dashboard
+#15 17.38 ├ ○ /disputes
+#15 17.38 ├ ○ /login
+#15 17.38 ├ ○ /notifications
+#15 17.38 ├ ○ /operations
+#15 17.38 ├ ○ /payments
+#15 17.38 ├ ○ /reconciliation
+#15 17.38 ├ ○ /register
+#15 17.38 ├ ○ /statements
+#15 17.38 ├ ○ /support
+#15 17.38 ├ ○ /transactions
+#15 17.38 ├ ○ /transfers
+#15 17.38 └ ○ /wallets
+#15 17.38 
+#15 17.39 
+#15 17.39 ○  (Static)   prerendered as static content
+#15 17.39 ƒ  (Dynamic)  server-rendered on demand
+#15 17.39 
+#15 DONE 17.6s
+
+#16 [runtime 5/8] COPY --from=builder --chown=node:node /app/public ./public
+#16 DONE 0.1s
+
+#17 [runtime 6/8] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#17 DONE 0.5s
+
+#18 [runtime 7/8] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#18 DONE 0.1s
+
+#19 [runtime 8/8] RUN mkdir -p .next/cache &&     chown -R node:node .next
+#19 DONE 1.5s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.3s done
+#20 writing image sha256:b4d3fa5272d0f0afae3057703be28b6aa20fd737fc0b7252ddb775ea89b8af96 done
+#20 naming to docker.io/library/fincore-web:alpine-validation done
+#20 DONE 0.3s

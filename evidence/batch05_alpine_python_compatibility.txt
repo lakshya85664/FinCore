@@ -1,0 +1,172 @@
+Collecting annotated-doc==0.0.7 (from -r /tmp/requirements-lock.txt (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r /tmp/requirements-lock.txt (line 2))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r /tmp/requirements-lock.txt (line 3))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi==2026.11.20 (from -r /tmp/requirements-lock.txt (line 4))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r /tmp/requirements-lock.txt (line 5))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting colorama==0.4.6 (from -r /tmp/requirements-lock.txt (line 6))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting coverage==7.18.0 (from -r /tmp/requirements-lock.txt (line 7))
+  Downloading coverage-7.18.0-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (8.3 kB)
+Collecting fastapi==0.168.1 (from -r /tmp/requirements-lock.txt (line 8))
+  Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r /tmp/requirements-lock.txt (line 9))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting httpcore==1.0.9 (from -r /tmp/requirements-lock.txt (line 10))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httptools==0.9.0 (from -r /tmp/requirements-lock.txt (line 11))
+  Downloading httptools-0.9.0-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (3.5 kB)
+Collecting httpx==0.29.0 (from -r /tmp/requirements-lock.txt (line 12))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.22 (from -r /tmp/requirements-lock.txt (line 13))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting iniconfig==2.3.1 (from -r /tmp/requirements-lock.txt (line 14))
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting numpy==2.5.5 (from -r /tmp/requirements-lock.txt (line 15))
+  Downloading numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (6.6 kB)
+Collecting opentelemetry-api==1.46.1 (from -r /tmp/requirements-lock.txt (line 16))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting packaging==26.4 (from -r /tmp/requirements-lock.txt (line 17))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pgvector==0.5.1 (from -r /tmp/requirements-lock.txt (line 18))
+  Downloading pgvector-0.5.1-py3-none-any.whl.metadata (19 kB)
+Collecting pluggy==1.7.0 (from -r /tmp/requirements-lock.txt (line 19))
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting psycopg==3.3.10 (from -r /tmp/requirements-lock.txt (line 20))
+  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+Collecting psycopg-binary==3.3.10 (from -r /tmp/requirements-lock.txt (line 21))
+  Downloading psycopg_binary-3.3.10-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+Collecting psycopg-pool==3.3.4 (from -r /tmp/requirements-lock.txt (line 22))
+  Downloading psycopg_pool-3.3.4-py3-none-any.whl.metadata (2.8 kB)
+Collecting pydantic==2.14.4 (from -r /tmp/requirements-lock.txt (line 23))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic-settings==2.16.4 (from -r /tmp/requirements-lock.txt (line 24))
+  Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting pydantic_core==2.50.5 (from -r /tmp/requirements-lock.txt (line 25))
+  Downloading pydantic_core-2.50.5-cp313-cp313-musllinux_1_1_x86_64.whl.metadata (6.6 kB)
+Collecting Pygments==2.21.0 (from -r /tmp/requirements-lock.txt (line 26))
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pytest==9.2.0 (from -r /tmp/requirements-lock.txt (line 27))
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pytest-asyncio==1.5.0 (from -r /tmp/requirements-lock.txt (line 28))
+  Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting pytest-cov==7.1.0 (from -r /tmp/requirements-lock.txt (line 29))
+  Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+Collecting python-dotenv==1.2.4 (from -r /tmp/requirements-lock.txt (line 30))
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting PyYAML==6.0.5 (from -r /tmp/requirements-lock.txt (line 31))
+  Downloading pyyaml-6.0.5-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (2.3 kB)
+Collecting redis==8.2.1 (from -r /tmp/requirements-lock.txt (line 32))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting starlette==1.10.0 (from -r /tmp/requirements-lock.txt (line 33))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting tenacity==9.2.1 (from -r /tmp/requirements-lock.txt (line 34))
+  Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+Collecting typing-inspection==0.4.5 (from -r /tmp/requirements-lock.txt (line 35))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r /tmp/requirements-lock.txt (line 36))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata==2026.6 (from -r /tmp/requirements-lock.txt (line 37))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting uvicorn==0.58.0 (from -r /tmp/requirements-lock.txt (line 38))
+  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting watchfiles==1.3.0 (from -r /tmp/requirements-lock.txt (line 39))
+  Downloading watchfiles-1.3.0-cp310-abi3-musllinux_1_1_x86_64.whl.metadata (4.9 kB)
+Collecting websockets==17.4 (from -r /tmp/requirements-lock.txt (line 40))
+  Downloading websockets-17.4-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (6.3 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading coverage-7.18.0-cp313-cp313-musllinux_1_2_x86_64.whl (264 kB)
+Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading httptools-0.9.0-cp313-cp313-musllinux_1_2_x86_64.whl (502 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl (17.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 3.7 MB/s  0:00:04
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pgvector-0.5.1-py3-none-any.whl (31 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+Downloading psycopg_binary-3.3.10-cp313-cp313-musllinux_1_2_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 1.5 MB/s  0:00:02
+Downloading psycopg_pool-3.3.4-py3-none-any.whl (42 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+Downloading pydantic_core-2.50.5-cp313-cp313-musllinux_1_1_x86_64.whl (2.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 1.7 MB/s  0:00:01
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 2.0 MB/s  0:00:00
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyyaml-6.0.5-cp313-cp313-musllinux_1_2_x86_64.whl (815 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.4/815.4 kB 1.4 MB/s  0:00:00
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 2.7 MB/s  0:00:00
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+Downloading watchfiles-1.3.0-cp310-abi3-musllinux_1_1_x86_64.whl (661 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 661.7/661.7 kB 1.8 MB/s  0:00:00
+Downloading websockets-17.4-cp313-cp313-musllinux_1_2_x86_64.whl (226 kB)
+Saved ./tmp/wheels/annotated_doc-0.0.7-py3-none-any.whl
+Saved ./tmp/wheels/annotated_types-0.8.0-py3-none-any.whl
+Saved ./tmp/wheels/anyio-4.16.0-py3-none-any.whl
+Saved ./tmp/wheels/certifi-2026.11.20-py3-none-any.whl
+Saved ./tmp/wheels/click-8.5.1-py3-none-any.whl
+Saved ./tmp/wheels/colorama-0.4.6-py2.py3-none-any.whl
+Saved ./tmp/wheels/coverage-7.18.0-cp313-cp313-musllinux_1_2_x86_64.whl
+Saved ./tmp/wheels/fastapi-0.168.1-py3-none-any.whl
+Saved ./tmp/wheels/h11-0.16.0-py3-none-any.whl
+Saved ./tmp/wheels/httpcore-1.0.9-py3-none-any.whl
+Saved ./tmp/wheels/httptools-0.9.0-cp313-cp313-musllinux_1_2_x86_64.whl
+Saved ./tmp/wheels/httpx-0.29.0-py3-none-any.whl
+Saved ./tmp/wheels/idna-3.22-py3-none-any.whl
+Saved ./tmp/wheels/iniconfig-2.3.1-py3-none-any.whl
+Saved ./tmp/wheels/numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl
+Saved ./tmp/wheels/opentelemetry_api-1.46.1-py3-none-any.whl
+Saved ./tmp/wheels/packaging-26.4-py3-none-any.whl
+Saved ./tmp/wheels/pgvector-0.5.1-py3-none-any.whl
+Saved ./tmp/wheels/pluggy-1.7.0-py3-none-any.whl
+Saved ./tmp/wheels/psycopg-3.3.10-py3-none-any.whl
+Saved ./tmp/wheels/psycopg_binary-3.3.10-cp313-cp313-musllinux_1_2_x86_64.whl
+Saved ./tmp/wheels/psycopg_pool-3.3.4-py3-none-any.whl
+Saved ./tmp/wheels/pydantic-2.14.4-py3-none-any.whl
+Saved ./tmp/wheels/pydantic_settings-2.16.4-py3-none-any.whl
+Saved ./tmp/wheels/pydantic_core-2.50.5-cp313-cp313-musllinux_1_1_x86_64.whl
+Saved ./tmp/wheels/pygments-2.21.0-py3-none-any.whl
+Saved ./tmp/wheels/pytest-9.2.0-py3-none-any.whl
+Saved ./tmp/wheels/pytest_asyncio-1.5.0-py3-none-any.whl
+Saved ./tmp/wheels/pytest_cov-7.1.0-py3-none-any.whl
+Saved ./tmp/wheels/python_dotenv-1.2.4-py3-none-any.whl
+Saved ./tmp/wheels/pyyaml-6.0.5-cp313-cp313-musllinux_1_2_x86_64.whl
+Saved ./tmp/wheels/redis-8.2.1-py3-none-any.whl
+Saved ./tmp/wheels/starlette-1.10.0-py3-none-any.whl
+Saved ./tmp/wheels/tenacity-9.2.1-py3-none-any.whl
+Saved ./tmp/wheels/typing_inspection-0.4.5-py3-none-any.whl
+Saved ./tmp/wheels/typing_extensions-4.16.0-py3-none-any.whl
+Saved ./tmp/wheels/tzdata-2026.6-py2.py3-none-any.whl
+Saved ./tmp/wheels/uvicorn-0.58.0-py3-none-any.whl
+Saved ./tmp/wheels/watchfiles-1.3.0-cp310-abi3-musllinux_1_1_x86_64.whl
+Saved ./tmp/wheels/websockets-17.4-cp313-cp313-musllinux_1_2_x86_64.whl
+Successfully downloaded annotated-doc annotated-types anyio certifi click colorama coverage fastapi h11 httpcore httptools httpx idna iniconfig numpy opentelemetry-api packaging pgvector pluggy psycopg psycopg-binary psycopg-pool pydantic pydantic-settings pydantic_core Pygments pytest pytest-asyncio pytest-cov python-dotenv PyYAML redis starlette tenacity typing-inspection typing_extensions tzdata uvicorn watchfiles websockets
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+ALPINE_BINARY_COMPATIBILITY_PASS

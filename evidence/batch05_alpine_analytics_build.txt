@@ -1,0 +1,237 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.53kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-alpine
+#2 DONE 3.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 238B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.79kB 0.0s done
+#4 DONE 0.0s
+
+#5 [builder 1/6] FROM docker.io/library/python:3.13-alpine@sha256:8451adc2cf05f2fb0c76ef80e3a9f9b6866b1d20137f6d39e9dc955c41cb7f56
+#5 resolve docker.io/library/python:3.13-alpine@sha256:8451adc2cf05f2fb0c76ef80e3a9f9b6866b1d20137f6d39e9dc955c41cb7f56 0.0s done
+#5 DONE 0.1s
+
+#6 [builder 2/6] WORKDIR /build
+#6 DONE 0.1s
+
+#7 [runtime  2/10] RUN apk upgrade --no-cache
+#7 ...
+
+#8 [builder 3/6] COPY requirements-lock.txt ./
+#8 DONE 0.0s
+
+#9 [builder 4/6] RUN python -m venv /opt/venv
+#9 ...
+
+#7 [runtime  2/10] RUN apk upgrade --no-cache
+#7 1.576 (1/4) Upgrading sqlite-libs (3.54.1-r0 -> 3.54.1-r1)
+#7 1.751 (2/4) Upgrading busybox (1.38.0-r9 -> 1.38.0-r12)
+#7 1.861   Executing busybox-1.38.0-r12.post-upgrade
+#7 1.946 (3/4) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r12)
+#7 1.965 (4/4) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r12)
+#7 1.984 Executing busybox-1.38.0-r12.trigger
+#7 1.997 OK: 11.4 MiB in 29 packages
+#7 DONE 2.1s
+
+#10 [runtime  3/10] RUN /usr/local/bin/python -m pip uninstall -y pip &&     rm -rf /usr/local/lib/python3.13/ensurepip
+#10 2.377 Found existing installation: pip 26.2.2
+#10 2.447 Uninstalling pip-26.2.2:
+#10 2.795   Successfully uninstalled pip-26.2.2
+#10 2.827 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 3.0s
+
+#9 [builder 4/6] RUN python -m venv /opt/venv
+#9 ...
+
+#11 [runtime  4/10] RUN addgroup -S fincore &&     adduser -S -G fincore fincore
+#11 DONE 0.3s
+
+#9 [builder 4/6] RUN python -m venv /opt/venv
+#9 ...
+
+#12 [runtime  5/10] WORKDIR /app
+#12 DONE 0.0s
+
+#9 [builder 4/6] RUN python -m venv /opt/venv
+#9 DONE 5.7s
+
+#13 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install --only-binary=:all: -r requirements-lock.txt &&     python -m pip check
+#13 0.623 Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages (26.2.2)
+#13 0.729 Collecting pip
+#13 0.824   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+#13 0.845 Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#13 1.237    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 4.9 MB/s  0:00:00
+#13 1.337 Installing collected packages: pip
+#13 1.337   Attempting uninstall: pip
+#13 1.347     Found existing installation: pip 26.2.2
+#13 1.489     Uninstalling pip-26.2.2:
+#13 2.161       Successfully uninstalled pip-26.2.2
+#13 3.578 Successfully installed pip-26.3.1
+#13 4.074 Collecting annotated-doc==0.0.7 (from -r requirements-lock.txt (line 1))
+#13 4.156   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#13 4.178 Collecting annotated-types==0.8.0 (from -r requirements-lock.txt (line 2))
+#13 4.195   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 4.230 Collecting anyio==4.16.0 (from -r requirements-lock.txt (line 3))
+#13 4.245   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 4.282 Collecting certifi==2026.11.20 (from -r requirements-lock.txt (line 4))
+#13 4.298   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#13 4.327 Collecting click==8.5.1 (from -r requirements-lock.txt (line 5))
+#13 4.344   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 4.370 Collecting colorama==0.4.6 (from -r requirements-lock.txt (line 6))
+#13 4.385   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#13 4.968 Collecting coverage==7.18.0 (from -r requirements-lock.txt (line 7))
+#13 4.984   Downloading coverage-7.18.0-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (8.3 kB)
+#13 5.054 Collecting fastapi==0.168.1 (from -r requirements-lock.txt (line 8))
+#13 5.071   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+#13 5.099 Collecting h11==0.16.0 (from -r requirements-lock.txt (line 9))
+#13 5.115   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 5.139 Collecting httpcore==1.0.9 (from -r requirements-lock.txt (line 10))
+#13 5.156   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#13 5.207 Collecting httptools==0.9.0 (from -r requirements-lock.txt (line 11))
+#13 5.223   Downloading httptools-0.9.0-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (3.5 kB)
+#13 5.249 Collecting httpx==0.29.0 (from -r requirements-lock.txt (line 12))
+#13 5.267   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#13 5.293 Collecting idna==3.22 (from -r requirements-lock.txt (line 13))
+#13 5.309   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#13 5.330 Collecting iniconfig==2.3.1 (from -r requirements-lock.txt (line 14))
+#13 5.347   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 5.614 Collecting numpy==2.5.5 (from -r requirements-lock.txt (line 15))
+#13 5.633   Downloading numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (6.6 kB)
+#13 5.670 Collecting opentelemetry-api==1.46.1 (from -r requirements-lock.txt (line 16))
+#13 5.690   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#13 5.716 Collecting packaging==26.4 (from -r requirements-lock.txt (line 17))
+#13 5.734   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 5.755 Collecting pgvector==0.5.1 (from -r requirements-lock.txt (line 18))
+#13 5.773   Downloading pgvector-0.5.1-py3-none-any.whl.metadata (19 kB)
+#13 5.799 Collecting pluggy==1.7.0 (from -r requirements-lock.txt (line 19))
+#13 5.815   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 5.842 Collecting psycopg==3.3.10 (from -r requirements-lock.txt (line 20))
+#13 5.860   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#13 6.107 Collecting psycopg-binary==3.3.10 (from -r requirements-lock.txt (line 21))
+#13 6.124   Downloading psycopg_binary-3.3.10-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (2.7 kB)
+#13 6.147 Collecting psycopg-pool==3.3.4 (from -r requirements-lock.txt (line 22))
+#13 6.162   Downloading psycopg_pool-3.3.4-py3-none-any.whl.metadata (2.8 kB)
+#13 6.288 Collecting pydantic==2.14.4 (from -r requirements-lock.txt (line 23))
+#13 6.307   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#13 6.363 Collecting pydantic-settings==2.16.4 (from -r requirements-lock.txt (line 24))
+#13 6.380   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#13 7.624 Collecting pydantic_core==2.50.5 (from -r requirements-lock.txt (line 25))
+#13 7.645   Downloading pydantic_core-2.50.5-cp313-cp313-musllinux_1_1_x86_64.whl.metadata (6.6 kB)
+#13 7.681 Collecting Pygments==2.21.0 (from -r requirements-lock.txt (line 26))
+#13 7.700   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#13 7.746 Collecting pytest==9.2.0 (from -r requirements-lock.txt (line 27))
+#13 7.764   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#13 7.797 Collecting pytest-asyncio==1.5.0 (from -r requirements-lock.txt (line 28))
+#13 7.814   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+#13 7.843 Collecting pytest-cov==7.1.0 (from -r requirements-lock.txt (line 29))
+#13 7.858   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+#13 7.892 Collecting python-dotenv==1.2.4 (from -r requirements-lock.txt (line 30))
+#13 7.911   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#13 7.984 Collecting PyYAML==6.0.5 (from -r requirements-lock.txt (line 31))
+#13 8.000   Downloading pyyaml-6.0.5-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (2.3 kB)
+#13 8.045 Collecting redis==8.2.1 (from -r requirements-lock.txt (line 32))
+#13 8.064   Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+#13 8.106 Collecting starlette==1.10.0 (from -r requirements-lock.txt (line 33))
+#13 8.127   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#13 8.168 Collecting tenacity==9.2.1 (from -r requirements-lock.txt (line 34))
+#13 8.184   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#13 8.205 Collecting typing-inspection==0.4.5 (from -r requirements-lock.txt (line 35))
+#13 8.221   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#13 8.249 Collecting typing_extensions==4.16.0 (from -r requirements-lock.txt (line 36))
+#13 8.266   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 8.291 Collecting tzdata==2026.6 (from -r requirements-lock.txt (line 37))
+#13 8.307   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#13 8.343 Collecting uvicorn==0.58.0 (from -r requirements-lock.txt (line 38))
+#13 8.359   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#13 8.478 Collecting watchfiles==1.3.0 (from -r requirements-lock.txt (line 39))
+#13 8.497   Downloading watchfiles-1.3.0-cp310-abi3-musllinux_1_1_x86_64.whl.metadata (4.9 kB)
+#13 8.723 Collecting websockets==17.4 (from -r requirements-lock.txt (line 40))
+#13 8.739   Downloading websockets-17.4-cp313-cp313-musllinux_1_2_x86_64.whl.metadata (6.3 kB)
+#13 8.785 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#13 8.801 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 8.816 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 8.853 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#13 8.899 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 8.941 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#13 8.960 Downloading coverage-7.18.0-cp313-cp313-musllinux_1_2_x86_64.whl (264 kB)
+#13 9.027 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#13 9.073 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 9.093 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#13 9.122 Downloading httptools-0.9.0-cp313-cp313-musllinux_1_2_x86_64.whl (502 kB)
+#13 9.226 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#13 9.253 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#13 9.278 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 9.294 Downloading numpy-2.5.5-cp313-cp313-musllinux_1_2_x86_64.whl (17.1 MB)
+#13 13.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 4.0 MB/s  0:00:04
+#13 13.58 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#13 13.61 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#13 13.64 Downloading pgvector-0.5.1-py3-none-any.whl (31 kB)
+#13 13.66 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 13.69 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#13 13.73 Downloading psycopg_binary-3.3.10-cp313-cp313-musllinux_1_2_x86_64.whl (3.6 MB)
+#13 14.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 5.2 MB/s  0:00:00
+#13 14.44 Downloading psycopg_pool-3.3.4-py3-none-any.whl (42 kB)
+#13 14.46 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#13 14.54 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#13 14.56 Downloading pydantic_core-2.50.5-cp313-cp313-musllinux_1_1_x86_64.whl (2.5 MB)
+#13 15.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 5.3 MB/s  0:00:00
+#13 15.05 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#13 15.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.2 MB/s  0:00:00
+#13 15.31 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#13 15.40 Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+#13 15.42 Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+#13 15.44 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#13 15.46 Downloading pyyaml-6.0.5-cp313-cp313-musllinux_1_2_x86_64.whl (815 kB)
+#13 15.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.4/815.4 kB 5.5 MB/s  0:00:00
+#13 15.60 Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+#13 15.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 6.1 MB/s  0:00:00
+#13 15.74 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#13 15.77 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+#13 15.79 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#13 15.81 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 15.83 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#13 15.88 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#13 15.90 Downloading watchfiles-1.3.0-cp310-abi3-musllinux_1_1_x86_64.whl (661 kB)
+#13 16.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 661.7/661.7 kB 5.6 MB/s  0:00:00
+#13 16.02 Downloading websockets-17.4-cp313-cp313-musllinux_1_2_x86_64.whl (226 kB)
+#13 16.39 Installing collected packages: websockets, tzdata, typing_extensions, tenacity, redis, PyYAML, python-dotenv, Pygments, psycopg-binary, psycopg, pluggy, pgvector, packaging, numpy, iniconfig, idna, httptools, h11, coverage, colorama, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic_core, psycopg-pool, opentelemetry-api, httpcore, anyio, watchfiles, starlette, pytest-cov, pytest-asyncio, pydantic, httpx, pydantic-settings, fastapi
+#13 26.23 
+#13 26.23 Successfully installed PyYAML-6.0.5 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 coverage-7.18.0 fastapi-0.168.1 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 numpy-2.5.5 opentelemetry-api-1.46.1 packaging-26.4 pgvector-0.5.1 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 psycopg-pool-3.3.4 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pytest-9.2.0 pytest-asyncio-1.5.0 pytest-cov-7.1.0 python-dotenv-1.2.4 redis-8.2.1 starlette-1.10.0 tenacity-9.2.1 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 uvicorn-0.58.0 watchfiles-1.3.0 websockets-17.4
+#13 26.83 No broken requirements found.
+#13 DONE 27.0s
+
+#14 [builder 6/6] RUN python -m pip uninstall -y pip
+#14 0.716 Found existing installation: pip 26.3.1
+#14 0.770 Uninstalling pip-26.3.1:
+#14 1.350   Successfully uninstalled pip-26.3.1
+#14 DONE 1.4s
+
+#15 [runtime  6/10] COPY --from=builder /opt/venv /opt/venv
+#15 DONE 1.9s
+
+#16 [runtime  7/10] COPY --chown=fincore:fincore app ./app
+#16 DONE 0.1s
+
+#17 [runtime  8/10] COPY --chown=fincore:fincore prompts ./prompts
+#17 DONE 0.0s
+
+#18 [runtime  9/10] COPY --chown=fincore:fincore datasets ./datasets
+#18 DONE 0.0s
+
+#19 [runtime 10/10] COPY --chown=fincore:fincore run_server.py ./
+#19 DONE 0.0s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.9s done
+#20 writing image sha256:4956b1d07e141659c3899d0cb2bea86d3dfcc48585f5a756fea6eab838740d56 done
+#20 naming to docker.io/library/fincore-analytics:alpine-validation done
+#20 DONE 0.9s

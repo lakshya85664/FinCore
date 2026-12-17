@@ -1,0 +1,212 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 222B 0.0s done
+#3 DONE 0.0s
+
+#4 [dependencies 1/4] FROM docker.io/library/node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 4.58kB 0.0s done
+#5 DONE 0.1s
+
+#6 [builder 3/4] RUN mkdir -p public
+#6 CACHED
+
+#7 [dependencies 3/4] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [dependencies 4/4] RUN npm ci
+#8 CACHED
+
+#9 [builder 1/4] WORKDIR /app
+#9 CACHED
+
+#10 [builder 2/4] COPY . .
+#10 CACHED
+
+#11 [dependencies 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [builder 4/4] RUN npm run build
+#12 CACHED
+
+#13 [runtime 2/8] RUN apt-get update &&     apt-get upgrade -y --no-install-recommends &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
+#13 0.676 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#13 0.717 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#13 0.740 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#13 0.854 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#13 2.636 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#13 2.656 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [395 kB]
+#13 3.565 Fetched 9434 kB in 3s (3189 kB/s)
+#13 3.565 Reading package lists...
+#13 4.067 Reading package lists...
+#13 4.757 Building dependency tree...
+#13 4.966 Reading state information...
+#13 5.034 Calculating upgrade...
+#13 5.358 The following packages will be upgraded:
+#13 5.358   bsdutils libblkid1 libc-bin libc6 libmount1 libpam-modules
+#13 5.359   libpam-modules-bin libpam-runtime libpam0g libsmartcols1 libuuid1 libzstd1
+#13 5.361   login mount passwd util-linux util-linux-extra zlib1g
+#13 5.412 18 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#13 5.412 Need to get 7920 kB of archives.
+#13 5.412 After this operation, 8192 B of additional disk space will be used.
+#13 5.412 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 bsdutils amd64 1:2.38.1-5+deb12u4 [94.8 kB]
+#13 5.450 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 login amd64 1:4.13.1+dfsg1-0+deb12u1 [615 kB]
+#13 5.560 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libc6 amd64 2.36-9+deb12u15 [2757 kB]
+#13 6.111 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libsmartcols1 amd64 2.38.1-5+deb12u4 [107 kB]
+#13 6.164 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 util-linux-extra amd64 2.38.1-5+deb12u4 [111 kB]
+#13 6.172 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 util-linux amd64 2.38.1-5+deb12u4 [1177 kB]
+#13 6.407 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libc-bin amd64 2.36-9+deb12u15 [610 kB]
+#13 6.526 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+#13 6.567 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+#13 6.587 Get:10 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+#13 6.628 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 mount amd64 2.38.1-5+deb12u4 [135 kB]
+#13 6.669 Get:12 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+#13 6.708 Get:13 http://deb.debian.org/debian-security bookworm-security/main amd64 passwd amd64 1:4.13.1+dfsg1-0+deb12u1 [970 kB]
+#13 6.909 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libblkid1 amd64 2.38.1-5+deb12u4 [148 kB]
+#13 6.952 Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libmount1 amd64 2.38.1-5+deb12u4 [166 kB]
+#13 6.988 Get:16 http://deb.debian.org/debian-security bookworm-security/main amd64 libuuid1 amd64 2.38.1-5+deb12u4 [29.1 kB]
+#13 6.989 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+#13 7.041 Get:18 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#13 7.421 debconf: delaying package configuration, since apt-utils is not installed
+#13 7.488 Fetched 7920 kB in 2s (4703 kB/s)
+#13 7.526 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 7.541 Preparing to unpack .../bsdutils_1%3a2.38.1-5+deb12u4_amd64.deb ...
+#13 7.552 Unpacking bsdutils (1:2.38.1-5+deb12u4) over (1:2.38.1-5+deb12u3) ...
+#13 7.642 Setting up bsdutils (1:2.38.1-5+deb12u4) ...
+#13 7.689 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 7.699 Preparing to unpack .../login_1%3a4.13.1+dfsg1-0+deb12u1_amd64.deb ...
+#13 7.736 Unpacking login (1:4.13.1+dfsg1-0+deb12u1) over (1:4.13+dfsg1-1+deb12u2) ...
+#13 7.832 Setting up login (1:4.13.1+dfsg1-0+deb12u1) ...
+#13 7.909 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 7.915 Preparing to unpack .../libc6_2.36-9+deb12u15_amd64.deb ...
+#13 7.995 debconf: unable to initialize frontend: Dialog
+#13 7.995 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 7.995 debconf: falling back to frontend: Readline
+#13 7.995 debconf: unable to initialize frontend: Readline
+#13 7.995 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#13 7.995 debconf: falling back to frontend: Teletype
+#13 8.042 Unpacking libc6:amd64 (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#13 9.068 Setting up libc6:amd64 (2.36-9+deb12u15) ...
+#13 9.152 debconf: unable to initialize frontend: Dialog
+#13 9.152 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 9.152 debconf: falling back to frontend: Readline
+#13 9.153 debconf: unable to initialize frontend: Readline
+#13 9.153 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#13 9.153 debconf: falling back to frontend: Teletype
+#13 10.23 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 10.25 Preparing to unpack .../libsmartcols1_2.38.1-5+deb12u4_amd64.deb ...
+#13 10.26 Unpacking libsmartcols1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 10.31 Setting up libsmartcols1:amd64 (2.38.1-5+deb12u4) ...
+#13 10.35 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 10.35 Preparing to unpack .../util-linux-extra_2.38.1-5+deb12u4_amd64.deb ...
+#13 10.36 Unpacking util-linux-extra (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 10.43 Setting up util-linux-extra (2.38.1-5+deb12u4) ...
+#13 10.49 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 10.50 Preparing to unpack .../util-linux_2.38.1-5+deb12u4_amd64.deb ...
+#13 10.52 Unpacking util-linux (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 11.04 Setting up util-linux (2.38.1-5+deb12u4) ...
+#13 11.07 update-alternatives: warning: forcing reinstallation of alternative /bin/more because link group pager is broken
+#13 11.07 update-alternatives: warning: skip creation of /usr/share/man/man1/pager.1.gz because associated file /usr/share/man/man1/more.1.gz (of link group pager) doesn't exist
+#13 11.20 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 11.21 Preparing to unpack .../libc-bin_2.36-9+deb12u15_amd64.deb ...
+#13 11.22 Unpacking libc-bin (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#13 11.36 Setting up libc-bin (2.36-9+deb12u15) ...
+#13 11.47 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 11.47 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
+#13 11.49 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#13 11.54 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#13 11.60 debconf: unable to initialize frontend: Dialog
+#13 11.60 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 11.60 debconf: falling back to frontend: Readline
+#13 11.60 debconf: unable to initialize frontend: Readline
+#13 11.60 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#13 11.60 debconf: falling back to frontend: Teletype
+#13 11.65 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 11.65 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
+#13 11.67 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#13 11.73 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#13 11.76 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 11.77 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
+#13 11.84 debconf: unable to initialize frontend: Dialog
+#13 11.84 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 11.84 debconf: falling back to frontend: Readline
+#13 11.84 debconf: unable to initialize frontend: Readline
+#13 11.84 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#13 11.84 debconf: falling back to frontend: Teletype
+#13 11.87 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#13 12.04 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#13 12.06 Installing new version of config file /etc/security/namespace.init ...
+#13 12.11 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 12.11 Preparing to unpack .../mount_2.38.1-5+deb12u4_amd64.deb ...
+#13 12.12 Unpacking mount (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 12.20 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
+#13 12.21 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#13 12.30 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#13 12.41 debconf: unable to initialize frontend: Dialog
+#13 12.41 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#13 12.41 debconf: falling back to frontend: Readline
+#13 12.41 debconf: unable to initialize frontend: Readline
+#13 12.41 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#13 12.41 debconf: falling back to frontend: Teletype
+#13 12.51 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 12.51 Preparing to unpack .../passwd_1%3a4.13.1+dfsg1-0+deb12u1_amd64.deb ...
+#13 12.53 Unpacking passwd (1:4.13.1+dfsg1-0+deb12u1) over (1:4.13+dfsg1-1+deb12u2) ...
+#13 12.67 Setting up passwd (1:4.13.1+dfsg1-0+deb12u1) ...
+#13 12.74 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 12.74 Preparing to unpack .../libblkid1_2.38.1-5+deb12u4_amd64.deb ...
+#13 12.75 Unpacking libblkid1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 12.80 Setting up libblkid1:amd64 (2.38.1-5+deb12u4) ...
+#13 12.84 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 12.84 Preparing to unpack .../libmount1_2.38.1-5+deb12u4_amd64.deb ...
+#13 12.86 Unpacking libmount1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 12.91 Setting up libmount1:amd64 (2.38.1-5+deb12u4) ...
+#13 12.95 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 12.97 Preparing to unpack .../libuuid1_2.38.1-5+deb12u4_amd64.deb ...
+#13 12.98 Unpacking libuuid1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#13 13.04 Setting up libuuid1:amd64 (2.38.1-5+deb12u4) ...
+#13 13.08 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 13.09 Preparing to unpack .../libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb ...
+#13 13.10 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#13 13.17 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#13 13.21 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#13 13.22 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#13 13.23 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#13 13.28 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#13 13.30 Setting up mount (2.38.1-5+deb12u4) ...
+#13 13.31 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#13 DONE 13.4s
+
+#14 [runtime 3/8] RUN rm -rf /usr/local/lib/node_modules/npm            /usr/local/lib/node_modules/corepack            /usr/local/bin/npm            /usr/local/bin/npx            /usr/local/bin/corepack            /usr/local/bin/yarn            /usr/local/bin/yarnpkg            /opt/yarn*
+#14 DONE 1.2s
+
+#15 [runtime 4/8] WORKDIR /app
+#15 DONE 0.0s
+
+#16 [runtime 5/8] COPY --from=builder --chown=node:node /app/public ./public
+#16 DONE 0.1s
+
+#17 [runtime 6/8] COPY --from=builder --chown=node:node /app/.next/standalone ./
+#17 DONE 1.2s
+
+#18 [runtime 7/8] COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+#18 DONE 0.1s
+
+#19 [runtime 8/8] RUN mkdir -p .next/cache &&     chown -R node:node .next
+#19 DONE 1.2s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.4s done
+#20 writing image sha256:7ea0c12aa573a69f0b92fbcc7638d7d9c7ba3d9eb556e5ae64789210b4474642 done
+#20 naming to docker.io/library/fincore-web:security-validation done
+#20 DONE 0.4s

@@ -1,0 +1,319 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.65kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 1.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 238B done
+#3 DONE 0.0s
+
+#4 [builder 1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 1.79kB done
+#5 DONE 0.0s
+
+#6 [builder 2/6] WORKDIR /build
+#6 CACHED
+
+#7 [builder 3/6] COPY requirements-lock.txt ./
+#7 CACHED
+
+#8 [builder 4/6] RUN python -m venv /opt/venv
+#8 CACHED
+
+#9 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install -r requirements-lock.txt &&     python -m pip check
+#9 1.277 Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages (26.2.2)
+#9 1.557 Collecting pip
+#9 1.704   Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+#9 1.732 Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+#9 2.593    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 2.4 MB/s  0:00:00
+#9 2.649 Installing collected packages: pip
+#9 2.649   Attempting uninstall: pip
+#9 2.652     Found existing installation: pip 26.2.2
+#9 2.705     Uninstalling pip-26.2.2:
+#9 3.478       Successfully uninstalled pip-26.2.2
+#9 4.967 Successfully installed pip-26.3.1
+#9 5.604 Collecting annotated-doc==0.0.7 (from -r requirements-lock.txt (line 1))
+#9 5.676   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#9 5.699 Collecting annotated-types==0.8.0 (from -r requirements-lock.txt (line 2))
+#9 5.718   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 5.752 Collecting anyio==4.16.0 (from -r requirements-lock.txt (line 3))
+#9 5.769   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 5.800 Collecting certifi==2026.11.20 (from -r requirements-lock.txt (line 4))
+#9 5.818   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 5.843 Collecting click==8.5.1 (from -r requirements-lock.txt (line 5))
+#9 5.871   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 5.899 Collecting colorama==0.4.6 (from -r requirements-lock.txt (line 6))
+#9 5.918   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#9 7.046 Collecting coverage==7.18.0 (from -r requirements-lock.txt (line 7))
+#9 7.067   Downloading coverage-7.18.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#9 7.138 Collecting fastapi==0.168.1 (from -r requirements-lock.txt (line 8))
+#9 7.160   Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+#9 7.195 Collecting h11==0.16.0 (from -r requirements-lock.txt (line 9))
+#9 7.215   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 7.246 Collecting httpcore==1.0.9 (from -r requirements-lock.txt (line 10))
+#9 7.272   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 7.322 Collecting httptools==0.9.0 (from -r requirements-lock.txt (line 11))
+#9 7.338   Downloading httptools-0.9.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#9 7.386 Collecting httpx==0.29.0 (from -r requirements-lock.txt (line 12))
+#9 7.411   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#9 7.435 Collecting idna==3.22 (from -r requirements-lock.txt (line 13))
+#9 7.457   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#9 7.477 Collecting iniconfig==2.3.1 (from -r requirements-lock.txt (line 14))
+#9 7.501   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#9 8.009 Collecting numpy==2.5.5 (from -r requirements-lock.txt (line 15))
+#9 8.119   Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#9 8.158 Collecting opentelemetry-api==1.46.1 (from -r requirements-lock.txt (line 16))
+#9 8.182   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#9 8.233 Collecting packaging==26.4 (from -r requirements-lock.txt (line 17))
+#9 8.326   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#9 8.635 Collecting pgvector==0.5.1 (from -r requirements-lock.txt (line 18))
+#9 8.656   Downloading pgvector-0.5.1-py3-none-any.whl.metadata (19 kB)
+#9 8.909 Collecting pluggy==1.7.0 (from -r requirements-lock.txt (line 19))
+#9 8.928   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 9.019 Collecting psycopg==3.3.10 (from -r requirements-lock.txt (line 20))
+#9 9.037   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#9 9.342 Collecting psycopg-binary==3.3.10 (from -r requirements-lock.txt (line 21))
+#9 9.364   Downloading psycopg_binary-3.3.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#9 9.407 Collecting psycopg-pool==3.3.4 (from -r requirements-lock.txt (line 22))
+#9 9.425   Downloading psycopg_pool-3.3.4-py3-none-any.whl.metadata (2.8 kB)
+#9 9.613 Collecting pydantic==2.14.4 (from -r requirements-lock.txt (line 23))
+#9 9.633   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#9 9.693 Collecting pydantic-settings==2.16.4 (from -r requirements-lock.txt (line 24))
+#9 9.711   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#9 ...
+
+#10 [runtime  2/10] RUN apt-get update &&     apt-get upgrade -y --no-install-recommends &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
+#10 0.553 Hit:1 http://deb.debian.org/debian trixie InRelease
+#10 0.702 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#10 0.731 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#10 0.750 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#10 3.448 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#10 3.462 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [331 kB]
+#10 4.591 Fetched 10.1 MB in 4s (2446 kB/s)
+#10 4.591 Reading package lists...
+#10 5.575 Reading package lists...
+#10 6.430 Building dependency tree...
+#10 6.671 Reading state information...
+#10 6.868 Calculating upgrade...
+#10 7.393 The following packages will be upgraded:
+#10 7.411   libc-bin libc6 libssl3t64 libzstd1 login.defs openssl
+#10 7.412   openssl-provider-legacy passwd
+#10 7.479 8 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#10 7.479 Need to get 9533 kB of archives.
+#10 7.479 After this operation, 14.3 kB of additional disk space will be used.
+#10 7.479 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+#10 8.168 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+#10 8.250 Get:3 http://deb.debian.org/debian-security trixie-security/main amd64 login.defs all 1:4.17.5-0+deb13u1 [186 kB]
+#10 8.323 Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 passwd amd64 1:4.17.5-0+deb13u1 [1227 kB]
+#10 8.548 Get:5 http://deb.debian.org/debian-security trixie-security/main amd64 openssl-provider-legacy amd64 3.5.10-1~deb13u1 [326 kB]
+#10 8.641 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libzstd1 amd64 1.5.7+dfsg-1+deb13u1 [304 kB]
+#10 8.685 Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libssl3t64 amd64 3.5.10-1~deb13u1 [2472 kB]
+#10 9.330 Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 openssl amd64 3.5.10-1~deb13u1 [1524 kB]
+#10 10.11 debconf: unable to initialize frontend: Dialog
+#10 10.11 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 10.11 debconf: falling back to frontend: Readline
+#10 10.11 debconf: unable to initialize frontend: Readline
+#10 10.11 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 8.)
+#10 10.11 debconf: falling back to frontend: Teletype
+#10 10.12 debconf: unable to initialize frontend: Teletype
+#10 10.12 debconf: (This frontend requires a controlling tty.)
+#10 10.12 debconf: falling back to frontend: Noninteractive
+#10 ...
+
+#9 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install -r requirements-lock.txt &&     python -m pip check
+#9 11.02 Collecting pydantic_core==2.50.5 (from -r requirements-lock.txt (line 25))
+#9 11.04   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#9 11.07 Collecting Pygments==2.21.0 (from -r requirements-lock.txt (line 26))
+#9 11.09   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#9 11.15 Collecting pytest==9.2.0 (from -r requirements-lock.txt (line 27))
+#9 11.17   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#9 11.21 Collecting pytest-asyncio==1.5.0 (from -r requirements-lock.txt (line 28))
+#9 11.28   Downloading pytest_asyncio-1.5.0-py3-none-any.whl.metadata (4.4 kB)
+#9 11.35 Collecting pytest-cov==7.1.0 (from -r requirements-lock.txt (line 29))
+#9 11.37   Downloading pytest_cov-7.1.0-py3-none-any.whl.metadata (32 kB)
+#9 11.41 Collecting python-dotenv==1.2.4 (from -r requirements-lock.txt (line 30))
+#9 11.43   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#9 11.49 Collecting PyYAML==6.0.5 (from -r requirements-lock.txt (line 31))
+#9 11.52   Downloading pyyaml-6.0.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#9 11.57 Collecting redis==8.2.1 (from -r requirements-lock.txt (line 32))
+#9 11.61   Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+#9 11.65 Collecting starlette==1.10.0 (from -r requirements-lock.txt (line 33))
+#9 11.67   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#9 11.70 Collecting tenacity==9.2.1 (from -r requirements-lock.txt (line 34))
+#9 11.74   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#9 11.76 Collecting typing-inspection==0.4.5 (from -r requirements-lock.txt (line 35))
+#9 11.80   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#9 11.84 Collecting typing_extensions==4.16.0 (from -r requirements-lock.txt (line 36))
+#9 11.86   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 11.89 Collecting tzdata==2026.6 (from -r requirements-lock.txt (line 37))
+#9 11.92   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 11.98 Collecting uvicorn==0.58.0 (from -r requirements-lock.txt (line 38))
+#9 12.01   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#9 12.11 Collecting watchfiles==1.3.0 (from -r requirements-lock.txt (line 39))
+#9 12.13   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#9 12.32 Collecting websockets==17.4 (from -r requirements-lock.txt (line 40))
+#9 12.34   Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#9 12.39 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#9 12.41 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 12.43 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 12.46 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 12.56 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 12.62 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#9 12.66 Downloading coverage-7.18.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (265 kB)
+#9 12.80 Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+#9 12.85 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 12.90 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 12.94 Downloading httptools-0.9.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (520 kB)
+#9 13.08 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#9 13.12 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 13.17 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#9 13.19 Downloading numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#9 ...
+
+#10 [runtime  2/10] RUN apt-get update &&     apt-get upgrade -y --no-install-recommends &&     apt-get clean &&     rm -rf /var/lib/apt/lists/*
+#10 11.22 Preconfiguring packages ...
+#10 11.33 Fetched 9533 kB in 2s (4267 kB/s)
+#10 11.39 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 11.41 Preparing to unpack .../libc6_2.41-12+deb13u6_amd64.deb ...
+#10 11.49 debconf: unable to initialize frontend: Dialog
+#10 11.49 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 11.49 debconf: falling back to frontend: Readline
+#10 11.49 debconf: unable to initialize frontend: Readline
+#10 11.49 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#10 11.49 debconf: falling back to frontend: Teletype
+#10 11.50 debconf: unable to initialize frontend: Teletype
+#10 11.50 debconf: (This frontend requires a controlling tty.)
+#10 11.50 debconf: falling back to frontend: Noninteractive
+#10 11.56 Unpacking libc6:amd64 (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+#10 12.72 Setting up libc6:amd64 (2.41-12+deb13u6) ...
+#10 12.84 debconf: unable to initialize frontend: Dialog
+#10 12.84 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 12.84 debconf: falling back to frontend: Readline
+#10 12.84 debconf: unable to initialize frontend: Readline
+#10 12.84 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#10 12.84 debconf: falling back to frontend: Teletype
+#10 12.86 debconf: unable to initialize frontend: Teletype
+#10 12.86 debconf: (This frontend requires a controlling tty.)
+#10 12.86 debconf: falling back to frontend: Noninteractive
+#10 12.96 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 12.97 Preparing to unpack .../libc-bin_2.41-12+deb13u6_amd64.deb ...
+#10 12.99 Unpacking libc-bin (2.41-12+deb13u6) over (2.41-12+deb13u5) ...
+#10 13.16 Setting up libc-bin (2.41-12+deb13u6) ...
+#10 13.27 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 13.28 Preparing to unpack .../login.defs_1%3a4.17.5-0+deb13u1_all.deb ...
+#10 13.30 Unpacking login.defs (1:4.17.5-0+deb13u1) over (1:4.17.4-2) ...
+#10 13.36 Setting up login.defs (1:4.17.5-0+deb13u1) ...
+#10 13.44 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 13.45 Preparing to unpack .../passwd_1%3a4.17.5-0+deb13u1_amd64.deb ...
+#10 13.49 Unpacking passwd (1:4.17.5-0+deb13u1) over (1:4.17.4-2) ...
+#10 13.68 Setting up passwd (1:4.17.5-0+deb13u1) ...
+#10 13.75 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 13.75 Preparing to unpack .../openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb ...
+#10 13.76 Unpacking openssl-provider-legacy (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#10 13.81 Setting up openssl-provider-legacy (3.5.10-1~deb13u1) ...
+#10 13.85 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 13.86 Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb ...
+#10 13.87 Unpacking libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+#10 13.96 Setting up libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) ...
+#10 14.01 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 14.02 Preparing to unpack .../libssl3t64_3.5.10-1~deb13u1_amd64.deb ...
+#10 14.04 Unpacking libssl3t64:amd64 (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#10 14.32 Setting up libssl3t64:amd64 (3.5.10-1~deb13u1) ...
+#10 14.37 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#10 14.40 Preparing to unpack .../openssl_3.5.10-1~deb13u1_amd64.deb ...
+#10 14.41 Unpacking openssl (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#10 14.50 Setting up openssl (3.5.10-1~deb13u1) ...
+#10 14.52 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#10 DONE 14.6s
+
+#11 [runtime  3/10] RUN /usr/local/bin/python -m pip uninstall -y pip &&     rm -rf /usr/local/lib/python3.13/ensurepip
+#11 1.880 Found existing installation: pip 26.2.2
+#11 1.940 Uninstalling pip-26.2.2:
+#11 2.259   Successfully uninstalled pip-26.2.2
+#11 2.277 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 DONE 2.4s
+
+#9 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install -r requirements-lock.txt &&     python -m pip check
+#9 ...
+
+#12 [runtime  4/10] RUN groupadd --system fincore &&     useradd --system --gid fincore --create-home fincore
+#12 DONE 0.3s
+
+#9 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install -r requirements-lock.txt &&     python -m pip check
+#9 ...
+
+#13 [runtime  5/10] WORKDIR /app
+#13 DONE 0.0s
+
+#9 [builder 5/6] RUN python -m pip install --upgrade pip &&     python -m pip install -r requirements-lock.txt &&     python -m pip check
+#9 18.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 3.1 MB/s  0:00:05
+#9 18.22 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#9 18.25 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 18.30 Downloading pgvector-0.5.1-py3-none-any.whl (31 kB)
+#9 18.32 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#9 18.34 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#9 18.41 Downloading psycopg_binary-3.3.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#9 19.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 3.6 MB/s  0:00:01
+#9 19.52 Downloading psycopg_pool-3.3.4-py3-none-any.whl (42 kB)
+#9 19.54 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 19.67 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#9 19.70 Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 20.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.2 MB/s  0:00:00
+#9 20.25 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#9 20.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.0 MB/s  0:00:00
+#9 20.52 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#9 20.62 Downloading pytest_asyncio-1.5.0-py3-none-any.whl (17 kB)
+#9 20.64 Downloading pytest_cov-7.1.0-py3-none-any.whl (22 kB)
+#9 20.67 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#9 20.69 Downloading pyyaml-6.0.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (839 kB)
+#9 20.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 839.5/839.5 kB 5.2 MB/s  0:00:00
+#9 20.87 Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+#9 20.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 6.6 MB/s  0:00:00
+#9 21.01 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 21.03 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+#9 21.06 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 21.08 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 21.10 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 21.17 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#9 21.20 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#9 21.29 Downloading websockets-17.4-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#9 21.58 Installing collected packages: websockets, tzdata, typing_extensions, tenacity, redis, PyYAML, python-dotenv, Pygments, psycopg-binary, psycopg, pluggy, pgvector, packaging, numpy, iniconfig, idna, httptools, h11, coverage, colorama, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pytest, pydantic_core, psycopg-pool, opentelemetry-api, httpcore, anyio, watchfiles, starlette, pytest-cov, pytest-asyncio, pydantic, httpx, pydantic-settings, fastapi
+#9 27.72 
+#9 27.72 Successfully installed PyYAML-6.0.5 Pygments-2.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 colorama-0.4.6 coverage-7.18.0 fastapi-0.168.1 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 numpy-2.5.5 opentelemetry-api-1.46.1 packaging-26.4 pgvector-0.5.1 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 psycopg-pool-3.3.4 pydantic-2.14.4 pydantic-settings-2.16.4 pydantic_core-2.50.5 pytest-9.2.0 pytest-asyncio-1.5.0 pytest-cov-7.1.0 python-dotenv-1.2.4 redis-8.2.1 starlette-1.10.0 tenacity-9.2.1 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 uvicorn-0.58.0 watchfiles-1.3.0 websockets-17.4
+#9 28.33 No broken requirements found.
+#9 DONE 28.5s
+
+#14 [builder 6/6] RUN python -m pip uninstall -y pip
+#14 0.565 Found existing installation: pip 26.3.1
+#14 0.610 Uninstalling pip-26.3.1:
+#14 1.157   Successfully uninstalled pip-26.3.1
+#14 DONE 1.3s
+
+#15 [runtime  6/10] COPY --from=builder /opt/venv /opt/venv
+#15 DONE 1.9s
+
+#16 [runtime  7/10] COPY --chown=fincore:fincore app ./app
+#16 DONE 0.1s
+
+#17 [runtime  8/10] COPY --chown=fincore:fincore prompts ./prompts
+#17 DONE 0.0s
+
+#18 [runtime  9/10] COPY --chown=fincore:fincore datasets ./datasets
+#18 DONE 0.0s
+
+#19 [runtime 10/10] COPY --chown=fincore:fincore run_server.py ./
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 1.4s done
+#20 writing image sha256:6de0ac826a904d2c7a153208c761c0981979cf77a51a3fb1c2d574a73433a36d done
+#20 naming to docker.io/library/fincore-analytics:security-validation done
+#20 DONE 1.4s
