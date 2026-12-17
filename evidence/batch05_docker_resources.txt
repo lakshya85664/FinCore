@@ -1,0 +1,15 @@
+CONTAINER ID   NAME                            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+7343dffe1cae   fincore-reconciliation-worker   0.01%     23.08MiB / 384MiB     6.01%     215kB / 700kB     20.5kB / 0B       12
+6eb1a71767f6   fincore-notification-worker     0.95%     44.36MiB / 384MiB     11.55%    128kB / 378kB     5.64MB / 0B       12
+4827097c84c2   fincore-payment-worker          0.18%     33.94MiB / 384MiB     8.84%     246kB / 372kB     45.1kB / 0B       12
+4946ebdf79ca   fincore-web                     0.00%     68.86MiB / 768MiB     8.97%     251kB / 206kB     1.95MB / 438kB    12
+fd472334c2a0   fincore-analytics               0.34%     66.25MiB / 768MiB     8.63%     11.8kB / 21.6kB   55.1MB / 0B       18
+a111d3e99b27   fincore-api                     0.04%     43.05MiB / 512MiB     8.41%     98.6kB / 86.3kB   9.33MB / 0B       12
+66a48ec4f81f   fincore-postgres                10.40%    72.19MiB / 2.767GiB   2.55%     13.5MB / 6.04MB   117MB / 44.2MB    11
+2a6a8d821c98   fincore-redis                   0.48%     9.23MiB / 2.767GiB    0.33%     3.52MB / 942kB    30.9MB / 2.66MB   6
+f0a6bf9b4c28   worksphere-web                  0.00%     90.79MiB / 2.767GiB   3.20%     3.47kB / 1.72kB   68.1MB / 4.1kB    23
+311ae5f01920   worksphere-analytics            0.27%     60.59MiB / 2.767GiB   2.14%     2.35kB / 126B     61.6MB / 0B       6
+05c7984d24fe   worksphere-api                  1.03%     99.13MiB / 2.767GiB   3.50%     455kB / 1.85MB    197MB / 8.19kB    29
+8f0a6d79bcdf   worksphere-gateway              0.00%     15.96MiB / 2.767GiB   0.56%     3.63kB / 1.52kB   9.67MB / 4.1kB    17
+0d5ad15d3a9f   worksphere-postgres             0.00%     36.71MiB / 2.767GiB   1.30%     8.13kB / 7.76kB   47.3MB / 328kB    7
+d3307aed93da   worksphere-redis                9.72%     10.19MiB / 2.767GiB   0.36%     1.84MB / 438kB    15.2MB / 1.45MB   6

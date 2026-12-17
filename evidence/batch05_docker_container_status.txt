@@ -1,0 +1,9 @@
+NAME                            IMAGE                     COMMAND                  SERVICE                 CREATED          STATUS                    PORTS
+fincore-analytics               fincore-analytics:1.0.0   "python run_server.py"   analytics               13 minutes ago   Up 13 minutes (healthy)   127.0.0.1:8100->8000/tcp
+fincore-api                     fincore-api:1.0.0         "docker-entrypoint.s…"   api                     19 minutes ago   Up 12 minutes (healthy)   127.0.0.1:4100->4100/tcp
+fincore-notification-worker     fincore-api:1.0.0         "docker-entrypoint.s…"   notification-worker     10 minutes ago   Up 10 minutes             4100/tcp
+fincore-payment-worker          fincore-api:1.0.0         "docker-entrypoint.s…"   payment-worker          10 minutes ago   Up 10 minutes             4100/tcp
+fincore-postgres                pgvector/pgvector:pg16    "docker-entrypoint.s…"   postgres                23 hours ago     Up 2 hours (healthy)      127.0.0.1:5433->5432/tcp
+fincore-reconciliation-worker   fincore-api:1.0.0         "docker-entrypoint.s…"   reconciliation-worker   10 minutes ago   Up 10 minutes             4100/tcp
+fincore-redis                   redis:7-alpine            "docker-entrypoint.s…"   redis                   23 hours ago     Up 2 hours (healthy)      127.0.0.1:6380->6379/tcp
+fincore-web                     fincore-web:1.0.0         "docker-entrypoint.s…"   web                     10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:3100->3000/tcp

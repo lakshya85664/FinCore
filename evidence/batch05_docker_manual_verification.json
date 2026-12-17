@@ -1,0 +1,63 @@
+{
+  "project": "FinCore",
+  "batch": "05",
+  "stage": "5.2",
+  "environment": "Local Docker Compose",
+  "verification_date": "2026-12-17",
+  "simulation_mode": true,
+  "containers": {
+    "expected": 8,
+    "running": 8,
+    "healthy": 5,
+    "workers_running": 3
+  },
+  "manual_smoke_tests": {
+    "landing_page": "passed",
+    "login_and_mfa": "passed",
+    "session_restoration": "passed",
+    "wallet_balances": "passed",
+    "wallets_and_beneficiaries": "passed",
+    "transactions_and_refunds": "passed",
+    "payments_and_notifications": "passed",
+    "statements_and_disputes": "passed",
+    "ai_assistant": "passed",
+    "agent_workflows": "passed",
+    "finance_admin_dashboard": "passed",
+    "logout": "passed"
+  },
+  "ai_verification": {
+    "question": "How can I dispute a transaction?",
+    "status": "answered",
+    "source": "Dispute Resolution Procedure",
+    "source_reference": "fincore://policies/disputes/v1",
+    "retrieval_score": 0.344,
+    "provider": "mock"
+  },
+  "database_preservation": {
+    "users": 168,
+    "wallets": 134,
+    "transactions": 585,
+    "ledger_entries": 1170,
+    "knowledge_documents": 8,
+    "agent_runs": 322,
+    "ledger_difference_minor": 0
+  },
+  "regression": {
+    "python_tests_passed": 139,
+    "python_tests_failed": 0,
+    "warnings": 1
+  },
+  "backup": {
+    "created": true,
+    "archive_readable": true,
+    "restore_tested": false,
+    "excluded_from_git": true
+  },
+  "limitations": [
+    "Local simulation environment",
+    "Mock AI and payment providers",
+    "Worker-specific health checks pending",
+    "Production HTTPS deployment pending"
+  ],
+  "overall_status": "passed"
+}

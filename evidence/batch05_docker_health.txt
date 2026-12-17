@@ -1,0 +1,4 @@
+{"service":"fincore-api","status":"healthy","simulation":true} 
+{"service":"fincore-api","status":"ready","database":"connected"} 
+{"service":"fincore-analytics","status":"healthy","simulation":true,"ai_provider":"mock"} 
+{"service":"fincore-analytics","status":"ready","database":"connected"}

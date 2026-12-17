@@ -1,0 +1,5 @@
+ ledger_difference_minor 
+-------------------------
+                       0
+(1 row)
+

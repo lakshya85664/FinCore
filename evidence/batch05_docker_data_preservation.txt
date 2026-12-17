@@ -1,0 +1,5 @@
+ users | wallets | transactions | ledger_entries | knowledge_documents | agent_runs 
+-------+---------+--------------+----------------+---------------------+------------
+   168 |     134 |          585 |           1170 |                   8 |        322
+(1 row)
+

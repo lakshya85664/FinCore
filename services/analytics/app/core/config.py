@@ -5,7 +5,16 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-ROOT_DIR = Path(__file__).resolve().parents[4]
+SERVICE_DIR = Path(__file__).resolve().parents[2]
+
+ROOT_DIR = next(
+    (
+        parent
+        for parent in SERVICE_DIR.parents
+        if (parent / "docker-compose.yml").is_file()
+    ),
+    SERVICE_DIR,
+)
 
 
 class Settings(BaseSettings):

@@ -1,0 +1,187 @@
+;
+; Archive created at 2026-12-17 12:28:56 UTC
+;     dbname: fincore
+;     TOC Entries: 176
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16 (Debian 16.16-1.pgdg13+1)
+;     Dumped by pg_dump version: 16.16 (Debian 16.16-1.pgdg13+1)
+;
+;
+; Selected TOC Entries:
+;
+2; 3079 16398 EXTENSION - pgcrypto 
+4086; 0 0 COMMENT - EXTENSION pgcrypto 
+3; 3079 16435 EXTENSION - vector 
+4087; 0 0 COMMENT - EXTENSION vector 
+265; 1255 17176 FUNCTION public prevent_ledger_mutation() fincore
+395; 1255 17178 FUNCTION public verify_transaction_ledger() fincore
+236; 1259 17124 TABLE public agent_runs fincore
+235; 1259 17105 TABLE public ai_requests fincore
+237; 1259 17148 TABLE public approvals fincore
+232; 1259 17054 TABLE public audit_events fincore
+221; 1259 16805 TABLE public auth_challenges fincore
+223; 1259 16844 TABLE public beneficiaries fincore
+230; 1259 17007 TABLE public disputes fincore
+226; 1259 16931 TABLE public holds fincore
+234; 1259 17090 TABLE public knowledge_chunks fincore
+233; 1259 17074 TABLE public knowledge_documents fincore
+225; 1259 16910 TABLE public ledger_entries fincore
+240; 1259 17310 TABLE public notification_contacts fincore
+238; 1259 17234 TABLE public notification_events fincore
+227; 1259 16946 TABLE public payment_intents fincore
+239; 1259 17260 TABLE public payment_outbox fincore
+228; 1259 16976 TABLE public provider_events fincore
+242; 1259 17347 TABLE public reconciliation_findings fincore
+241; 1259 17332 TABLE public reconciliation_runs fincore
+231; 1259 17033 TABLE public risk_alerts fincore
+217; 1259 16390 TABLE public schema_migrations fincore
+220; 1259 16789 TABLE public sessions fincore
+229; 1259 16988 TABLE public settlements fincore
+218; 1259 16764 TABLE public tenants fincore
+224; 1259 16868 TABLE public transactions fincore
+219; 1259 16771 TABLE public users fincore
+222; 1259 16819 TABLE public wallets fincore
+4073; 0 17124 TABLE DATA public agent_runs fincore
+4072; 0 17105 TABLE DATA public ai_requests fincore
+4074; 0 17148 TABLE DATA public approvals fincore
+4069; 0 17054 TABLE DATA public audit_events fincore
+4058; 0 16805 TABLE DATA public auth_challenges fincore
+4060; 0 16844 TABLE DATA public beneficiaries fincore
+4067; 0 17007 TABLE DATA public disputes fincore
+4063; 0 16931 TABLE DATA public holds fincore
+4071; 0 17090 TABLE DATA public knowledge_chunks fincore
+4070; 0 17074 TABLE DATA public knowledge_documents fincore
+4062; 0 16910 TABLE DATA public ledger_entries fincore
+4077; 0 17310 TABLE DATA public notification_contacts fincore
+4075; 0 17234 TABLE DATA public notification_events fincore
+4064; 0 16946 TABLE DATA public payment_intents fincore
+4076; 0 17260 TABLE DATA public payment_outbox fincore
+4065; 0 16976 TABLE DATA public provider_events fincore
+4079; 0 17347 TABLE DATA public reconciliation_findings fincore
+4078; 0 17332 TABLE DATA public reconciliation_runs fincore
+4068; 0 17033 TABLE DATA public risk_alerts fincore
+4054; 0 16390 TABLE DATA public schema_migrations fincore
+4057; 0 16789 TABLE DATA public sessions fincore
+4066; 0 16988 TABLE DATA public settlements fincore
+4055; 0 16764 TABLE DATA public tenants fincore
+4061; 0 16868 TABLE DATA public transactions fincore
+4056; 0 16771 TABLE DATA public users fincore
+4059; 0 16819 TABLE DATA public wallets fincore
+3835; 2606 17135 CONSTRAINT public agent_runs agent_runs_pkey fincore
+3837; 2606 17137 CONSTRAINT public agent_runs agent_runs_tenant_id_user_id_idempotency_key_key fincore
+3830; 2606 17113 CONSTRAINT public ai_requests ai_requests_pkey fincore
+3841; 2606 17158 CONSTRAINT public approvals approvals_pkey fincore
+3818; 2606 17063 CONSTRAINT public audit_events audit_events_pkey fincore
+3770; 2606 16813 CONSTRAINT public auth_challenges auth_challenges_pkey fincore
+3776; 2606 16852 CONSTRAINT public beneficiaries beneficiaries_owner_id_wallet_id_key fincore
+3778; 2606 16850 CONSTRAINT public beneficiaries beneficiaries_pkey fincore
+3814; 2606 17017 CONSTRAINT public disputes disputes_pkey fincore
+3793; 2606 16940 CONSTRAINT public holds holds_pkey fincore
+3826; 2606 17099 CONSTRAINT public knowledge_chunks knowledge_chunks_document_id_chunk_index_key fincore
+3828; 2606 17097 CONSTRAINT public knowledge_chunks knowledge_chunks_pkey fincore
+3821; 2606 17082 CONSTRAINT public knowledge_documents knowledge_documents_pkey fincore
+3823; 2606 17084 CONSTRAINT public knowledge_documents knowledge_documents_tenant_id_source_reference_key fincore
+3787; 2606 16918 CONSTRAINT public ledger_entries ledger_entries_pkey fincore
+3789; 2606 16920 CONSTRAINT public ledger_entries ledger_entries_transaction_id_direction_key fincore
+3856; 2606 17317 CONSTRAINT public notification_contacts notification_contacts_pkey fincore
+3847; 2606 17249 CONSTRAINT public notification_events notification_events_idempotency_key_key fincore
+3849; 2606 17247 CONSTRAINT public notification_events notification_events_pkey fincore
+3798; 2606 16958 CONSTRAINT public payment_intents payment_intents_pkey fincore
+3800; 2606 16960 CONSTRAINT public payment_intents payment_intents_provider_reference_key fincore
+3852; 2606 17274 CONSTRAINT public payment_outbox payment_outbox_deduplication_key_key fincore
+3854; 2606 17272 CONSTRAINT public payment_outbox payment_outbox_pkey fincore
+3804; 2606 16985 CONSTRAINT public provider_events provider_events_pkey fincore
+3806; 2606 16987 CONSTRAINT public provider_events provider_events_provider_event_id_key fincore
+3861; 2606 17353 CONSTRAINT public reconciliation_findings reconciliation_findings_pkey fincore
+3863; 2606 17355 CONSTRAINT public reconciliation_findings reconciliation_findings_run_id_payment_intent_id_finding_ty_key fincore
+3859; 2606 17341 CONSTRAINT public reconciliation_runs reconciliation_runs_pkey fincore
+3816; 2606 17043 CONSTRAINT public risk_alerts risk_alerts_pkey fincore
+3758; 2606 16397 CONSTRAINT public schema_migrations schema_migrations_pkey fincore
+3766; 2606 16797 CONSTRAINT public sessions sessions_pkey fincore
+3768; 2606 16799 CONSTRAINT public sessions sessions_refresh_hash_key fincore
+3810; 2606 16996 CONSTRAINT public settlements settlements_payment_intent_id_key fincore
+3812; 2606 16994 CONSTRAINT public settlements settlements_pkey fincore
+3760; 2606 16770 CONSTRAINT public tenants tenants_pkey fincore
+3782; 2606 16881 CONSTRAINT public transactions transactions_pkey fincore
+3785; 2606 16883 CONSTRAINT public transactions transactions_tenant_id_actor_id_idempotency_key_key fincore
+3762; 2606 16783 CONSTRAINT public users users_email_key fincore
+3764; 2606 16781 CONSTRAINT public users users_pkey fincore
+3774; 2606 16833 CONSTRAINT public wallets wallets_pkey fincore
+3791; 1259 17175 INDEX public active_holds_idx fincore
+3838; 1259 17200 INDEX public agent_runs_tenant_state_idx fincore
+3839; 1259 17199 INDEX public approvals_one_per_run fincore
+3842; 1259 17201 INDEX public approvals_status_idx fincore
+3819; 1259 17173 INDEX public audit_tenant_idx fincore
+3831; 1259 17193 INDEX public idx_ai_requests_correlation fincore
+3832; 1259 17195 INDEX public idx_ai_requests_status fincore
+3833; 1259 17194 INDEX public idx_ai_requests_tenant_created fincore
+3843; 1259 17276 INDEX public idx_notification_events_status fincore
+3844; 1259 17330 INDEX public idx_notifications_pending fincore
+3845; 1259 17331 INDEX public idx_notifications_tenant fincore
+3794; 1259 17219 INDEX public idx_payment_intents_idempotency fincore
+3795; 1259 17220 INDEX public idx_payment_intents_owner fincore
+3796; 1259 17221 INDEX public idx_payment_intents_status fincore
+3850; 1259 17275 INDEX public idx_payment_outbox_pending fincore
+3771; 1259 17289 INDEX public idx_payment_system_wallet fincore
+3801; 1259 17290 INDEX public idx_provider_events_payment fincore
+3802; 1259 17228 INDEX public idx_provider_events_status fincore
+3857; 1259 17366 INDEX public idx_reconciliation_runs_tenant fincore
+3807; 1259 17291 INDEX public idx_settlements_reconciliation fincore
+3808; 1259 17233 INDEX public idx_settlements_transaction fincore
+3824; 1259 17174 INDEX public knowledge_tenant_idx fincore
+3790; 1259 17172 INDEX public ledger_wallet_idx fincore
+3779; 1259 16909 INDEX public one_reversal_per_transaction fincore
+3780; 1259 17171 INDEX public transactions_destination_idx fincore
+3783; 1259 17170 INDEX public transactions_source_idx fincore
+3772; 1259 17169 INDEX public wallets_owner_idx fincore
+3909; 2620 17177 TRIGGER public ledger_entries immutable_ledger fincore
+3908; 2620 17181 TRIGGER public transactions verify_completed_transaction fincore
+3910; 2620 17179 TRIGGER public ledger_entries verify_ledger_entries fincore
+3897; 2606 17138 FK CONSTRAINT public agent_runs agent_runs_tenant_id_fkey fincore
+3898; 2606 17143 FK CONSTRAINT public agent_runs agent_runs_user_id_fkey fincore
+3895; 2606 17114 FK CONSTRAINT public ai_requests ai_requests_tenant_id_fkey fincore
+3896; 2606 17119 FK CONSTRAINT public ai_requests ai_requests_user_id_fkey fincore
+3899; 2606 17159 FK CONSTRAINT public approvals approvals_agent_run_id_fkey fincore
+3900; 2606 17164 FK CONSTRAINT public approvals approvals_reviewer_id_fkey fincore
+3891; 2606 17069 FK CONSTRAINT public audit_events audit_events_actor_id_fkey fincore
+3892; 2606 17064 FK CONSTRAINT public audit_events audit_events_tenant_id_fkey fincore
+3866; 2606 16814 FK CONSTRAINT public auth_challenges auth_challenges_user_id_fkey fincore
+3869; 2606 16858 FK CONSTRAINT public beneficiaries beneficiaries_owner_id_fkey fincore
+3870; 2606 16853 FK CONSTRAINT public beneficiaries beneficiaries_tenant_id_fkey fincore
+3871; 2606 16863 FK CONSTRAINT public beneficiaries beneficiaries_wallet_id_fkey fincore
+3886; 2606 17018 FK CONSTRAINT public disputes disputes_tenant_id_fkey fincore
+3887; 2606 17028 FK CONSTRAINT public disputes disputes_transaction_id_fkey fincore
+3888; 2606 17023 FK CONSTRAINT public disputes disputes_user_id_fkey fincore
+3879; 2606 16941 FK CONSTRAINT public holds holds_wallet_id_fkey fincore
+3894; 2606 17100 FK CONSTRAINT public knowledge_chunks knowledge_chunks_document_id_fkey fincore
+3893; 2606 17085 FK CONSTRAINT public knowledge_documents knowledge_documents_tenant_id_fkey fincore
+3877; 2606 16921 FK CONSTRAINT public ledger_entries ledger_entries_transaction_id_fkey fincore
+3878; 2606 16926 FK CONSTRAINT public ledger_entries ledger_entries_wallet_id_fkey fincore
+3904; 2606 17318 FK CONSTRAINT public notification_contacts notification_contacts_user_id_fkey fincore
+3901; 2606 17325 FK CONSTRAINT public notification_events notification_events_payment_intent_id_fkey fincore
+3902; 2606 17250 FK CONSTRAINT public notification_events notification_events_tenant_id_fkey fincore
+3903; 2606 17255 FK CONSTRAINT public notification_events notification_events_user_id_fkey fincore
+3880; 2606 16961 FK CONSTRAINT public payment_intents payment_intents_tenant_id_fkey fincore
+3881; 2606 16966 FK CONSTRAINT public payment_intents payment_intents_user_id_fkey fincore
+3882; 2606 16971 FK CONSTRAINT public payment_intents payment_intents_wallet_id_fkey fincore
+3883; 2606 17223 FK CONSTRAINT public provider_events provider_events_payment_intent_id_fkey fincore
+3906; 2606 17361 FK CONSTRAINT public reconciliation_findings reconciliation_findings_payment_intent_id_fkey fincore
+3907; 2606 17356 FK CONSTRAINT public reconciliation_findings reconciliation_findings_run_id_fkey fincore
+3905; 2606 17342 FK CONSTRAINT public reconciliation_runs reconciliation_runs_tenant_id_fkey fincore
+3889; 2606 17044 FK CONSTRAINT public risk_alerts risk_alerts_tenant_id_fkey fincore
+3890; 2606 17049 FK CONSTRAINT public risk_alerts risk_alerts_transaction_id_fkey fincore
+3865; 2606 16800 FK CONSTRAINT public sessions sessions_user_id_fkey fincore
+3884; 2606 16997 FK CONSTRAINT public settlements settlements_payment_intent_id_fkey fincore
+3885; 2606 17002 FK CONSTRAINT public settlements settlements_transaction_id_fkey fincore
+3872; 2606 16889 FK CONSTRAINT public transactions transactions_actor_id_fkey fincore
+3873; 2606 16899 FK CONSTRAINT public transactions transactions_destination_wallet_id_fkey fincore
+3874; 2606 16904 FK CONSTRAINT public transactions transactions_original_transaction_id_fkey fincore
+3875; 2606 16894 FK CONSTRAINT public transactions transactions_source_wallet_id_fkey fincore
+3876; 2606 16884 FK CONSTRAINT public transactions transactions_tenant_id_fkey fincore
+3864; 2606 16784 FK CONSTRAINT public users users_tenant_id_fkey fincore
+3867; 2606 16834 FK CONSTRAINT public wallets wallets_tenant_id_fkey fincore
+3868; 2606 16839 FK CONSTRAINT public wallets wallets_user_id_fkey fincore

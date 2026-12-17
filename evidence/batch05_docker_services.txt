@@ -1,0 +1,8 @@
+postgres
+redis
+analytics
+api
+reconciliation-worker
+web
+notification-worker
+payment-worker

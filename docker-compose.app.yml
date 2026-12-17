@@ -1,0 +1,244 @@
+services:
+  api:
+    image: fincore-api:1.0.0
+
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+
+    container_name: fincore-api
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      APP_ENV: development
+      RUNNING_IN_DOCKER: "true"
+      API_PORT: "4100"
+      ANALYTICS_URL: http://analytics:8000
+
+    ports:
+      - "127.0.0.1:4100:4100"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      analytics:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 512m
+    cpus: 1.0
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4100/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+
+
+  analytics:
+    image: fincore-analytics:1.0.0
+
+    build:
+      context: ./services/analytics
+      dockerfile: Dockerfile
+
+    container_name: fincore-analytics
+    restart: unless-stopped
+    init: true
+
+    env_file:
+      - .env
+
+    environment:
+      RUNNING_IN_DOCKER: "true"
+      ANALYTICS_PORT: "8000"
+      AI_PROVIDER: mock
+      AI_EMBEDDING_PROVIDER: mock
+
+    ports:
+      - "127.0.0.1:8100:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 768m
+    cpus: 1.5
+
+
+  payment-worker:
+    image: fincore-api:1.0.0
+    container_name: fincore-payment-worker
+
+    restart: unless-stopped
+    init: true
+
+    command: ["node", "dist/worker.js"]
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      APP_ENV: development
+      RUNNING_IN_DOCKER: "true"
+
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 384m
+    cpus: 0.75
+
+    healthcheck:
+      disable: true
+
+
+  notification-worker:
+    image: fincore-api:1.0.0
+    container_name: fincore-notification-worker
+
+    restart: unless-stopped
+    init: true
+
+    command: ["node", "dist/notification-worker.js"]
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      APP_ENV: development
+      RUNNING_IN_DOCKER: "true"
+
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 384m
+    cpus: 0.75
+
+    healthcheck:
+      disable: true
+
+
+  reconciliation-worker:
+    image: fincore-api:1.0.0
+    container_name: fincore-reconciliation-worker
+
+    restart: unless-stopped
+    init: true
+
+    command: ["node", "dist/reconciliation-worker.js"]
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      APP_ENV: development
+      RUNNING_IN_DOCKER: "true"
+
+    depends_on:
+      api:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 384m
+    cpus: 0.75
+
+    healthcheck:
+      disable: true
+
+
+  web:
+    image: fincore-web:1.0.0
+
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+
+      args:
+        NEXT_PUBLIC_API_URL: /api/v1
+        API_PROXY_TARGET: http://api:4100
+
+    container_name: fincore-web
+
+    restart: unless-stopped
+    init: true
+
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: /api/v1
+      API_PROXY_TARGET: http://api:4100
+      APP_ORIGIN: http://localhost:3100
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+
+    ports:
+      - "127.0.0.1:3100:3000"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    networks:
+      - fincore_network
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 768m
+    cpus: 1.0

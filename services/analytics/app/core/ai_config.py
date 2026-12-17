@@ -8,7 +8,15 @@ from pydantic import BaseModel, Field
 
 
 SERVICE_DIR = Path(__file__).resolve().parents[2]
-ROOT_DIR = SERVICE_DIR.parents[1]
+
+ROOT_DIR = next(
+    (
+        parent
+        for parent in SERVICE_DIR.parents
+        if (parent / "docker-compose.yml").is_file()
+    ),
+    SERVICE_DIR,
+)
 
 
 class AISettings(BaseModel):
