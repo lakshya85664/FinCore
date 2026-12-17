@@ -1,0 +1,11 @@
+
+> fincore-api@1.0.0 reconcile
+> tsx src/reconciliation-worker.ts --once
+
+◇ injected env (74) from ..\..\.env
+{"event":"RECONCILIATION_COMPLETED","runId":"66a09869-2d60-4c21-a805-b81afba4e421","tenantId":"33be87a4-a06d-4e0b-b150-74cf037cb9ff","status":"review_required","checkedCount":3,"exceptionCount":2}
+{"event":"RECONCILIATION_COMPLETED","runId":"1b2c9d50-d720-401f-9b88-ff35f0ec3786","tenantId":"3956fc19-d39f-4d4c-80a1-d02867df4838","status":"review_required","checkedCount":3,"exceptionCount":2}
+{"event":"RECONCILIATION_COMPLETED","runId":"fb6cfa88-a8c8-44fb-8c33-855934bdb876","tenantId":"66aab429-1fef-445e-9a41-8afc18def021","status":"matched","checkedCount":1,"exceptionCount":0}
+{"event":"RECONCILIATION_COMPLETED","runId":"3c332225-0e6b-4670-9258-68679b171748","tenantId":"9a264246-fca2-43b4-b1c7-c90b336524b9","status":"review_required","checkedCount":3,"exceptionCount":2}
+{"event":"RECONCILIATION_COMPLETED","runId":"3703c2e2-2aa8-4755-8b41-fafd40c90428","tenantId":"bdc25be6-7101-42da-a8df-23aa89f26eb7","status":"review_required","checkedCount":3,"exceptionCount":2}
+{"event":"RECONCILIATION_COMPLETED","runId":"770d7261-5ec3-43db-8781-9eaa37600154","tenantId":"ed85a492-dc58-4431-b6f5-4bbdda221915","status":"review_required","checkedCount":3,"exceptionCount":2}

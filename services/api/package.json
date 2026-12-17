@@ -11,7 +11,14 @@
     "start": "tsx src/server.ts",
     "build": "tsc",
     "migrate": "tsx src/migrate.ts",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "worker": "tsx src/worker.ts",
+    "worker:prod": "node dist/worker.js",
+    "payment:retry": "tsx scripts/retry_payment_job.ts",
+    "worker:notifications": "tsx src/notification-worker.ts",
+    "worker:notifications:prod": "node dist/notification-worker.js",
+    "worker:reconciliation": "tsx src/reconciliation-worker.ts",
+    "reconcile": "tsx src/reconciliation-worker.ts --once"
   },
   "keywords": [],
   "author": "",
@@ -19,13 +26,18 @@
   "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "bullmq": "^6.7.15",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^8.3.1",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^10.6.7",
     "pg": "^8.23.1",
+    "stripe": "^23.3.0",
+    "twilio": "^6.4.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -33,6 +45,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "supertest": "^7.3.2",

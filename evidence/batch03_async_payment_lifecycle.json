@@ -1,0 +1,33 @@
+{
+  "project": "FinCore",
+  "provider": "mock",
+  "simulation": true,
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    "authenticated_payment_creation",
+    "intent_does_not_credit_wallet",
+    "payment_creation_idempotency",
+    "payment_idempotency_conflict",
+    "wallet_ownership_enforced",
+    "payment_resource_authorization",
+    "invalid_webhook_signature_rejected",
+    "webhook_durably_persisted",
+    "duplicate_webhook_detected",
+    "conflicting_event_payload_rejected",
+    "single_durable_outbox_record",
+    "atomic_wallet_funding",
+    "concurrent_webhook_replay_idempotent",
+    "multiple_success_events_no_double_credit",
+    "late_failure_cannot_downgrade_success",
+    "amount_mismatch_requires_review",
+    "provider_failure_no_wallet_credit",
+    "single_successful_settlement",
+    "balanced_payment_ledger",
+    "simulated_funds_conserved"
+  ],
+  "walletBalanceMinor": 2500,
+  "ledgerDifferenceMinor": 0,
+  "generatedAt": "2026-12-17T04:47:47.561Z",
+  "executionMode": "bullmq-worker"
+}

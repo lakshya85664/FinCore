@@ -1,0 +1,193 @@
+
+> fincore-api@1.0.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Tayana_Major_Projects/FinCore/services/api[39m
+
+[90mstderr[2m | tests/payment-providers.test.ts
+[22m[39m◇ injected env (55) from ..\..\.env
+
+ [32m✓[39m tests/payment-providers.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+[90mstderr[2m | tests/finance.test.ts
+[22m[39m◇ injected env (55) from ..\..\.env
+
+[90mstderr[2m | tests/agent-workflow.test.ts
+[22m[39m◇ injected env (55) from ..\..\.env
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mreturns healthy status
+[22m[39m{"level":"info","requestId":"e1ec880c-2280-4df9-96e2-25ff10923028","method":"GET","path":"/health","status":200,"latencyMs":6}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mverifies database readiness
+[22m[39m{"level":"info","requestId":"f964ffa9-df79-4608-aef4-1cad9abe904d","method":"GET","path":"/ready","status":200,"latencyMs":3}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects unauthenticated wallet access
+[22m[39m{"level":"info","requestId":"03f8c9a7-fcc2-4167-98fe-d6bf1427a462","method":"GET","path":"/api/v1/wallets","status":401,"latencyMs":2}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects invalid JWT
+[22m[39m{"level":"info","requestId":"c98f01e7-3430-4fd9-be23-dfbdc55e81a2","method":"GET","path":"/api/v1/wallets","status":401,"latencyMs":2}
+
+[90mstdout[2m | tests/finance.test.ts[2m > [22m[2mFinCore financial integration[2m > [22m[2mrejects invalid registration input
+[22m[39m{"level":"info","requestId":"13511c5e-46e5-4e97-90be-04c83347aecc","method":"POST","path":"/api/v1/auth/register","status":400,"latencyMs":29}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mcreates a persistent approval checkpoint
+[22m[39m{"level":"info","requestId":"1753a815-8032-41fa-b549-edc2aee6a679","method":"POST","path":"/agents/runs","status":200,"latencyMs":158}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mcreates a persistent approval checkpoint
+[22m[39m{"level":"info","requestId":"50baa790-b190-43c3-81a5-8c478a6ab80b","method":"GET","path":"/agents/runs/ba13b072-41e7-4d31-884c-570abd5d75ce","status":200,"latencyMs":9}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays workflow creation idempotently
+[22m[39m{"level":"info","requestId":"b0efef3f-bd61-414d-975f-74c23ae541c5","method":"POST","path":"/agents/runs","status":200,"latencyMs":46}
+
+ [32m✓[39m tests/finance.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 373[2mms[22m[39m
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays workflow creation idempotently
+[22m[39m{"level":"info","requestId":"5e423fe9-7440-45aa-b9b5-57ffd2398ebc","method":"POST","path":"/agents/runs","status":200,"latencyMs":18}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrejects conflicting workflow idempotency keys
+[22m[39m{"level":"info","requestId":"90aefeb6-88ec-4084-aebb-4ffdf1fe76e3","method":"POST","path":"/agents/runs","status":200,"latencyMs":37}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrejects conflicting workflow idempotency keys
+[22m[39m{"level":"info","requestId":"3808a07b-56c4-4b6a-8443-2c6192387d7e","method":"POST","path":"/api/v1/agents/runs","status":409,"latencyMs":8}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents cross-tenant transaction inspection
+[22m[39m{"level":"info","requestId":"cb6c3cb6-866f-46c8-b028-e55dea0638bb","method":"POST","path":"/api/v1/agents/runs","status":404,"latencyMs":7}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents cross-tenant workflow access
+[22m[39m{"level":"info","requestId":"4d6c61bf-3eaf-4f8f-ba0a-318505f9b6bc","method":"POST","path":"/agents/runs","status":200,"latencyMs":33}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents cross-tenant workflow access
+[22m[39m{"level":"info","requestId":"e2f2c551-5341-454e-8c97-3a1d358a6ffb","method":"GET","path":"/api/v1/agents/runs/b9fc9778-350c-414c-a43b-70a1815f4497","status":404,"latencyMs":5}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents unrelated customer workflow access
+[22m[39m{"level":"info","requestId":"60cb911d-c5a1-4143-aa26-8e5d671bc7be","method":"POST","path":"/agents/runs","status":200,"latencyMs":34}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents unrelated customer workflow access
+[22m[39m{"level":"info","requestId":"0c37fb30-6ce6-4acc-b986-db38d7cac224","method":"GET","path":"/api/v1/agents/runs/d09e1003-30c8-4aa9-aa2f-78dfab1ae666","status":404,"latencyMs":5}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents customer approval
+[22m[39m{"level":"info","requestId":"616e18c9-ee76-4790-b129-f0c0fe6a311f","method":"POST","path":"/agents/runs","status":200,"latencyMs":33}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents customer approval
+[22m[39m{"level":"info","requestId":"a366eeb0-a007-463b-87af-ef811cbdbfe0","method":"POST","path":"/api/v1/agents/runs/8660e7be-5afb-4187-9d13-fe3d2c106188/review","status":403,"latencyMs":1}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents financial execution before approval
+[22m[39m{"level":"info","requestId":"b80464dc-f612-4e44-8a7d-40b3ff84b904","method":"POST","path":"/agents/runs","status":200,"latencyMs":31}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents financial execution before approval
+[22m[39m{"level":"info","requestId":"cf135f2b-b520-42cb-b7a7-181acd8c69bf","method":"POST","path":"/api/v1/agents/runs/c528d6c3-f842-42db-bec2-a151fb10d7e9/execute","status":403,"latencyMs":22}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrejects incorrect reviewer password
+[22m[39m{"level":"info","requestId":"866496a8-2fbe-4b43-8f2f-cc4f45a146a3","method":"POST","path":"/agents/runs","status":200,"latencyMs":32}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrejects incorrect reviewer password
+[22m[39m{"level":"info","requestId":"2f611dcf-55ce-4273-b0d5-f1bd5de1c584","method":"POST","path":"/api/v1/agents/runs/acf107ba-81b3-4b21-a4e0-7e6a6c56e69a/review","status":403,"latencyMs":4}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents reviewer self-approval
+[22m[39m{"level":"info","requestId":"93d5fab4-1d35-448a-aca9-1785ada38b5f","method":"POST","path":"/agents/runs","status":200,"latencyMs":50}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents reviewer self-approval
+[22m[39m{"level":"info","requestId":"b587dc6d-8451-4584-b343-b935497fa87a","method":"POST","path":"/api/v1/agents/runs/a915f3bc-3377-41c5-9496-6895ebf5fc39/review","status":403,"latencyMs":23}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists rejection without refund
+[22m[39m{"level":"info","requestId":"cd5a29e8-d168-468e-82aa-598e66eb194c","method":"POST","path":"/agents/runs","status":200,"latencyMs":36}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists rejection without refund
+[22m[39m{"level":"info","requestId":"bccce566-f6e7-44bf-beb5-7ee7de9847d9","method":"POST","path":"/agents/runs/08f0f396-dbe0-48b0-b8ab-1b47335a458a/review","status":200,"latencyMs":18}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists rejection without refund
+[22m[39m{"level":"info","requestId":"cf8b2ea1-be6c-4d87-b9e6-ec9075de80ea","method":"POST","path":"/api/v1/agents/runs/08f0f396-dbe0-48b0-b8ab-1b47335a458a/execute","status":403,"latencyMs":8}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists human approval without immediate execution
+[22m[39m{"level":"info","requestId":"7d7cca91-3f19-4381-b47c-1a617db4a1a4","method":"POST","path":"/agents/runs","status":200,"latencyMs":33}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists human approval without immediate execution
+[22m[39m{"level":"info","requestId":"744afb20-e50d-4aff-8860-d7dbfc3a1f11","method":"POST","path":"/agents/runs/e70d7068-8627-4c84-b762-33e612d02c9f/review","status":200,"latencyMs":15}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mexecutes an approved atomic refund
+[22m[39m{"level":"info","requestId":"5ed18bb2-e520-404a-bd2c-942d64c544f4","method":"POST","path":"/agents/runs","status":200,"latencyMs":31}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mexecutes an approved atomic refund
+[22m[39m{"level":"info","requestId":"e5fa4539-fc6d-4d66-a9fd-8068f7ed585d","method":"POST","path":"/agents/runs/52150c2d-3d44-47f1-833a-3a5ebfc341d6/review","status":200,"latencyMs":28}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mexecutes an approved atomic refund
+[22m[39m{"level":"info","requestId":"043e7248-2118-4630-b727-fd9d8439fe06","method":"POST","path":"/agents/runs/52150c2d-3d44-47f1-833a-3a5ebfc341d6/execute","status":200,"latencyMs":50}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays completed execution without double refund
+[22m[39m{"level":"info","requestId":"4761773b-ee7f-4d43-913c-0fec67f40f3b","method":"POST","path":"/agents/runs","status":200,"latencyMs":81}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays completed execution without double refund
+[22m[39m{"level":"info","requestId":"533687b5-0e7f-4792-b647-40c1e47ea091","method":"POST","path":"/agents/runs/25b73a9a-968d-4958-a4fd-e8be3efd023b/review","status":200,"latencyMs":20}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays completed execution without double refund
+[22m[39m{"level":"info","requestId":"96397850-d5b0-403b-a79b-c8f5eb8bb509","method":"POST","path":"/agents/runs/25b73a9a-968d-4958-a4fd-e8be3efd023b/execute","status":200,"latencyMs":45}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mreplays completed execution without double refund
+[22m[39m{"level":"info","requestId":"04d5f3d3-c9cb-4fae-b393-83b62538186b","method":"POST","path":"/agents/runs/25b73a9a-968d-4958-a4fd-e8be3efd023b/execute","status":200,"latencyMs":20}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents concurrent duplicate execution
+[22m[39m{"level":"info","requestId":"13a67a05-1207-410c-a0de-dd3183b46f34","method":"POST","path":"/agents/runs","status":200,"latencyMs":46}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents concurrent duplicate execution
+[22m[39m{"level":"info","requestId":"5ada27d9-44b8-48fe-a3b9-f43a298e3e1d","method":"POST","path":"/agents/runs/4bd3cc8f-1df5-48c5-a137-a95c55bea77e/review","status":200,"latencyMs":29}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents concurrent duplicate execution
+[22m[39m{"level":"info","requestId":"1893d4be-e1be-498c-9703-726fab751ad1","method":"POST","path":"/agents/runs/4bd3cc8f-1df5-48c5-a137-a95c55bea77e/execute","status":200,"latencyMs":35}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents concurrent duplicate execution
+[22m[39m{"level":"info","requestId":"d1c77b17-f021-4a11-b640-5ad9ee86730f","method":"POST","path":"/agents/runs/4bd3cc8f-1df5-48c5-a137-a95c55bea77e/execute","status":200,"latencyMs":40}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"59de8dea-b4f2-4eca-8205-2044a87e8e00","method":"POST","path":"/agents/runs","status":200,"latencyMs":39}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"a8c141b2-155d-437a-b76b-8cfc124fa70d","method":"POST","path":"/agents/runs","status":200,"latencyMs":37}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"352c4188-7343-4e2c-aa64-b30e5d6790ae","method":"POST","path":"/agents/runs/fef756aa-2775-42f6-b7cc-d4c078e52e81/review","status":200,"latencyMs":17}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"41e0c0b6-bcb2-4be9-aa62-d1e39ce1c05c","method":"POST","path":"/agents/runs/f89dfb85-e7df-440a-8388-1383cb3e53a3/review","status":200,"latencyMs":19}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"fc84c699-d087-4efe-a056-2fae02818cea","method":"POST","path":"/api/v1/agents/runs/f89dfb85-e7df-440a-8388-1383cb3e53a3/execute","status":409,"latencyMs":25}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mprevents duplicate refunds across separate workflows
+[22m[39m{"level":"info","requestId":"213ed5ca-7a1e-4a6a-b445-2fef61353c59","method":"POST","path":"/agents/runs/fef756aa-2775-42f6-b7cc-d4c078e52e81/execute","status":200,"latencyMs":30}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2menforces the maximum step budget
+[22m[39m{"level":"info","requestId":"b5f8547f-428d-45fa-bff9-74ef9114103b","method":"POST","path":"/agents/runs","status":200,"latencyMs":33}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrecovers after a planner outage
+[22m[39m{"level":"info","requestId":"6e25f4f8-c60d-467e-8ec0-e651d7626027","method":"POST","path":"/api/v1/agents/runs","status":503,"latencyMs":24}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrecovers after a planner outage
+[22m[39m{"level":"info","requestId":"25eaac9d-5641-4270-8214-0c96ab53b76e","method":"POST","path":"/agents/runs/b216ab08-45a3-4953-bc09-3b5f089f12a8/resume","status":200,"latencyMs":24}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrolls back a refund when destination funds are insufficient
+[22m[39m{"level":"info","requestId":"9194eac3-f2af-4b0b-a48e-aa21133a8c15","method":"POST","path":"/agents/runs","status":200,"latencyMs":30}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrolls back a refund when destination funds are insufficient
+[22m[39m{"level":"info","requestId":"3d4ecb5b-470e-47cf-8937-7ac569c1cd0e","method":"POST","path":"/agents/runs/16824220-7a3b-420c-9354-3798c665c2d3/review","status":200,"latencyMs":17}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrolls back a refund when destination funds are insufficient
+[22m[39m{"level":"info","requestId":"2b77829e-29ca-4b44-a621-ed8031117908","method":"POST","path":"/api/v1/agents/runs/16824220-7a3b-420c-9354-3798c665c2d3/execute","status":409,"latencyMs":13}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mrolls back a refund when destination funds are insufficient
+[22m[39m{"level":"info","requestId":"8dcf5788-17fa-4ca8-9e28-aed1ade7009c","method":"GET","path":"/agents/runs/16824220-7a3b-420c-9354-3798c665c2d3","status":200,"latencyMs":8}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists financial workflow audit events
+[22m[39m{"level":"info","requestId":"72323de7-e5a5-4246-bceb-b86ee140d656","method":"POST","path":"/agents/runs","status":200,"latencyMs":59}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists financial workflow audit events
+[22m[39m{"level":"info","requestId":"abf06153-8282-4395-8aab-444c134c43dc","method":"POST","path":"/agents/runs/e14729fb-a18e-4257-9c39-fc14d07d3e98/review","status":200,"latencyMs":21}
+
+[90mstdout[2m | tests/agent-workflow.test.ts[2m > [22m[2mFinCore persistent financial agents[2m > [22m[2mpersists financial workflow audit events
+[22m[39m{"level":"info","requestId":"9c6fbf8c-a690-4cf6-9bb7-d67c9c4f56db","method":"POST","path":"/agents/runs/e14729fb-a18e-4257-9c39-fc14d07d3e98/execute","status":200,"latencyMs":32}
+
+ [32m✓[39m tests/agent-workflow.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 2150[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m57 passed[39m[22m[90m (57)[39m
+[2m   Start at [22m 23:22:08
+[2m   Duration [22m 3.35s[2m (tests 51%, import 47%, transform 2%)[22m
+

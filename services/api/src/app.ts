@@ -10,6 +10,11 @@ import { financeRouter } from "./modules/finance";
 import { asyncHandler, errorHandler } from "./utils/errors";
 import { assistantRouter } from "./modules/assistant";
 import { agentsRouter } from "./modules/agents";
+import { paymentsRouter } from "./modules/payments";
+import { webhooksRouter } from "./modules/webhooks";
+import {
+  paymentOperationsRouter,
+} from "./modules/payment-operations";
 
 export const app = express();
 
@@ -52,6 +57,7 @@ app.use(rateLimit({
   legacyHeaders: false
 }));
 
+app.use("/api/v1", webhooksRouter);
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/health", (_req, res) => {
@@ -82,6 +88,8 @@ app.get("/ready", asyncHandler(async (_req, res) => {
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1", assistantRouter);
 app.use("/api/v1", agentsRouter);
+app.use("/api/v1", paymentsRouter);
+app.use("/api/v1", paymentOperationsRouter);
 app.use("/api/v1", financeRouter);
 
 app.use((_req, res) => {

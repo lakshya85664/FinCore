@@ -1,0 +1,17 @@
+  status   | reconciliation_status | expected_minor | received_minor 
+-----------+-----------------------+----------------+----------------
+ failed    | mismatch              |           1000 |            999
+ completed | matched               |           2500 |           2500
+ failed    | mismatch              |           1000 |            999
+ completed | matched               |           2500 |           2500
+(4 rows)
+
+ payment_intent_id | count 
+-------------------+-------
+(0 rows)
+
+ ledger_difference_minor 
+-------------------------
+                       0
+(1 row)
+

@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Tayana_Major_Projects/FinCore/services/api[39m
+
+[90mstderr[2m | tests/payment-providers.test.ts
+[22m[39m◇ injected env (55) from ..\..\.env
+
+ [32m✓[39m tests/payment-providers.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 23:22:05
+[2m   Duration [22m 643ms[2m (import 89%, transform 6%, tests 4%, worker 1%)[22m
+

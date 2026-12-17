@@ -1,0 +1,23 @@
+ channel | status | count 
+---------+--------+-------
+ email   | failed |     4
+ email   | sent   |    11
+ sms     | sent   |    12
+(3 rows)
+
+     status      | count 
+-----------------+-------
+ ignored         |    10
+ processed       |    11
+ review_required |     5
+(3 rows)
+
+ payment_intent_id | count 
+-------------------+-------
+(0 rows)
+
+ ledger_difference_minor 
+-------------------------
+                       0
+(1 row)
+

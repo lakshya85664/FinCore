@@ -1,0 +1,13 @@
+◇ injected env (62) from ..\..\.env
+fincore-redis
+PASS: redis_outage_simulated
+PASS: event_persisted_during_redis_outage
+PASS: outbox_preserved_during_outage
+PASS: no_unverified_wallet_credit
+fincore-redis
+PASS: redis_restarted
+PASS: automatic_queue_recovery
+PASS: recovered_payment_credited_once
+PASS: single_settlement_after_recovery
+PASS: balanced_ledger_after_recovery
+QUEUE OUTAGE RECOVERY: 9 passed

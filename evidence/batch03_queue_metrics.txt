@@ -1,0 +1,37 @@
+◇ injected env (62) from ..\..\.env
+{
+  "project": "FinCore",
+  "queue": "fincore-payment-settlement",
+  "queueCounts": {
+    "waiting": 0,
+    "active": 0,
+    "completed": 21,
+    "failed": 0,
+    "delayed": 0,
+    "paused": 0
+  },
+  "outbox": [
+    {
+      "status": "published",
+      "count": 21
+    }
+  ],
+  "providerEvents": [
+    {
+      "status": "ignored",
+      "count": 8
+    },
+    {
+      "status": "processed",
+      "count": 9
+    },
+    {
+      "status": "review_required",
+      "count": 4
+    }
+  ],
+  "unresolvedEvents": 0,
+  "duplicateSettlements": 0,
+  "ledgerDifferenceMinor": 0,
+  "generatedAt": "2026-12-16T18:19:38.423Z"
+}

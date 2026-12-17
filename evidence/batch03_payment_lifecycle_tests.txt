@@ -1,0 +1,42 @@
+◇ injected env (56) from ..\..\.env
+{"level":"info","requestId":"32140fd6-9516-41d3-b5dd-2980b12237e2","method":"POST","path":"/payments/intents","status":201,"latencyMs":78}
+PASS: authenticated_payment_creation
+PASS: intent_does_not_credit_wallet
+{"level":"info","requestId":"2fe29415-bfab-4497-b9bc-fb5e554f95a3","method":"POST","path":"/payments/intents","status":200,"latencyMs":14}
+PASS: payment_creation_idempotency
+{"level":"info","requestId":"8f4286a9-96ac-450a-a1c2-e31df8d46de2","method":"POST","path":"/api/v1/payments/intents","status":409,"latencyMs":8}
+PASS: payment_idempotency_conflict
+{"level":"info","requestId":"804c1392-690f-4239-a2d7-fd2c3ba9e709","method":"POST","path":"/api/v1/payments/intents","status":404,"latencyMs":9}
+PASS: wallet_ownership_enforced
+{"level":"info","requestId":"c3692c3e-1953-4ac7-8210-56146b85186a","method":"GET","path":"/api/v1/payments/intents/500dc1a6-0fce-4711-b0f3-61e900a79e86","status":404,"latencyMs":5}
+PASS: payment_resource_authorization
+{"level":"info","requestId":"b5cc51ff-2f41-484a-b571-fc89654efe4f","method":"POST","path":"/api/v1/webhooks/mock","status":400,"latencyMs":1}
+PASS: invalid_webhook_signature_rejected
+{"level":"info","requestId":"ce83fddb-9261-4107-b839-325e0ec55b0b","method":"POST","path":"/webhooks/mock","status":202,"latencyMs":14}
+PASS: webhook_persisted_without_early_credit
+{"level":"info","requestId":"6ebaf679-7b29-4900-a4ee-3fee4b27fc3e","method":"POST","path":"/webhooks/mock","status":200,"latencyMs":5}
+PASS: duplicate_webhook_detected
+{"level":"info","requestId":"037a6685-a66e-42a4-a1b0-46c4b4925f70","method":"POST","path":"/api/v1/webhooks/mock","status":409,"latencyMs":6}
+PASS: conflicting_event_payload_rejected
+PASS: single_durable_outbox_record
+PASS: atomic_wallet_funding
+PASS: concurrent_event_processing_idempotent
+{"level":"info","requestId":"83543a90-c667-47a5-91ca-942dc76c5d58","method":"POST","path":"/webhooks/mock","status":202,"latencyMs":17}
+PASS: multiple_success_events_no_double_credit
+{"level":"info","requestId":"1c1596c5-d012-4fdd-bcd4-e6c6d37421ef","method":"POST","path":"/webhooks/mock","status":202,"latencyMs":13}
+{"level":"info","requestId":"442d6f41-3caa-4d19-985c-c2116e2050c8","method":"GET","path":"/payments/intents/500dc1a6-0fce-4711-b0f3-61e900a79e86","status":200,"latencyMs":5}
+PASS: late_failure_cannot_downgrade_success
+{"level":"info","requestId":"193b024b-503d-416f-8c1b-57130ce34d6b","method":"POST","path":"/payments/intents","status":201,"latencyMs":24}
+{"level":"info","requestId":"c10e99c9-6cf5-4834-98bd-938d27474bb8","method":"POST","path":"/webhooks/mock","status":202,"latencyMs":11}
+PASS: amount_mismatch_requires_review
+{"level":"info","requestId":"e424fca4-9d63-432f-b9ce-860fc840d94b","method":"POST","path":"/payments/intents","status":201,"latencyMs":19}
+{"level":"info","requestId":"5540a0db-c5bf-4c59-ab9f-820ced463253","method":"POST","path":"/webhooks/mock","status":202,"latencyMs":9}
+PASS: provider_failure_no_wallet_credit
+PASS: single_successful_settlement
+PASS: balanced_payment_ledger
+PASS: simulated_funds_conserved
+
+========================================
+PAYMENT LIFECYCLE: 20 passed
+Evidence: E:\Tayana_Major_Projects\FinCore\evidence\batch03_payment_lifecycle.json
+========================================

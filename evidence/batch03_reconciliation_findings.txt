@@ -1,0 +1,6 @@
+          finding_type          | count 
+--------------------------------+-------
+ PROVIDER_EVENT_REVIEW_REQUIRED |    10
+ SETTLEMENT_MISMATCH            |    10
+(2 rows)
+

@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Tayana_Major_Projects/FinCore/services/api[39m
+
+[90mstderr[2m | tests/notification-providers.test.ts
+[22m[39m◇ injected env (73) from ..\..\.env
+
+ [32m✓[39m tests/notification-providers.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 10:18:53
+[2m   Duration [22m 802ms[2m (import 94%, transform 4%, tests 1%, worker 1%)[22m
+

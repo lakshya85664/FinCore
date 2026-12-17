@@ -1,0 +1,7 @@
+ channel |       event_type        | status | count 
+---------+-------------------------+--------+-------
+ email   | payment.failed          | sent   |     1
+ email   | payment.review_required | sent   |     1
+ email   | payment.succeeded       | sent   |     1
+(3 rows)
+

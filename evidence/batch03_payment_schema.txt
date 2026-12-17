@@ -1,0 +1,55 @@
+                                   Table "public.payment_intents"
+       Column       |           Type           | Collation | Nullable |           Default            
+--------------------+--------------------------+-----------+----------+------------------------------
+ id                 | uuid                     |           | not null | gen_random_uuid()
+ tenant_id          | uuid                     |           | not null | 
+ user_id            | uuid                     |           | not null | 
+ wallet_id          | uuid                     |           | not null | 
+ amount_minor       | bigint                   |           | not null | 
+ currency           | character(3)             |           | not null | 'INR'::bpchar
+ provider           | character varying(40)    |           | not null | 
+ provider_reference | text                     |           |          | 
+ status             | character varying(30)    |           | not null | 'pending'::character varying
+ created_at         | timestamp with time zone |           | not null | now()
+ idempotency_key    | character varying(150)   |           |          | 
+ request_hash       | text                     |           |          | 
+ expires_at         | timestamp with time zone |           |          | 
+ updated_at         | timestamp with time zone |           | not null | now()
+ failure_reason     | text                     |           |          | 
+ provider_metadata  | jsonb                    |           | not null | '{}'::jsonb
+Indexes:
+    "payment_intents_pkey" PRIMARY KEY, btree (id)
+    "idx_payment_intents_idempotency" UNIQUE, btree (tenant_id, user_id, idempotency_key)
+    "idx_payment_intents_owner" btree (tenant_id, user_id, created_at DESC)
+    "idx_payment_intents_status" btree (status, expires_at)
+    "payment_intents_provider_reference_key" UNIQUE CONSTRAINT, btree (provider_reference)
+Check constraints:
+    "payment_intents_amount_minor_check" CHECK (amount_minor > 0)
+    "payment_intents_status_check" CHECK (status::text = ANY (ARRAY['creating'::character varying, 'pending'::character varying, 'processing'::character varying, 'succeeded'::character varying, 'failed'::character varying, 'expired'::character varying, 'cancelled'::character varying]::text[]))
+Foreign-key constraints:
+    "payment_intents_tenant_id_fkey" FOREIGN KEY (tenant_id) REFERENCES tenants(id)
+    "payment_intents_user_id_fkey" FOREIGN KEY (user_id) REFERENCES users(id)
+    "payment_intents_wallet_id_fkey" FOREIGN KEY (wallet_id) REFERENCES wallets(id)
+Referenced by:
+    TABLE "provider_events" CONSTRAINT "provider_events_payment_intent_id_fkey" FOREIGN KEY (payment_intent_id) REFERENCES payment_intents(id)
+    TABLE "settlements" CONSTRAINT "settlements_payment_intent_id_fkey" FOREIGN KEY (payment_intent_id) REFERENCES payment_intents(id)
+
+                                   Table "public.payment_outbox"
+      Column       |           Type           | Collation | Nullable |           Default            
+-------------------+--------------------------+-----------+----------+------------------------------
+ id                | uuid                     |           | not null | gen_random_uuid()
+ topic             | character varying(100)   |           | not null | 
+ aggregate_id      | uuid                     |           | not null | 
+ payload           | jsonb                    |           | not null | '{}'::jsonb
+ deduplication_key | character varying(150)   |           | not null | 
+ status            | character varying(20)    |           | not null | 'pending'::character varying
+ attempts          | integer                  |           | not null | 0
+ created_at        | timestamp with time zone |           | not null | now()
+ published_at      | timestamp with time zone |           |          | 
+Indexes:
+    "payment_outbox_pkey" PRIMARY KEY, btree (id)
+    "idx_payment_outbox_pending" btree (created_at) WHERE status::text = 'pending'::text
+    "payment_outbox_deduplication_key_key" UNIQUE CONSTRAINT, btree (deduplication_key)
+Check constraints:
+    "payment_outbox_status_check" CHECK (status::text = ANY (ARRAY['pending'::character varying, 'published'::character varying]::text[]))
+
