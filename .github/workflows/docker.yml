@@ -85,23 +85,32 @@ jobs:
 
           echo "Non-root runtime verified."
 
+      
       - name: Verify application runtime
         run: |
           set -o pipefail
 
           if [ "${{ matrix.service }}" = "analytics" ]; then
             docker run --rm \
+              --network none \
+              -e DATABASE_URL=postgresql://ci:ci@localhost:5432/fincore \
+              -e REDIS_URL=redis://localhost:6379/0 \
+              -e INTERNAL_SERVICE_TOKEN=ci-smoke-test-placeholder-not-a-real-secret \
+              -e AI_PROVIDER=mock \
+              -e SIMULATION_MODE=true \
               --entrypoint python \
               "${{ matrix.image }}" \
               -c "import fastapi, psycopg, numpy; import app.main; print('Analytics imports verified')" \
               | tee docker-evidence/runtime-smoke.txt
           else
             docker run --rm \
+              --network none \
               --entrypoint node \
               "${{ matrix.image }}" \
               --version \
               | tee docker-evidence/runtime-smoke.txt
           fi
+
 
       - name: Scan image vulnerabilities
         uses: aquasecurity/trivy-action@0.28.0
