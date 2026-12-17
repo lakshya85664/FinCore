@@ -1,0 +1,16 @@
+NAME                            CPU %     MEM USAGE / LIMIT     MEM %
+fincore-payment-worker          0.16%     33.7MiB / 384MiB      8.78%
+fincore-reconciliation-worker   0.00%     22.2MiB / 384MiB      5.78%
+fincore-notification-worker     0.21%     40.41MiB / 384MiB     10.52%
+fincore-web                     0.00%     50.76MiB / 768MiB     6.61%
+fincore-api                     0.01%     53.27MiB / 512MiB     10.40%
+fincore-analytics               0.26%     64.74MiB / 768MiB     8.43%
+fincore-redis                   5.36%     10.33MiB / 2.767GiB   0.36%
+fincore-postgres                0.07%     83MiB / 2.767GiB      2.93%
+fincore-gateway                 0.00%     12.94MiB / 128MiB     10.11%
+worksphere-web                  0.00%     79.79MiB / 2.767GiB   2.82%
+worksphere-analytics            0.19%     37.46MiB / 2.767GiB   1.32%
+worksphere-api                  0.74%     71.32MiB / 2.767GiB   2.52%
+worksphere-gateway              0.00%     7.957MiB / 2.767GiB   0.28%
+worksphere-postgres             0.00%     30.73MiB / 2.767GiB   1.08%
+worksphere-redis                4.80%     11.2MiB / 2.767GiB    0.40%

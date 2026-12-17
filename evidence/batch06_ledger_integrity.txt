@@ -1,0 +1,5 @@
+ unbalanced_transactions 
+-------------------------
+                       0
+(1 row)
+

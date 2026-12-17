@@ -1,0 +1,36 @@
+services\api\src\modules\agents.ts:88:agentsRouter.post(
+services\api\src\modules\agents.ts:99:      .parse(req.get("Idempotency-Key"));
+services\api\src\modules\agents.ts:117:agentsRouter.get(
+services\api\src\modules\agents.ts:136:agentsRouter.post(
+services\api\src\modules\agents.ts:155:agentsRouter.post(
+services\api\src\modules\agents.ts:187:agentsRouter.post(
+services\api\src\modules\assistant.ts:98:assistantRouter.post(
+services\api\src\modules\auth.ts:66:authRouter.post(
+services\api\src\modules\auth.ts:128:authRouter.post(
+services\api\src\modules\auth.ts:200:authRouter.post(
+services\api\src\modules\auth.ts:341:authRouter.post(
+services\api\src\modules\auth.ts:413:authRouter.post(
+services\api\src\modules\auth.ts:461:authRouter.get(
+services\api\src\modules\finance.ts:54:financeRouter.get("/wallets", asyncHandler(
+services\api\src\modules\finance.ts:70:financeRouter.post("/wallets",
+services\api\src\modules\finance.ts:103:financeRouter.get("/beneficiaries", asyncHandler(
+services\api\src\modules\finance.ts:118:financeRouter.post("/beneficiaries",
+services\api\src\modules\finance.ts:159:financeRouter.post("/transfers",
+services\api\src\modules\finance.ts:190:financeRouter.get("/transactions", asyncHandler(
+services\api\src\modules\finance.ts:219:  financeRouter.post(
+services\api\src\modules\finance.ts:249:financeRouter.get("/wallets/:id/statement", asyncHandler(
+services\api\src\modules\finance.ts:291:financeRouter.post("/disputes",
+services\api\src\modules\finance.ts:332:financeRouter.get("/disputes", asyncHandler(
+services\api\src\modules\finance.ts:357:financeRouter.patch("/disputes/:id",
+services\api\src\modules\finance.ts:405:financeRouter.get("/operations/summary",
+services\api\src\modules\finance.ts:441:financeRouter.get("/operations/audit",
+services\api\src\modules\payment-operations.ts:35:paymentOperationsRouter.get(
+services\api\src\modules\payment-operations.ts:75:paymentOperationsRouter.get(
+services\api\src\modules\payment-operations.ts:117:paymentOperationsRouter.get(
+services\api\src\modules\payment-operations.ts:167:paymentOperationsRouter.get(
+services\api\src\modules\payments.ts:59:paymentsRouter.post(
+services\api\src\modules\payments.ts:76:        req.get("Idempotency-Key")
+services\api\src\modules\payments.ts:102:paymentsRouter.get(
+services\api\src\modules\payments.ts:129:paymentsRouter.get(
+services\api\src\modules\webhooks.ts:21:webhooksRouter.post(
+services\api\src\modules\webhooks.ts:56:    const signature = req.get(

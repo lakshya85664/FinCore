@@ -1,0 +1,18 @@
+services\api\tests\agent-workflow.test.ts:430:  it("replays workflow creation idempotently", async () => {
+services\api\tests\agent-workflow.test.ts:643:  it("replays completed execution without double refund", async () => {
+services\api\tests\agent-workflow.test.ts:669:  it("prevents concurrent duplicate execution", async () => {
+services\api\tests\agent-workflow.test.ts:689:  it("prevents duplicate refunds across separate workflows", async () => {
+services\api\tests\agent-workflow.test.ts:738:  it("recovers after a planner outage", async () => {
+services\api\tests\agent-workflow.test.ts:747:      new Error("Simulated planner outage")
+services\api\tests\agent-workflow.test.ts:798:  it("rolls back a refund when destination funds are insufficient", async () => {
+services\api\tests\finance.test.ts:158:    expect(result.replayed).toBe(false);
+services\api\tests\finance.test.ts:170:  it("replays duplicate requests without double debit", async () => {
+services\api\tests\finance.test.ts:181:    expect(second.replayed).toBe(true);
+services\api\tests\finance.test.ts:204:  it("rejects insufficient funds", async () => {
+services\api\tests\finance.test.ts:213:      code: "INSUFFICIENT_FUNDS"
+services\api\tests\finance.test.ts:241:  it("prevents concurrent overspending", async () => {
+services\api\tests\finance.test.ts:287:    const replay = await reverseTransaction(
+services\api\tests\finance.test.ts:292:    expect(replay.replayed).toBe(true);
+services\api\tests\payment-operations.test.ts:277:  it("prevents duplicate notification creation", async () => {
+services\api\tests\payment-operations.test.ts:323:  it("prevents concurrent duplicate delivery", async () => {
+services\api\tests\payment-providers.test.ts:212:  it("rejects provider mismatch", () => {

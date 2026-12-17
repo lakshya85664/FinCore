@@ -1,0 +1,10 @@
+NAMES                           STATUS                    PORTS
+fincore-payment-worker          Up 18 minutes             4100/tcp
+fincore-reconciliation-worker   Up 18 minutes             4100/tcp
+fincore-notification-worker     Up 18 minutes             4100/tcp
+fincore-web                     Up 17 minutes (healthy)   3000/tcp
+fincore-api                     Up 18 minutes (healthy)   4100/tcp
+fincore-analytics               Up 18 minutes (healthy)   8000/tcp
+fincore-redis                   Up 3 hours (healthy)      6379/tcp
+fincore-postgres                Up 3 hours (healthy)      5432/tcp
+fincore-gateway                 Up 3 hours (healthy)      127.0.0.1:8082->8082/tcp

@@ -1,0 +1,3012 @@
+FILE: services\api\src\modules\agent-workflow.ts
+================================================================================
+import { PoolClient } from "pg";
+import { z } from "zod";
+
+import { pool, withTransaction } from "../config/db";
+import { env } from "../config/env";
+import { AuthUser } from "../middleware/auth";
+import { AppError } from "../utils/errors";
+import { audit } from "../utils/audit";
+import { postTransaction } from "./ledger";
+
+
+const WORKFLOW = "financial_refund_v1";
+
+const REVIEWERS = [
+  "finance_admin",
+  "platform_admin",
+];
+
+const STAFF = [
+  "support_agent",
+  "operations_analyst",
+  ...REVIEWERS,
+];
+
+
+const planSchema = z.object({
+  state: z.enum([
+    "awaiting_approval",
+    "rejected",
+    "failed",
+  ]),
+
+  steps: z.array(z.enum([
+    "inspect_transaction",
+    "evaluate_refund",
+  ])).max(2),
+
+  step_count: z.number().int().min(0).max(2),
+
+  evaluation: z.object({
+    eligible: z.boolean(),
+    reason: z.string(),
+    requires_human_approval: z.literal(true),
+  }),
+
+  proposed_action: z.object({
+    tool: z.literal("execute_refund"),
+    transaction_id: z.string().uuid(),
+    amount_minor: z.number().int().positive(),
+    currency: z.string().length(3),
+    requires_human_approval: z.literal(true),
+  }).nullable(),
+
+  simulation: z.literal(true),
+});
+
+
+function analyticsUrl() {
+  const configured =
+    process.env.ANALYTICS_URL ||
+    "http://analytics:8000";
+
+  return (
+    process.env.RUNNING_IN_DOCKER === "true"
+      ? configured
+      : configured.replace(
+          "http://analytics:8000",
+          `http://127.0.0.1:${
+            process.env.ANALYTICS_PORT || "8100"
+          }`
+        )
+  ).replace(/\/+$/, "");
+}
+
+
+function requireReviewer(actor: AuthUser) {
+  if (!REVIEWERS.includes(actor.role)) {
+    throw new AppError(
+      403,
+      "FORBIDDEN",
+      "Financial reviewer required"
+    );
+  }
+}
+
+
+async function verifyActor(
+  client: PoolClient,
+  actor: AuthUser
+) {
+  const result = await client.query(`
+    SELECT u.id
+    FROM users u
+    JOIN sessions s ON s.user_id = u.id
+    WHERE u.id = $1
+      AND u.tenant_id = $2
+      AND u.role = $3
+      AND u.active = TRUE
+      AND s.id = $4
+      AND s.revoked_at IS NULL
+      AND s.expires_at > NOW()
+    FOR SHARE OF u, s
+  `, [
+    actor.id,
+    actor.tenantId,
+    actor.role,
+    actor.sessionId,
+  ]);
+
+  if (!result.rowCount) {
+    throw new AppError(
+      403,
+      "INVALID_ACTOR",
+      "Actor is no longer authorized"
+    );
+  }
+}
+
+
+async function inspectTransaction(
+  client: PoolClient,
+  actor: AuthUser,
+  transactionId: string
+) {
+  const result = await client.query(`
+    SELECT
+      t.id AS transaction_id,
+      t.amount_minor,
+      t.currency,
+      t.type AS transaction_type,
+      t.status,
+      EXISTS (
+        SELECT 1 FROM transactions r
+        WHERE r.original_transaction_id = t.id
+          AND r.type IN ('refund', 'reversal')
+      ) AS already_reversed
+    FROM transactions t
+    JOIN wallets sw
+      ON sw.id = t.source_wallet_id
+    JOIN wallets dw
+      ON dw.id = t.destination_wallet_id
+    WHERE t.id = $1
+      AND t.tenant_id = $2
+      AND sw.tenant_id = $2
+      AND dw.tenant_id = $2
+      AND (
+        $3::boolean
+        OR sw.user_id = $4
+        OR dw.user_id = $4
+      )
+  `, [
+    transactionId,
+    actor.tenantId,
+    STAFF.includes(actor.role),
+    actor.id,
+  ]);
+
+  if (!result.rowCount) {
+    throw new AppError(
+      404,
+      "TRANSACTION_NOT_FOUND",
+      "Transaction not found"
+    );
+  }
+
+  const row = result.rows[0];
+
+  const amount = Number(row.amount_minor);
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new AppError(
+      409,
+      "INVALID_AMOUNT",
+      "Unsupported transaction amount"
+    );
+  }
+
+  return {
+    ...row,
+    amount_minor: amount,
+  };
+}
+
+
+async function loadRun(
+  client: PoolClient,
+  actor: AuthUser,
+  runId: string,
+  lock = false
+) {
+  const result = await client.query(`
+    SELECT *
+    FROM agent_runs
+    WHERE id = $1
+      AND tenant_id = $2
+      AND workflow = $3
+      AND (
+        user_id = $4
+        OR $5::boolean
+      )
+    ${lock ? "FOR UPDATE" : ""}
+  `, [
+    runId,
+    actor.tenantId,
+    WORKFLOW,
+    actor.id,
+    STAFF.includes(actor.role),
+  ]);
+
+  if (!result.rowCount) {
+    throw new AppError(
+      404,
+      "AGENT_RUN_NOT_FOUND",
+      "Agent workflow not found"
+    );
+  }
+
+  return result.rows[0];
+}
+
+
+async function workflowAudit(
+  client: PoolClient,
+  actor: AuthUser,
+  runId: string,
+  action: string,
+  metadata: Record<string, unknown> = {}
+) {
+  await audit(client, {
+    tenantId: actor.tenantId,
+    actorId: actor.id,
+    action,
+    resourceType: "agent_run",
+    resourceId: runId,
+    metadata,
+  });
+}
+
+
+export async function getAgentRun(
+  actor: AuthUser,
+  runId: string
+) {
+  return withTransaction(async client => {
+    await verifyActor(client, actor);
+
+    const run = await loadRun(
+      client, actor, runId
+    );
+
+    const approval = await client.query(`
+      SELECT *
+      FROM approvals
+      WHERE agent_run_id = $1
+    `, [run.id]);
+
+    return {
+      ...run,
+      approval: approval.rows[0] ?? null,
+    };
+  });
+}
+
+
+export async function startAgentRun(
+  actor: AuthUser,
+  input: {
+    transactionId: string;
+    idempotencyKey: string;
+    maxSteps: number;
+  }
+) {
+  // Persist the initial checkpoint before calling
+  // the external planning service.
+
+  const run = await withTransaction(async client => {
+    await verifyActor(client, actor);
+
+    const lockKey = JSON.stringify([
+      "agent",
+      actor.tenantId,
+      actor.id,
+      input.idempotencyKey,
+    ]);
+
+    await client.query(
+      "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+      [lockKey]
+    );
+
+    const existing = await client.query(`
+      SELECT *
+      FROM agent_runs
+      WHERE tenant_id = $1
+        AND user_id = $2
+        AND idempotency_key = $3
+    `, [
+      actor.tenantId,
+      actor.id,
+      input.idempotencyKey,
+    ]);
+
+    if (existing.rowCount) {
+      const previous = existing.rows[0];
+
+      if (
+        previous.workflow !== WORKFLOW ||
+        previous.checkpoint.transactionId
+          !== input.transactionId ||
+        previous.checkpoint.maxSteps
+          !== input.maxSteps
+      ) {
+        throw new AppError(
+          409,
+          "IDEMPOTENCY_CONFLICT",
+          "Workflow key already used"
+        );
+      }
+
+      return previous;
+    }
+
+    const transaction = await inspectTransaction(
+      client,
+      actor,
+      input.transactionId
+    );
+
+    const checkpoint = {
+      transactionId: input.transactionId,
+      maxSteps: input.maxSteps,
+      transaction,
+      steps: [],
+    };
+
+    const result = await client.query(`
+      INSERT INTO agent_runs (
+        tenant_id,
+        user_id,
+        workflow,
+        state,
+        checkpoint,
+        step_count,
+        idempotency_key
+      )
+      VALUES (
+        $1, $2, $3, 'created',
+        $4::jsonb, 0, $5
+      )
+      RETURNING *
+    `, [
+      actor.tenantId,
+      actor.id,
+      WORKFLOW,
+      JSON.stringify(checkpoint),
+      input.idempotencyKey,
+    ]);
+
+    const created = result.rows[0];
+
+    await workflowAudit(
+      client,
+      actor,
+      created.id,
+      "AGENT_RUN_CREATED"
+    );
+
+    return created;
+  });
+
+  if (run.state !== "created") {
+    return getAgentRun(actor, run.id);
+  }
+
+  return resumePlanning(actor, run.id);
+}
+
+
+export async function resumePlanning(
+  actor: AuthUser,
+  runId: string
+) {
+  const run = await getAgentRun(actor, runId);
+
+  if (run.user_id !== actor.id) {
+    throw new AppError(
+      403,
+      "FORBIDDEN",
+      "Only the workflow owner may resume planning"
+    );
+  }
+
+  if (run.state !== "created") {
+    return run;
+  }
+
+  // Refresh the transaction snapshot before planning.
+
+  const transaction = await withTransaction(
+    async client => {
+      await verifyActor(client, actor);
+
+      return inspectTransaction(
+        client,
+        actor,
+        run.checkpoint.transactionId
+      );
+    }
+  );
+
+  let plan: z.infer<typeof planSchema>;
+
+  try {
+    const response = await fetch(
+      `${analyticsUrl()}/v1/agents/plan`,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "X-Internal-Token":
+            env.INTERNAL_SERVICE_TOKEN,
+        },
+
+        body: JSON.stringify({
+          transaction,
+          max_steps: run.checkpoint.maxSteps,
+        }),
+
+        signal: AbortSignal.timeout(15_000),
+
+        redirect: "error",
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Planner unavailable");
+    }
+
+    plan = planSchema.parse(
+      await response.json()
+    );
+
+    if (
+      plan.step_count !== plan.steps.length ||
+      plan.step_count > run.checkpoint.maxSteps
+    ) {
+      throw new Error("Invalid step count");
+    }
+
+    if (plan.state === "awaiting_approval") {
+      const action = plan.proposed_action;
+
+      if (
+        !action ||
+        !plan.evaluation.eligible ||
+        plan.step_count !== 2 ||
+        plan.steps[0] !== "inspect_transaction" ||
+        plan.steps[1] !== "evaluate_refund" ||
+        run.checkpoint.maxSteps < 3 ||
+        action.transaction_id
+          !== transaction.transaction_id ||
+        action.amount_minor
+          !== transaction.amount_minor ||
+        action.currency !== transaction.currency ||
+        transaction.status !== "completed" ||
+        transaction.already_reversed ||
+        !["transfer", "funding"].includes(
+          transaction.transaction_type
+        )
+      ) {
+        throw new Error("Invalid proposed action");
+      }
+    } else if (plan.proposed_action !== null) {
+      throw new Error("Unexpected proposed action");
+    }
+
+  } catch {
+    // The created checkpoint remains available
+    // for a later authenticated retry.
+
+    await withTransaction(async client => {
+      await workflowAudit(
+        client,
+        actor,
+        runId,
+        "AGENT_PLANNER_UNAVAILABLE"
+      );
+    });
+
+    throw new AppError(
+      503,
+      "AGENT_PLANNER_UNAVAILABLE",
+      "Planning unavailable; workflow can be resumed"
+    );
+  }
+
+  await withTransaction(async client => {
+    await verifyActor(client, actor);
+
+    const current = await loadRun(
+      client, actor, runId, true
+    );
+
+    // A concurrent request may have completed
+    // planning while this request was waiting.
+
+    if (current.state !== "created") {
+      return;
+    }
+
+    const checkpoint = {
+      ...current.checkpoint,
+      transaction,
+      steps: plan.steps,
+      evaluation: plan.evaluation,
+      proposedAction: plan.proposed_action,
+    };
+
+    await client.query(`
+      UPDATE agent_runs
+      SET state = $2,
+          checkpoint = $3::jsonb,
+          step_count = $4,
+          updated_at = NOW()
+      WHERE id = $1
+    `, [
+      runId,
+      plan.state,
+      JSON.stringify(checkpoint),
+      plan.step_count,
+    ]);
+
+    if (plan.state === "awaiting_approval") {
+      await client.query(`
+        INSERT INTO approvals (
+          agent_run_id,
+          proposed_action,
+          status
+        )
+        VALUES ($1, $2::jsonb, 'pending')
+      `, [
+        runId,
+        JSON.stringify(plan.proposed_action),
+      ]);
+    }
+
+    await workflowAudit(
+      client,
+      actor,
+      runId,
+      "AGENT_PLAN_PERSISTED",
+      {
+        state: plan.state,
+        steps: plan.steps,
+        stepCount: plan.step_count,
+      }
+    );
+  });
+
+  return getAgentRun(actor, runId);
+}
+
+
+export async function reviewAgentRun(
+  actor: AuthUser,
+  runId: string,
+  decision: "approved" | "rejected"
+) {
+  requireReviewer(actor);
+
+  await withTransaction(async client => {
+    await verifyActor(client, actor);
+
+    const run = await loadRun(
+      client, actor, runId, true
+    );
+
+    if (run.user_id === actor.id) {
+      throw new AppError(
+        403,
+        "SELF_APPROVAL_FORBIDDEN",
+        "Workflow owner cannot review own request"
+      );
+    }
+
+    const result = await client.query(`
+      SELECT *
+      FROM approvals
+      WHERE agent_run_id = $1
+      FOR UPDATE
+    `, [runId]);
+
+    const approval = result.rows[0];
+
+    if (!approval) {
+      throw new AppError(
+        409,
+        "APPROVAL_NOT_FOUND",
+        "No approval request exists"
+      );
+    }
+
+    if (
+      approval.status === decision &&
+      approval.reviewer_id === actor.id
+    ) {
+      return;
+    }
+
+    if (
+      run.state !== "awaiting_approval" ||
+      approval.status !== "pending"
+    ) {
+      throw new AppError(
+        409,
+        "INVALID_WORKFLOW_STATE",
+        "Workflow is not awaiting review"
+      );
+    }
+
+    await client.query(`
+      UPDATE approvals
+      SET status = $2,
+          reviewer_id = $3,
+          reviewed_at = NOW()
+      WHERE id = $1
+    `, [
+      approval.id,
+      decision,
+      actor.id,
+    ]);
+
+    await client.query(`
+      UPDATE agent_runs
+      SET state = $2,
+          updated_at = NOW()
+      WHERE id = $1
+    `, [runId, decision]);
+
+    await workflowAudit(
+      client,
+      actor,
+      runId,
+      "AGENT_REVIEW_" + decision.toUpperCase(),
+      { approvalId: approval.id }
+    );
+  });
+
+  return getAgentRun(actor, runId);
+}
+
+
+export async function executeAgentRun(
+  actor: AuthUser,
+  runId: string
+) {
+  requireReviewer(actor);
+
+  await withTransaction(async client => {
+    await verifyActor(client, actor);
+
+    const run = await loadRun(
+      client, actor, runId, true
+    );
+
+    const approvalResult = await client.query(`
+      SELECT *
+      FROM approvals
+      WHERE agent_run_id = $1
+      FOR UPDATE
+    `, [runId]);
+
+    const approval = approvalResult.rows[0];
+
+    if (
+      !approval ||
+      approval.status !== "approved" ||
+      approval.reviewer_id !== actor.id ||
+      run.user_id === actor.id
+    ) {
+      throw new AppError(
+        403,
+        "APPROVAL_REQUIRED",
+        "Authorized human approval required"
+      );
+    }
+
+    // Safe replay of an already completed workflow.
+
+    if (run.state === "completed") {
+      return;
+    }
+
+    if (run.state !== "approved") {
+      throw new AppError(
+        409,
+        "INVALID_WORKFLOW_STATE",
+        "Workflow is not approved"
+      );
+    }
+
+    if (
+      run.step_count !== 2 ||
+      run.step_count + 1 >
+        run.checkpoint.maxSteps
+    ) {
+      throw new AppError(
+        409,
+        "STEP_LIMIT_EXCEEDED",
+        "Agent execution budget exhausted"
+      );
+    }
+
+    const action = approval.proposed_action;
+
+    if (
+      action.tool !== "execute_refund" ||
+      action.requires_human_approval !== true ||
+      action.transaction_id !==
+        run.checkpoint.transactionId
+    ) {
+      throw new AppError(
+        409,
+        "INVALID_APPROVAL",
+        "Approved action is invalid"
+      );
+    }
+
+    // Revalidate the original transaction under lock.
+
+    const originalResult = await client.query(`
+      SELECT *
+      FROM transactions
+      WHERE id = $1
+        AND tenant_id = $2
+      FOR UPDATE
+    `, [
+      action.transaction_id,
+      actor.tenantId,
+    ]);
+
+    const original = originalResult.rows[0];
+
+    if (
+      !original ||
+      original.status !== "completed" ||
+      !["transfer", "funding"].includes(
+        original.type
+      ) ||
+      Number(original.amount_minor)
+        !== action.amount_minor ||
+      original.currency !== action.currency
+    ) {
+      throw new AppError(
+        409,
+        "TRANSACTION_CHANGED",
+        "Original transaction is no longer refundable"
+      );
+    }
+
+    const previous = await client.query(`
+      SELECT id
+      FROM transactions
+      WHERE original_transaction_id = $1
+        AND type IN ('refund', 'reversal')
+    `, [original.id]);
+
+    if (previous.rowCount) {
+      throw new AppError(
+        409,
+        "ALREADY_REVERSED",
+        "Transaction already reversed"
+      );
+    }
+
+    // Reuse the existing atomic ledger engine.
+    // Never directly modify wallet balances here.
+
+    const posting = await postTransaction(
+      client,
+      actor,
+      {
+        sourceWalletId:
+          original.destination_wallet_id,
+
+        destinationWalletId:
+          original.source_wallet_id,
+
+        amountMinor:
+          Number(original.amount_minor),
+
+        idempotencyKey:
+          `agent-refund:${run.id}`,
+
+        originalTransactionId: original.id,
+
+        type: "refund",
+      }
+    );
+
+    await client.query(`
+      UPDATE transactions
+      SET status = 'reversed'
+      WHERE id = $1
+    `, [original.id]);
+
+    const checkpoint = {
+      ...run.checkpoint,
+
+      steps: [
+        ...run.checkpoint.steps,
+        "execute_refund",
+      ],
+
+      refundTransactionId:
+        posting.transaction.id,
+
+      executedBy: actor.id,
+
+      executedAt: new Date().toISOString(),
+    };
+
+    await client.query(`
+      UPDATE agent_runs
+      SET state = 'completed',
+          checkpoint = $2::jsonb,
+          step_count = step_count + 1,
+          updated_at = NOW()
+      WHERE id = $1
+    `, [
+      runId,
+      JSON.stringify(checkpoint),
+    ]);
+
+    await workflowAudit(
+      client,
+      actor,
+      runId,
+      "AGENT_REFUND_COMPLETED",
+      {
+        approvalId: approval.id,
+        refundTransactionId:
+          posting.transaction.id,
+        amountMinor:
+          action.amount_minor,
+      }
+    );
+  });
+
+  return getAgentRun(actor, runId);
+}
+
+FILE: services\api\src\modules\agents.ts
+================================================================================
+import { Router } from "express";
+import bcrypt from "bcryptjs";
+import { z } from "zod";
+
+import { pool } from "../config/db";
+
+import {
+  authenticate,
+  requireRoles,
+} from "../middleware/auth";
+
+import {
+  AppError,
+  asyncHandler,
+} from "../utils/errors";
+
+import {
+  startAgentRun,
+  getAgentRun,
+  resumePlanning,
+  reviewAgentRun,
+  executeAgentRun,
+} from "./agent-workflow";
+
+
+export const agentsRouter = Router();
+
+
+const uuidSchema = z.string().uuid();
+
+const startSchema = z.object({
+  transactionId: uuidSchema,
+
+  maxSteps: z.number()
+    .int()
+    .min(1)
+    .max(10)
+    .default(5),
+}).strict();
+
+
+const reviewSchema = z.object({
+  decision: z.enum([
+    "approved",
+    "rejected",
+  ]),
+
+  confirmationPassword: z.string()
+    .min(1)
+    .max(72),
+}).strict();
+
+
+const executeSchema = z.object({
+  confirmationPassword: z.string()
+    .min(1)
+    .max(72),
+}).strict();
+
+
+async function confirmPassword(
+  userId: string,
+  password: string
+) {
+  const result = await pool.query(`
+    SELECT password_hash
+    FROM users
+    WHERE id = $1
+      AND active = TRUE
+  `, [userId]);
+
+  if (
+    !result.rowCount ||
+    !await bcrypt.compare(
+      password,
+      result.rows[0].password_hash
+    )
+  ) {
+    throw new AppError(
+      403,
+      "CONFIRMATION_FAILED",
+      "Password confirmation failed"
+    );
+  }
+}
+
+
+agentsRouter.post(
+  "/agents/runs",
+
+  authenticate,
+
+  asyncHandler(async (req, res) => {
+    const input = startSchema.parse(req.body);
+
+    const idempotencyKey = z.string()
+      .min(8)
+      .max(150)
+      .parse(req.get("Idempotency-Key"));
+
+    const data = await startAgentRun(
+      req.user!,
+      {
+        ...input,
+        idempotencyKey,
+      }
+    );
+
+    res.json({
+      success: true,
+      data,
+    });
+  })
+);
+
+
+agentsRouter.get(
+  "/agents/runs/:id",
+
+  authenticate,
+
+  asyncHandler(async (req, res) => {
+    const data = await getAgentRun(
+      req.user!,
+      uuidSchema.parse(req.params.id)
+    );
+
+    res.json({
+      success: true,
+      data,
+    });
+  })
+);
+
+
+agentsRouter.post(
+  "/agents/runs/:id/resume",
+
+  authenticate,
+
+  asyncHandler(async (req, res) => {
+    const data = await resumePlanning(
+      req.user!,
+      uuidSchema.parse(req.params.id)
+    );
+
+    res.json({
+      success: true,
+      data,
+    });
+  })
+);
+
+
+agentsRouter.post(
+  "/agents/runs/:id/review",
+
+  authenticate,
+
+  requireRoles(
+    "finance_admin",
+    "platform_admin"
+  ),
+
+  asyncHandler(async (req, res) => {
+    const input = reviewSchema.parse(req.body);
+
+    await confirmPassword(
+      req.user!.id,
+      input.confirmationPassword
+    );
+
+    const data = await reviewAgentRun(
+      req.user!,
+      uuidSchema.parse(req.params.id),
+      input.decision
+    );
+
+    res.json({
+      success: true,
+      data,
+    });
+  })
+);
+
+
+agentsRouter.post(
+  "/agents/runs/:id/execute",
+
+  authenticate,
+
+  requireRoles(
+    "finance_admin",
+    "platform_admin"
+  ),
+
+  asyncHandler(async (req, res) => {
+    const input = executeSchema.parse(req.body);
+
+    await confirmPassword(
+      req.user!.id,
+      input.confirmationPassword
+    );
+
+    const data = await executeAgentRun(
+      req.user!,
+      uuidSchema.parse(req.params.id)
+    );
+
+    res.json({
+      success: true,
+      data,
+    });
+  })
+);
+
+FILE: services\api\src\modules\assistant.ts
+================================================================================
+import { Router } from "express";
+import { rateLimit } from "express-rate-limit";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+
+import { env } from "../config/env";
+import { authenticate } from "../middleware/auth";
+
+import {
+  AppError,
+  asyncHandler,
+} from "../utils/errors";
+
+
+export const assistantRouter = Router();
+
+
+const questionSchema = z.object({
+  question: z.string()
+    .trim()
+    .min(3)
+    .max(2000),
+}).strict();
+
+
+const responseSchema = z.object({
+  correlation_id: z.string().uuid(),
+
+  answer: z.string().min(1).max(6000),
+
+  status: z.enum([
+    "answered",
+    "insufficient_context",
+    "refused",
+    "fallback",
+    "disabled",
+  ]),
+
+  citations: z.array(
+    z.object({
+      document_id: z.string().uuid(),
+      chunk_id: z.string().uuid(),
+      title: z.string(),
+      source_reference: z.string(),
+      similarity_score: z.number(),
+    })
+  ).max(5),
+
+  provider: z.string(),
+  model: z.string(),
+  prompt_version: z.string(),
+
+  latency_ms: z.number().int().nonnegative(),
+
+  token_usage: z.object({
+    input_tokens: z.number().int().nonnegative(),
+    output_tokens: z.number().int().nonnegative(),
+    total_tokens: z.number().int().nonnegative(),
+    estimated: z.boolean(),
+  }),
+
+  requires_human_review: z.boolean(),
+  fallback_used: z.boolean(),
+  simulation: z.boolean(),
+  disclaimer: z.string(),
+});
+
+
+const assistantLimiter = rateLimit({
+  windowMs: 60_000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) => req.user!.id,
+});
+
+
+function analyticsUrl(): string {
+  const configured =
+    process.env.ANALYTICS_URL
+    || "http://analytics:8000";
+
+  if (process.env.RUNNING_IN_DOCKER === "true") {
+    return configured.replace(/\/+$/, "");
+  }
+
+  return configured
+    .replace(
+      "http://analytics:8000",
+      `http://127.0.0.1:${
+        process.env.ANALYTICS_PORT || "8100"
+      }`
+    )
+    .replace(/\/+$/, "");
+}
+
+
+assistantRouter.post(
+  "/assistant/chat",
+
+  authenticate,
+
+  assistantLimiter,
+
+  asyncHandler(async (req, res) => {
+    const input = questionSchema.parse(req.body);
+
+    const user = req.user!;
+
+    const correlationId = randomUUID();
+
+    let response: Response;
+
+    try {
+      response = await fetch(
+        `${analyticsUrl()}/v1/assistant/chat`,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+            "X-Internal-Token":
+              env.INTERNAL_SERVICE_TOKEN,
+          },
+
+          body: JSON.stringify({
+            tenant_id: user.tenantId,
+            user_id: user.id,
+            role: user.role,
+            question: input.question,
+            correlation_id: correlationId,
+          }),
+
+          signal: AbortSignal.timeout(30_000),
+
+          redirect: "error",
+        }
+      );
+
+    } catch {
+      throw new AppError(
+        503,
+        "AI_UNAVAILABLE",
+        "Financial assistant is temporarily unavailable"
+      );
+    }
+
+    if (response.status === 403) {
+      throw new AppError(
+        403,
+        "AI_ACCESS_DENIED",
+        "Assistant access denied"
+      );
+    }
+
+    if (!response.ok) {
+      throw new AppError(
+        503,
+        "AI_UNAVAILABLE",
+        "Financial assistant is temporarily unavailable"
+      );
+    }
+
+    let parsed: z.infer<typeof responseSchema>;
+
+    try {
+      parsed = responseSchema.parse(
+        await response.json()
+      );
+
+      if (
+        parsed.correlation_id !== correlationId
+      ) {
+        throw new Error("Correlation mismatch");
+      }
+
+    } catch {
+      throw new AppError(
+        502,
+        "INVALID_AI_RESPONSE",
+        "Invalid financial assistant response"
+      );
+    }
+
+    res.json({
+      success: true,
+      data: parsed,
+    });
+  })
+);
+
+FILE: services\api\src\modules\auth.ts
+================================================================================
+import { Router } from "express";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { randomBytes, randomInt } from "node:crypto";
+import { rateLimit } from "express-rate-limit";
+
+import { pool, withTransaction } from "../config/db";
+import { env } from "../config/env";
+import { AppError, asyncHandler } from "../utils/errors";
+import { authenticate } from "../middleware/auth";
+import { audit } from "../utils/audit";
+
+import {
+  registrationSchema,
+  loginSchema,
+  mfaVerificationSchema,
+  refreshSchema,
+  sha256 as hash,
+  secureHashEquals
+} from "../utils/security";
+
+export const authRouter = Router();
+
+// ============================================================
+// Authentication rate limiting
+// ============================================================
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false
+});
+
+// ============================================================
+// Access token generation
+// ============================================================
+
+function accessToken(
+  user: {
+    id: string;
+    tenant_id: string;
+    role: string;
+  },
+  sessionId: string
+) {
+  return jwt.sign(
+    {
+      id: user.id,
+      tenantId: user.tenant_id,
+      role: user.role,
+      sessionId
+    },
+    env.JWT_ACCESS_SECRET,
+    {
+      algorithm: "HS256",
+      expiresIn: "15m"
+    }
+  );
+}
+
+// ============================================================
+// Customer registration
+// ============================================================
+
+authRouter.post(
+  "/register",
+  authLimiter,
+  asyncHandler(async (req, res) => {
+    const input = registrationSchema.parse(req.body);
+
+    const user = await withTransaction(async client => {
+      const tenant = await client.query(`
+        SELECT id FROM tenants
+        WHERE name = 'FinCore Demo'
+        LIMIT 1
+      `);
+
+      if (!tenant.rowCount) {
+        throw new AppError(
+          503,
+          "SETUP_REQUIRED",
+          "Demo tenant not initialized"
+        );
+      }
+
+      const passwordHash = await bcrypt.hash(
+        input.password,
+        12
+      );
+
+      const result = await client.query(`
+        INSERT INTO users (
+          tenant_id,
+          email,
+          password_hash,
+          full_name,
+          role
+        )
+        VALUES ($1, $2, $3, $4, 'customer')
+        RETURNING
+          id,
+          tenant_id,
+          email,
+          full_name,
+          role
+      `, [
+        tenant.rows[0].id,
+        input.email,
+        passwordHash,
+        input.fullName
+      ]);
+
+      return result.rows[0];
+    });
+
+    res.status(201).json({
+      success: true,
+      data: user
+    });
+  })
+);
+
+// ============================================================
+// Login and MFA challenge creation
+// ============================================================
+
+authRouter.post(
+  "/login",
+  authLimiter,
+  asyncHandler(async (req, res) => {
+    const input = loginSchema.parse(req.body);
+
+    const result = await pool.query(`
+      SELECT * FROM users
+      WHERE email = $1
+        AND active = TRUE
+    `, [input.email]);
+
+    const user = result.rows[0];
+
+    if (
+      !user ||
+      !await bcrypt.compare(
+        input.password,
+        user.password_hash
+      )
+    ) {
+      throw new AppError(
+        401,
+        "INVALID_CREDENTIALS",
+        "Invalid email or password"
+      );
+    }
+
+    const code = String(
+      randomInt(100000, 1000000)
+    );
+
+    const challenge = await pool.query(`
+      INSERT INTO auth_challenges (
+        user_id,
+        code_hash,
+        expires_at
+      )
+      VALUES (
+        $1,
+        $2,
+        NOW() + INTERVAL '5 minutes'
+      )
+      RETURNING id
+    `, [
+      user.id,
+      hash(code + env.INTERNAL_SERVICE_TOKEN)
+    ]);
+
+    // Local-only simulated MFA delivery.
+    // Never expose MFA codes in production logs.
+
+    if (env.APP_ENV === "development") {
+      console.log(
+        `[SIMULATED MFA] ${challenge.rows[0].id}: ${code}`
+      );
+    }
+
+    res.json({
+      success: true,
+      data: {
+        mfaRequired: true,
+        challengeId: challenge.rows[0].id
+      }
+    });
+  })
+);
+
+// ============================================================
+// MFA verification and session creation
+// ============================================================
+
+authRouter.post(
+  "/verify-mfa",
+  authLimiter,
+  asyncHandler(async (req, res) => {
+    const input = mfaVerificationSchema.parse(
+      req.body
+    );
+
+    const result = await withTransaction(
+      async client => {
+        const challengeResult = await client.query(`
+          SELECT
+            c.*,
+            u.tenant_id,
+            u.role,
+            u.active
+          FROM auth_challenges c
+          JOIN users u ON u.id = c.user_id
+          WHERE c.id = $1
+          FOR UPDATE OF c
+        `, [input.challengeId]);
+
+        const challenge =
+          challengeResult.rows[0];
+
+        // Reject invalid, expired, consumed,
+        // disabled or exhausted challenges.
+
+        if (
+          !challenge ||
+          !challenge.active ||
+          challenge.consumed_at ||
+          new Date(challenge.expires_at) <= new Date() ||
+          challenge.attempts >= 5
+        ) {
+          return null;
+        }
+
+        // Persist the verification attempt,
+        // including unsuccessful attempts.
+
+        await client.query(`
+          UPDATE auth_challenges
+          SET attempts = attempts + 1
+          WHERE id = $1
+        `, [challenge.id]);
+
+        // Constant-time hash comparison.
+
+        if (
+          !secureHashEquals(
+            challenge.code_hash,
+            hash(
+              input.code +
+              env.INTERNAL_SERVICE_TOKEN
+            )
+          )
+        ) {
+          return null;
+        }
+
+        // Prevent successful MFA challenge replay.
+
+        await client.query(`
+          UPDATE auth_challenges
+          SET consumed_at = NOW()
+          WHERE id = $1
+        `, [challenge.id]);
+
+        // Generate a cryptographically secure
+        // opaque refresh token.
+
+        const refreshToken = randomBytes(48)
+          .toString("hex");
+
+        const session = await client.query(`
+          INSERT INTO sessions (
+            user_id,
+            refresh_hash,
+            expires_at
+          )
+          VALUES (
+            $1,
+            $2,
+            NOW() + INTERVAL '7 days'
+          )
+          RETURNING id
+        `, [
+          challenge.user_id,
+          hash(refreshToken)
+        ]);
+
+        // Record successful authentication.
+
+        await audit(client, {
+          tenantId: challenge.tenant_id,
+          actorId: challenge.user_id,
+          action: "LOGIN_SUCCESS",
+          resourceType: "session",
+          resourceId: session.rows[0].id
+        });
+
+        return {
+          accessToken: accessToken(
+            {
+              id: challenge.user_id,
+              tenant_id: challenge.tenant_id,
+              role: challenge.role
+            },
+            session.rows[0].id
+          ),
+          refreshToken,
+          role: challenge.role
+        };
+      }
+    );
+
+    if (!result) {
+      throw new AppError(
+        401,
+        "INVALID_MFA",
+        "Invalid or expired MFA challenge"
+      );
+    }
+
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    res.json({
+      success: true,
+      data: result
+    });
+  })
+);
+
+// ============================================================
+// Refresh token rotation
+// ============================================================
+
+authRouter.post(
+  "/refresh",
+  authLimiter,
+  asyncHandler(async (req, res) => {
+    const input = refreshSchema.parse(req.body);
+
+    const result = await withTransaction(
+      async client => {
+        const sessionResult = await client.query(`
+          SELECT
+            s.id AS session_id,
+            u.*
+          FROM sessions s
+          JOIN users u ON u.id = s.user_id
+          WHERE s.refresh_hash = $1
+            AND s.revoked_at IS NULL
+            AND s.expires_at > NOW()
+            AND u.active = TRUE
+          FOR UPDATE OF s
+        `, [hash(input.refreshToken)]);
+
+        const user = sessionResult.rows[0];
+
+        if (!user) {
+          throw new AppError(
+            401,
+            "INVALID_REFRESH",
+            "Invalid refresh token"
+          );
+        }
+
+        // Rotate the refresh token.
+        // The previous token becomes invalid.
+
+        const refreshToken = randomBytes(48)
+          .toString("hex");
+
+        await client.query(`
+          UPDATE sessions
+          SET refresh_hash = $1
+          WHERE id = $2
+        `, [
+          hash(refreshToken),
+          user.session_id
+        ]);
+
+        return {
+          accessToken: accessToken(
+            user,
+            user.session_id
+          ),
+          refreshToken
+        };
+      }
+    );
+
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    res.json({
+      success: true,
+      data: result
+    });
+  })
+);
+
+// ============================================================
+// Logout and audited session revocation
+// ============================================================
+
+authRouter.post(
+  "/logout",
+  authenticate,
+  asyncHandler(async (req, res) => {
+    const actor = req.user!;
+
+    await withTransaction(async client => {
+      const result = await client.query(`
+        UPDATE sessions
+        SET revoked_at = NOW()
+        WHERE id = $1
+          AND user_id = $2
+          AND revoked_at IS NULL
+        RETURNING id
+      `, [
+        actor.sessionId,
+        actor.id
+      ]);
+
+      // Record logout only when a session
+      // was successfully revoked.
+
+      if (result.rowCount) {
+        await audit(client, {
+          tenantId: actor.tenantId,
+          actorId: actor.id,
+          action: "LOGOUT_SUCCESS",
+          resourceType: "session",
+          resourceId: actor.sessionId
+        });
+      }
+    });
+
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    res.json({
+      success: true
+    });
+  })
+);
+
+// ============================================================
+// Authenticated user profile
+// ============================================================
+
+authRouter.get(
+  "/me",
+  authenticate,
+  asyncHandler(async (req, res) => {
+    const result = await pool.query(`
+      SELECT
+        id,
+        email,
+        full_name,
+        role,
+        tenant_id
+      FROM users
+      WHERE id = $1
+    `, [req.user!.id]);
+
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    res.json({
+      success: true,
+      data: result.rows[0]
+    });
+  })
+);
+
+FILE: services\api\src\modules\finance.ts
+================================================================================
+import { Router } from "express";
+import { z } from "zod";
+import bcrypt from "bcryptjs";
+
+import { pool, withTransaction } from "../config/db";
+import { authenticate, requireRoles } from "../middleware/auth";
+import { AppError, asyncHandler } from "../utils/errors";
+import { transfer, reverseTransaction } from "./ledger";
+import { audit } from "../utils/audit";
+
+export const financeRouter = Router();
+
+financeRouter.use(authenticate);
+
+const uuid = z.string().uuid();
+
+const amount = z.number()
+  .int()
+  .positive()
+  .max(10000000000);
+
+const pagination = z.object({
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  offset: z.coerce.number().int().min(0).default(0)
+});
+
+function idempotencyKey(value: unknown) {
+  return z.string().min(8).max(150).parse(value);
+}
+
+async function confirmPassword(
+  userId: string,
+  password: string
+) {
+  const result = await pool.query(
+    "SELECT password_hash FROM users WHERE id = $1",
+    [userId]
+  );
+
+  if (
+    !result.rowCount ||
+    !await bcrypt.compare(
+      password, result.rows[0].password_hash
+    )
+  ) {
+    throw new AppError(
+      403,
+      "REAUTHENTICATION_FAILED",
+      "Transaction confirmation failed"
+    );
+  }
+}
+
+financeRouter.get("/wallets", asyncHandler(
+  async (req, res) => {
+    const user = req.user!;
+
+    const result = await pool.query(`
+      SELECT id, name, currency, balance_minor,
+             status, created_at
+      FROM wallets
+      WHERE tenant_id = $1 AND user_id = $2
+      ORDER BY created_at DESC
+    `, [user.tenantId, user.id]);
+
+    res.json({ success: true, data: result.rows });
+  }
+));
+
+financeRouter.post("/wallets",
+  requireRoles("customer"),
+  asyncHandler(async (req, res) => {
+    const input = z.object({
+      name: z.string().trim().min(2).max(120)
+    }).parse(req.body);
+
+    const user = req.user!;
+
+    const wallet = await withTransaction(async client => {
+      const result = await client.query(`
+        INSERT INTO wallets (
+          tenant_id, user_id, name, currency
+        )
+        VALUES ($1, $2, $3, 'INR')
+        RETURNING *
+      `, [user.tenantId, user.id, input.name]);
+
+      await audit(client, {
+        tenantId: user.tenantId,
+        actorId: user.id,
+        action: "WALLET_CREATED",
+        resourceType: "wallet",
+        resourceId: result.rows[0].id
+      });
+
+      return result.rows[0];
+    });
+
+    res.status(201).json({ success: true, data: wallet });
+  })
+);
+
+financeRouter.get("/beneficiaries", asyncHandler(
+  async (req, res) => {
+    const result = await pool.query(`
+      SELECT b.id, b.nickname, b.wallet_id,
+             w.currency, b.created_at
+      FROM beneficiaries b
+      JOIN wallets w ON w.id = b.wallet_id
+      WHERE b.owner_id = $1 AND b.tenant_id = $2
+      ORDER BY b.created_at DESC
+    `, [req.user!.id, req.user!.tenantId]);
+
+    res.json({ success: true, data: result.rows });
+  }
+));
+
+financeRouter.post("/beneficiaries",
+  requireRoles("customer"),
+  asyncHandler(async (req, res) => {
+    const input = z.object({
+      walletId: uuid,
+      nickname: z.string().trim().min(2).max(120)
+    }).parse(req.body);
+
+    const user = req.user!;
+
+    const result = await pool.query(`
+      INSERT INTO beneficiaries (
+        tenant_id, owner_id, wallet_id, nickname
+      )
+      SELECT $1, $2, id, $4
+      FROM wallets
+      WHERE id = $3
+        AND tenant_id = $1
+        AND kind = 'customer'
+        AND status = 'active'
+      RETURNING *
+    `, [
+      user.tenantId,
+      user.id,
+      input.walletId,
+      input.nickname
+    ]);
+
+    if (!result.rowCount) {
+      throw new AppError(
+        404, "WALLET_NOT_FOUND", "Beneficiary wallet not found"
+      );
+    }
+
+    res.status(201).json({
+      success: true,
+      data: result.rows[0]
+    });
+  })
+);
+
+financeRouter.post("/transfers",
+  requireRoles("customer"),
+  asyncHandler(async (req, res) => {
+    const input = z.object({
+      sourceWalletId: uuid,
+      destinationWalletId: uuid,
+      amountMinor: amount,
+      confirmationPassword: z.string().min(1).max(72)
+    }).parse(req.body);
+
+    await confirmPassword(
+      req.user!.id,
+      input.confirmationPassword
+    );
+
+    const result = await transfer(req.user!, {
+      sourceWalletId: input.sourceWalletId,
+      destinationWalletId: input.destinationWalletId,
+      amountMinor: input.amountMinor,
+      idempotencyKey: idempotencyKey(
+        req.headers["idempotency-key"]
+      )
+    });
+
+    res.status(result.replayed ? 200 : 201).json({
+      success: true,
+      data: result
+    });
+  })
+);
+
+financeRouter.get("/transactions", asyncHandler(
+  async (req, res) => {
+    const { limit, offset } = pagination.parse(req.query);
+
+    const user = req.user!;
+
+    const result = await pool.query(`
+      SELECT t.id, t.source_wallet_id,
+             t.destination_wallet_id,
+             t.amount_minor, t.currency,
+             t.type, t.status, t.created_at
+      FROM transactions t
+      JOIN wallets s ON s.id = t.source_wallet_id
+      JOIN wallets d ON d.id = t.destination_wallet_id
+      WHERE t.tenant_id = $1
+        AND (s.user_id = $2 OR d.user_id = $2)
+      ORDER BY t.created_at DESC, t.id
+      LIMIT $3 OFFSET $4
+    `, [user.tenantId, user.id, limit, offset]);
+
+    res.json({
+      success: true,
+      data: result.rows,
+      pagination: { limit, offset }
+    });
+  }
+));
+
+for (const type of ["refund", "reversal"] as const) {
+  financeRouter.post(
+    `/transactions/:id/${type}`,
+    requireRoles("finance_admin", "platform_admin"),
+    asyncHandler(async (req, res) => {
+      const transactionId = uuid.parse(req.params.id);
+
+      const input = z.object({
+        confirmationPassword: z.string().min(1).max(72)
+      }).parse(req.body);
+
+      await confirmPassword(
+        req.user!.id,
+        input.confirmationPassword
+      );
+
+      const result = await reverseTransaction(
+        req.user!,
+        transactionId,
+        idempotencyKey(req.headers["idempotency-key"]),
+        type
+      );
+
+      res.status(result.replayed ? 200 : 201).json({
+        success: true,
+        data: result
+      });
+    })
+  );
+}
+
+financeRouter.get("/wallets/:id/statement", asyncHandler(
+  async (req, res) => {
+    const walletId = uuid.parse(req.params.id);
+
+    const { limit, offset } = pagination.parse(req.query);
+
+    const wallet = await pool.query(`
+      SELECT id, name, balance_minor, currency
+      FROM wallets
+      WHERE id = $1 AND tenant_id = $2 AND user_id = $3
+    `, [
+      walletId,
+      req.user!.tenantId,
+      req.user!.id
+    ]);
+
+    if (!wallet.rowCount) {
+      throw new AppError(
+        404, "WALLET_NOT_FOUND", "Wallet not found"
+      );
+    }
+
+    const entries = await pool.query(`
+      SELECT transaction_id, direction, amount_minor,
+             currency, created_at
+      FROM ledger_entries
+      WHERE wallet_id = $1
+      ORDER BY created_at DESC, id
+      LIMIT $2 OFFSET $3
+    `, [walletId, limit, offset]);
+
+    res.json({
+      success: true,
+      data: {
+        wallet: wallet.rows[0],
+        entries: entries.rows
+      },
+      pagination: { limit, offset }
+    });
+  }
+));
+
+financeRouter.post("/disputes",
+  requireRoles("customer"),
+  asyncHandler(async (req, res) => {
+    const input = z.object({
+      transactionId: uuid,
+      reason: z.string().trim().min(10).max(1000)
+    }).parse(req.body);
+
+    const user = req.user!;
+
+    const result = await pool.query(`
+      INSERT INTO disputes (
+        tenant_id, user_id, transaction_id, reason
+      )
+      SELECT $1, $2, t.id, $4
+      FROM transactions t
+      JOIN wallets s ON s.id = t.source_wallet_id
+      JOIN wallets d ON d.id = t.destination_wallet_id
+      WHERE t.id = $3 AND t.tenant_id = $1
+        AND (s.user_id = $2 OR d.user_id = $2)
+      RETURNING *
+    `, [
+      user.tenantId,
+      user.id,
+      input.transactionId,
+      input.reason
+    ]);
+
+    if (!result.rowCount) {
+      throw new AppError(
+        404, "TRANSACTION_NOT_FOUND", "Transaction not found"
+      );
+    }
+
+    res.status(201).json({
+      success: true,
+      data: result.rows[0]
+    });
+  })
+);
+
+financeRouter.get("/disputes", asyncHandler(
+  async (req, res) => {
+    const { limit, offset } = pagination.parse(req.query);
+
+    const user = req.user!;
+
+    const staff = [
+      "support_agent",
+      "operations_analyst",
+      "finance_admin",
+      "platform_admin"
+    ].includes(user.role);
+
+    const result = await pool.query(`
+      SELECT * FROM disputes
+      WHERE tenant_id = $1
+        AND ($2::boolean OR user_id = $3)
+      ORDER BY created_at DESC
+      LIMIT $4 OFFSET $5
+    `, [user.tenantId, staff, user.id, limit, offset]);
+
+    res.json({ success: true, data: result.rows });
+  }
+));
+
+financeRouter.patch("/disputes/:id",
+  requireRoles("support_agent", "platform_admin"),
+  asyncHandler(async (req, res) => {
+    const id = uuid.parse(req.params.id);
+
+    const input = z.object({
+      status: z.enum(["investigating", "resolved", "rejected"]),
+      resolution: z.string().trim().min(5).max(1000)
+    }).parse(req.body);
+
+    const user = req.user!;
+
+    const dispute = await withTransaction(async client => {
+      const result = await client.query(`
+        UPDATE disputes
+        SET status = $1, resolution = $2
+        WHERE id = $3 AND tenant_id = $4
+          AND status IN ('open', 'investigating')
+        RETURNING *
+      `, [
+        input.status,
+        input.resolution,
+        id,
+        user.tenantId
+      ]);
+
+      if (!result.rowCount) {
+        throw new AppError(
+          404, "DISPUTE_UNAVAILABLE", "Dispute unavailable"
+        );
+      }
+
+      await audit(client, {
+        tenantId: user.tenantId,
+        actorId: user.id,
+        action: "DISPUTE_UPDATED",
+        resourceType: "dispute",
+        resourceId: id,
+        metadata: { status: input.status }
+      });
+
+      return result.rows[0];
+    });
+
+    res.json({ success: true, data: dispute });
+  })
+);
+
+financeRouter.get("/operations/summary",
+  requireRoles(
+    "operations_analyst",
+    "finance_admin",
+    "platform_admin"
+  ),
+  asyncHandler(async (req, res) => {
+    const result = await pool.query(`
+      SELECT
+        (SELECT COUNT(*) FROM wallets
+          WHERE tenant_id = $1) AS wallets,
+        (SELECT COUNT(*) FROM transactions
+          WHERE tenant_id = $1) AS transactions,
+        (SELECT COUNT(*) FROM disputes
+          WHERE tenant_id = $1
+            AND status = 'open') AS open_disputes,
+        (SELECT COUNT(*) FROM risk_alerts
+          WHERE tenant_id = $1
+            AND status = 'open') AS risk_alerts,
+        (SELECT COALESCE(SUM(
+          CASE WHEN l.direction = 'credit'
+            THEN l.amount_minor
+            ELSE -l.amount_minor END
+        ), 0)
+        FROM ledger_entries l
+        JOIN transactions t ON t.id = l.transaction_id
+        WHERE t.tenant_id = $1) AS ledger_difference_minor
+    `, [req.user!.tenantId]);
+
+    res.json({
+      success: true,
+      data: result.rows[0]
+    });
+  })
+);
+
+financeRouter.get("/operations/audit",
+  requireRoles("finance_admin", "platform_admin"),
+  asyncHandler(async (req, res) => {
+    const { limit, offset } = pagination.parse(req.query);
+
+    const result = await pool.query(`
+      SELECT * FROM audit_events
+      WHERE tenant_id = $1
+      ORDER BY created_at DESC
+      LIMIT $2 OFFSET $3
+    `, [req.user!.tenantId, limit, offset]);
+
+    res.json({ success: true, data: result.rows });
+  })
+);
+
+FILE: services\api\src\modules\ledger.ts
+================================================================================
+import { createHash } from "node:crypto";
+import { PoolClient } from "pg";
+
+import { withTransaction } from "../config/db";
+import { AppError } from "../utils/errors";
+import { audit } from "../utils/audit";
+import { AuthUser } from "../middleware/auth";
+
+export interface TransferInput {
+  sourceWalletId: string;
+  destinationWalletId: string;
+  amountMinor: number;
+  idempotencyKey: string;
+}
+
+type TransactionType =
+  "transfer" | "funding" | "refund" | "reversal";
+
+interface PostingInput extends TransferInput {
+  type: TransactionType;
+  originalTransactionId?: string;
+}
+
+function requestHash(input: PostingInput) {
+  return createHash("sha256").update(JSON.stringify([
+    input.sourceWalletId,
+    input.destinationWalletId,
+    input.amountMinor,
+    input.type,
+    input.originalTransactionId ?? null
+  ])).digest("hex");
+}
+
+export async function postTransaction(
+  client: PoolClient,
+  actor: AuthUser,
+  input: PostingInput
+) {
+  if (
+    !Number.isSafeInteger(input.amountMinor) ||
+    input.amountMinor <= 0
+  ) {
+    throw new AppError(
+      400, "INVALID_AMOUNT", "Amount must be positive minor units"
+    );
+  }
+
+  if (input.sourceWalletId === input.destinationWalletId) {
+    throw new AppError(
+      400, "SAME_WALLET", "Source and destination must differ"
+    );
+  }
+
+  const hash = requestHash(input);
+
+  const lockKey = JSON.stringify([
+    actor.tenantId, actor.id, input.idempotencyKey
+  ]);
+
+  await client.query(
+    "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))",
+    [lockKey]
+  );
+
+  const existing = await client.query(`
+    SELECT * FROM transactions
+    WHERE tenant_id = $1
+      AND actor_id = $2
+      AND idempotency_key = $3
+  `, [
+    actor.tenantId,
+    actor.id,
+    input.idempotencyKey
+  ]);
+
+  if (existing.rowCount) {
+    if (existing.rows[0].request_hash !== hash) {
+      throw new AppError(
+        409,
+        "IDEMPOTENCY_CONFLICT",
+        "Idempotency key already used with different input"
+      );
+    }
+
+    return {
+      transaction: existing.rows[0],
+      replayed: true
+    };
+  }
+
+  // Consistent lock order reduces transfer deadlock risk.
+  const wallets = await client.query(`
+    SELECT * FROM wallets
+    WHERE tenant_id = $1
+      AND id = ANY($2::uuid[])
+    ORDER BY id
+    FOR UPDATE
+  `, [
+    actor.tenantId,
+    [input.sourceWalletId, input.destinationWalletId]
+  ]);
+
+  const source = wallets.rows.find(
+    row => row.id === input.sourceWalletId
+  );
+
+  const destination = wallets.rows.find(
+    row => row.id === input.destinationWalletId
+  );
+
+  if (!source || !destination) {
+    throw new AppError(
+      404, "WALLET_NOT_FOUND", "Wallet not found"
+    );
+  }
+
+  if (input.type === "transfer") {
+    if (
+      source.user_id !== actor.id ||
+      source.kind !== "customer" ||
+      destination.kind !== "customer"
+    ) {
+      throw new AppError(
+        403, "FORBIDDEN", "Transfer not permitted"
+      );
+    }
+
+    const beneficiary = await client.query(`
+      SELECT id FROM beneficiaries
+      WHERE owner_id = $1
+        AND wallet_id = $2
+        AND tenant_id = $3
+    `, [actor.id, destination.id, actor.tenantId]);
+
+    if (
+      destination.user_id !== actor.id &&
+      !beneficiary.rowCount
+    ) {
+      throw new AppError(
+        400, "BENEFICIARY_REQUIRED", "Add beneficiary first"
+      );
+    }
+  } else if (
+    !["finance_admin", "platform_admin"].includes(actor.role)
+  ) {
+    throw new AppError(
+      403, "FORBIDDEN", "Financial administrator required"
+    );
+  }
+
+  if (
+    source.status !== "active" ||
+    destination.status !== "active"
+  ) {
+    throw new AppError(
+      409, "WALLET_INACTIVE", "Both wallets must be active"
+    );
+  }
+
+  if (source.currency !== destination.currency) {
+    throw new AppError(
+      400, "CURRENCY_MISMATCH", "Wallet currencies must match"
+    );
+  }
+
+  const holds = await client.query(`
+    SELECT COALESCE(SUM(amount_minor), 0) AS total
+    FROM holds
+    WHERE wallet_id = $1 AND status = 'active'
+  `, [source.id]);
+
+  const amount = BigInt(input.amountMinor);
+
+  const available =
+    BigInt(source.balance_minor) -
+    BigInt(holds.rows[0].total);
+
+  if (source.kind !== "system" && available < amount) {
+    throw new AppError(
+      409, "INSUFFICIENT_FUNDS", "Insufficient available balance"
+    );
+  }
+
+  const result = await client.query(`
+    INSERT INTO transactions (
+      tenant_id, actor_id, source_wallet_id,
+      destination_wallet_id, amount_minor,
+      currency, type, status, idempotency_key,
+      request_hash, original_transaction_id
+    )
+    VALUES (
+      $1, $2, $3, $4, $5,
+      $6, $7, 'completed', $8, $9, $10
+    )
+    RETURNING *
+  `, [
+    actor.tenantId,
+    actor.id,
+    source.id,
+    destination.id,
+    input.amountMinor,
+    source.currency,
+    input.type,
+    input.idempotencyKey,
+    hash,
+    input.originalTransactionId ?? null
+  ]);
+
+  const transaction = result.rows[0];
+
+  await client.query(`
+    UPDATE wallets
+    SET balance_minor = balance_minor - $1
+    WHERE id = $2
+  `, [input.amountMinor, source.id]);
+
+  await client.query(`
+    UPDATE wallets
+    SET balance_minor = balance_minor + $1
+    WHERE id = $2
+  `, [input.amountMinor, destination.id]);
+
+  await client.query(`
+    INSERT INTO ledger_entries (
+      transaction_id, wallet_id, direction,
+      amount_minor, currency
+    )
+    VALUES
+      ($1, $2, 'debit', $4, $5),
+      ($1, $3, 'credit', $4, $5)
+  `, [
+    transaction.id,
+    source.id,
+    destination.id,
+    input.amountMinor,
+    source.currency
+  ]);
+
+  await audit(client, {
+    tenantId: actor.tenantId,
+    actorId: actor.id,
+    action: input.type.toUpperCase() + "_COMPLETED",
+    resourceType: "transaction",
+    resourceId: transaction.id,
+    metadata: {
+      amountMinor: input.amountMinor,
+      currency: source.currency
+    }
+  });
+
+  return { transaction, replayed: false };
+}
+
+export function transfer(
+  actor: AuthUser,
+  input: TransferInput
+) {
+  return withTransaction(client =>
+    postTransaction(client, actor, {
+      ...input,
+      type: "transfer"
+    })
+  );
+}
+
+export function reverseTransaction(
+  actor: AuthUser,
+  transactionId: string,
+  idempotencyKey: string,
+  type: "reversal" | "refund" = "reversal"
+) {
+  return withTransaction(async client => {
+    if (
+      !["finance_admin", "platform_admin"].includes(actor.role)
+    ) {
+      throw new AppError(
+        403, "FORBIDDEN", "Financial administrator required"
+      );
+    }
+
+    const result = await client.query(`
+      SELECT * FROM transactions
+      WHERE id = $1 AND tenant_id = $2
+      FOR UPDATE
+    `, [transactionId, actor.tenantId]);
+
+    const original = result.rows[0];
+
+    if (!original) {
+      throw new AppError(
+        404, "TRANSACTION_NOT_FOUND", "Transaction not found"
+      );
+    }
+
+    if (
+      !["transfer", "funding"].includes(original.type) ||
+      !["completed", "reversed"].includes(original.status)
+    ) {
+      throw new AppError(
+        409, "INVALID_REVERSAL", "Transaction cannot be reversed"
+      );
+    }
+
+    const previous = await client.query(`
+      SELECT * FROM transactions
+      WHERE original_transaction_id = $1
+        AND type IN ('reversal', 'refund')
+    `, [original.id]);
+
+    if (
+      previous.rowCount &&
+      (
+        previous.rows[0].actor_id !== actor.id ||
+        previous.rows[0].idempotency_key !== idempotencyKey ||
+        previous.rows[0].type !== type
+      )
+    ) {
+      throw new AppError(
+        409, "ALREADY_REVERSED", "Transaction already reversed"
+      );
+    }
+
+    const posting = await postTransaction(client, actor, {
+      sourceWalletId: original.destination_wallet_id,
+      destinationWalletId: original.source_wallet_id,
+      amountMinor: Number(original.amount_minor),
+      idempotencyKey,
+      originalTransactionId: original.id,
+      type
+    });
+
+    await client.query(`
+      UPDATE transactions SET status = 'reversed'
+      WHERE id = $1
+    `, [original.id]);
+
+    return posting;
+  });
+}
+
+FILE: services\api\src\modules\payment-operations.ts
+================================================================================
+import { Router } from "express";
+import { z } from "zod";
+
+import { pool } from "../config/db";
+
+import {
+  authenticate,
+  requireRoles,
+} from "../middleware/auth";
+
+import {
+  asyncHandler,
+} from "../utils/errors";
+
+
+export const paymentOperationsRouter = Router();
+
+
+const paginationSchema = z.object({
+
+  limit: z.coerce.number()
+    .int()
+    .min(1)
+    .max(100)
+    .default(20),
+
+  offset: z.coerce.number()
+    .int()
+    .min(0)
+    .max(100000)
+    .default(0),
+});
+
+
+paymentOperationsRouter.get(
+
+  "/notifications",
+
+  authenticate,
+
+  asyncHandler(async (req, res) => {
+
+    const pagination =
+      paginationSchema.parse(req.query);
+
+    const result = await pool.query(`
+      SELECT
+        id,
+        payment_intent_id,
+        channel,
+        event_type,
+        status,
+        created_at,
+        sent_at
+      FROM notification_events
+      WHERE tenant_id = $1
+        AND user_id = $2
+      ORDER BY created_at DESC, id
+      LIMIT $3 OFFSET $4
+    `, [
+      req.user!.tenantId,
+      req.user!.id,
+      pagination.limit,
+      pagination.offset,
+    ]);
+
+    res.json({
+      success: true,
+      data: result.rows,
+    });
+  })
+);
+
+
+paymentOperationsRouter.get(
+
+  "/operations/payment-reconciliation",
+
+  authenticate,
+
+  requireRoles(
+    "operations_analyst",
+    "finance_admin",
+    "platform_admin"
+  ),
+
+  asyncHandler(async (req, res) => {
+
+    const pagination =
+      paginationSchema.parse(req.query);
+
+    const result = await pool.query(`
+      SELECT
+        id,
+        status,
+        checked_count,
+        exception_count,
+        created_at
+      FROM reconciliation_runs
+      WHERE tenant_id = $1
+      ORDER BY created_at DESC, id
+      LIMIT $2 OFFSET $3
+    `, [
+      req.user!.tenantId,
+      pagination.limit,
+      pagination.offset,
+    ]);
+
+    res.json({
+      success: true,
+      data: result.rows,
+    });
+  })
+);
+
+
+paymentOperationsRouter.get(
+
+  "/operations/payment-reconciliation/:id/findings",
+
+  authenticate,
+
+  requireRoles(
+    "operations_analyst",
+    "finance_admin",
+    "platform_admin"
+  ),
+
+  asyncHandler(async (req, res) => {
+
+    const runId =
+      z.string().uuid().parse(req.params.id);
+
+    const pagination =
+      paginationSchema.parse(req.query);
+
+    const result = await pool.query(`
+      SELECT
+        f.id,
+        f.payment_intent_id,
+        f.finding_type,
+        f.expected_minor,
+        f.received_minor,
+        f.created_at
+      FROM reconciliation_findings f
+      JOIN reconciliation_runs r
+        ON r.id = f.run_id
+      WHERE r.tenant_id = $1
+        AND r.id = $2
+      ORDER BY f.created_at DESC, f.id
+      LIMIT $3 OFFSET $4
+    `, [
+      req.user!.tenantId,
+      runId,
+      pagination.limit,
+      pagination.offset,
+    ]);
+
+    res.json({
+      success: true,
+      data: result.rows,
+    });
+  })
+);
+
+
+paymentOperationsRouter.get(
+
+  "/operations/notification-summary",
+
+  authenticate,
+
+  requireRoles(
+    "operations_analyst",
+    "finance_admin",
+    "platform_admin"
+  ),
+
+  asyncHandler(async (req, res) => {
+
+    const result = await pool.query(`
+      SELECT
+        channel,
+        status,
+        COUNT(*)::integer AS count
+      FROM notification_events
+      WHERE tenant_id = $1
+      GROUP BY channel, status
+      ORDER BY channel, status
+    `, [req.user!.tenantId]);
+
+    res.json({
+      success: true,
+      data: result.rows,
+    });
+  })
+);
+
+FILE: services\api\src\modules\payments.ts
+================================================================================
+import { Router } from "express";
+import { rateLimit } from "express-rate-limit";
+import { z } from "zod";
+
+import { paymentConfig } from "../config/payment";
+
+import {
+  authenticate,
+  requireRoles,
+} from "../middleware/auth";
+
+import { asyncHandler } from "../utils/errors";
+
+import {
+  createPaymentIntent,
+  getPaymentIntent,
+  listPaymentIntents,
+} from "../services/payment-service";
+
+
+export const paymentsRouter = Router();
+
+
+const paymentSchema = z.object({
+  walletId: z.string().uuid(),
+
+  amountMinor:
+    z.number()
+      .int()
+      .positive()
+      .max(paymentConfig.PAYMENT_MAX_AMOUNT_MINOR),
+}).strict();
+
+
+const idempotencySchema =
+  z.string().trim().min(8).max(150);
+
+
+const paginationSchema = z.object({
+  limit:
+    z.coerce.number()
+      .int().min(1).max(100).default(20),
+
+  offset:
+    z.coerce.number()
+      .int().min(0).max(100000).default(0),
+});
+
+
+const paymentLimiter = rateLimit({
+  windowMs: 60000,
+  limit: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: req => req.user!.id,
+});
+
+
+paymentsRouter.post(
+  "/payments/intents",
+
+  authenticate,
+
+  requireRoles("customer"),
+
+  paymentLimiter,
+
+  asyncHandler(async (req, res) => {
+
+    const input = paymentSchema.parse(
+      req.body
+    );
+
+    const idempotencyKey =
+      idempotencySchema.parse(
+        req.get("Idempotency-Key")
+      );
+
+    const result = await createPaymentIntent(
+      req.user!,
+      {
+        ...input,
+        idempotencyKey,
+      }
+    );
+
+    res.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    res.status(
+      result.replayed ? 200 : 201
+    ).json({
+      success: true,
+      data: result,
+    });
+  })
+);
+
+
+paymentsRouter.get(
+  "/payments/intents",
+
+  authenticate,
+
+  requireRoles("customer"),
+
+  asyncHandler(async (req, res) => {
+
+    const pagination =
+      paginationSchema.parse(req.query);
+
+    const payments = await listPaymentIntents(
+      req.user!,
+      pagination.limit,
+      pagination.offset
+    );
+
+    res.json({
+      success: true,
+      data: payments,
+      pagination,
+    });
+  })
+);
+
+
+paymentsRouter.get(
+  "/payments/intents/:id",
+
+  authenticate,
+
+  requireRoles("customer"),
+
+  asyncHandler(async (req, res) => {
+
+    const paymentId =
+      z.string().uuid().parse(req.params.id);
+
+    const payment = await getPaymentIntent(
+      req.user!,
+      paymentId
+    );
+
+    res.json({
+      success: true,
+      data: payment,
+    });
+  })
+);
+
+FILE: services\api\src\modules\webhooks.ts
+================================================================================
+import express, { Router } from "express";
+
+import { z } from "zod";
+
+import { paymentConfig } from "../config/payment";
+import { getPaymentProvider } from "../providers";
+
+import {
+  AppError,
+  asyncHandler,
+} from "../utils/errors";
+
+import {
+  persistPaymentEvent,
+} from "../services/webhook-service";
+
+
+export const webhooksRouter = Router();
+
+
+webhooksRouter.post(
+  "/webhooks/:provider",
+
+  express.raw({
+    type: "application/json",
+    limit: "100kb",
+    inflate: false,
+  }),
+
+  asyncHandler(async (req, res) => {
+
+    const providerName = z.enum([
+      "mock",
+      "stripe",
+    ]).parse(req.params.provider);
+
+    if (
+      providerName !==
+      paymentConfig.PAYMENT_PROVIDER
+    ) {
+      throw new AppError(
+        404,
+        "PROVIDER_DISABLED",
+        "Payment provider is not enabled"
+      );
+    }
+
+    if (!Buffer.isBuffer(req.body)) {
+      throw new AppError(
+        400,
+        "INVALID_WEBHOOK_BODY",
+        "Raw JSON webhook body required"
+      );
+    }
+
+    const signature = req.get(
+      providerName === "stripe"
+        ? "Stripe-Signature"
+        : "X-FinCore-Signature"
+    );
+
+    if (!signature) {
+      throw new AppError(
+        400,
+        "INVALID_WEBHOOK_SIGNATURE",
+        "Webhook signature required"
+      );
+    }
+
+    const provider = getPaymentProvider(
+      providerName
+    );
+
+    const event = provider.verifyWebhook(
+      req.body,
+      signature
+    );
+
+    if (!event) {
+      res.status(200).json({
+        success: true,
+        data: {
+          ignored: true,
+        },
+      });
+
+      return;
+    }
+
+    const result = await persistPaymentEvent(
+      event
+    );
+
+    res.status(
+      result.duplicate ? 200 : 202
+    ).json({
+      success: true,
+      data: result,
+    });
+  })
+);

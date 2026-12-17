@@ -1,0 +1,9 @@
+
+services:
+  web:
+    environment:
+      APP_ORIGIN: https://quartered-justifier-alone.ngrok-free.dev
+
+  api:
+    environment:
+      APP_ORIGIN: https://quartered-justifier-alone.ngrok-free.dev

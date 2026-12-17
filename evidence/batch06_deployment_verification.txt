@@ -1,0 +1,11 @@
+FinCore HTTPS Demonstration 
+URL: https://quartered-justifier-alone.ngrok-free.dev 
+Deployment: Local Docker Compose with restricted ngrok HTTPS tunnel 
+Google OAuth access: PASS 
+FinCore login and MFA: PASS 
+Authenticated customer dashboard: PASS 
+Wallet balance: INR 5500.00 
+Active wallets: 2 
+Saved beneficiaries: 2 
+Environment: Simulation only 
+Limitation: Temporary HTTPS tunnel, not permanent cloud VM hosting 

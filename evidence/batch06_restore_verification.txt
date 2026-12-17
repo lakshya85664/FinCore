@@ -1,0 +1,10 @@
+ users | wallets | transactions | ledger_entries | knowledge_documents 
+-------+---------+--------------+----------------+---------------------
+   178 |     141 |          619 |           1238 |                   8
+(1 row)
+
+ unbalanced_transactions 
+-------------------------
+                       0
+(1 row)
+

@@ -1,0 +1,14 @@
+services\analytics\tests\test_ai_assistant.py:63:            "prompt_injection",
+services\analytics\tests\test_ai_assistant.py:67:            "prompt_injection",
+services\analytics\tests\test_ai_assistant.py:71:            "prompt_injection",
+services\analytics\tests\test_ai_assistant.py:366:async def test_provider_retry(
+services\analytics\tests\test_assistant_api.py:120:def test_injection_refused(
+services\analytics\tests\test_assistant_api.py:271:def test_provider_failure_fallback(
+services\analytics\tests\test_assistant_api.py:299:    assert data["status"] == "fallback"
+services\analytics\tests\test_assistant_api.py:300:    assert data["fallback_used"]
+services\analytics\tests\test_financial_agent.py:182:@pytest.mark.parametrize("budget", [1, 2])
+services\analytics\tests\test_financial_agent.py:183:def test_step_budget_exhausted(budget):
+services\analytics\tests\test_financial_agent.py:187:            max_steps=budget,
+services\analytics\tests\test_financial_agent.py:195:def test_valid_step_budget():
+services\analytics\tests\test_financial_agent.py:211:def test_invalid_step_budget():
+services\analytics\tests\test_knowledge.py:504:def test_batch_partial_failure(
