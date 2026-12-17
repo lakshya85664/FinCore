@@ -85,7 +85,7 @@ jobs:
 
           echo "Non-root runtime verified."
 
-      
+
       - name: Verify application runtime
         run: |
           set -o pipefail

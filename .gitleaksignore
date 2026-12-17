@@ -1,0 +1,8 @@
+
+# FinCore verified synthetic credential exclusions.
+
+# Historical environment template placeholder.
+18acadfb5bfb5429b709f1a47a74e0dd817e667e:.env.example:generic-api-key:100
+
+# Intentional synthetic credential used in AI output safety testing.
+b983418f83f5f4702d5f09b442bb91047ec65f87:services/analytics/tests/test_ai_assistant.py:generic-api-key:126
