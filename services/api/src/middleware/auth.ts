@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import { z } from "zod";
 
 import { env } from "../config/env";
 import { pool } from "../config/db";
@@ -20,6 +21,26 @@ declare global {
   }
 }
 
+const roleSchema = z.enum([
+  "customer",
+  "support_agent",
+  "operations_analyst",
+  "finance_admin",
+  "platform_admin"
+]);
+
+const tokenClaimsSchema = z.object({
+  id: z.string().uuid(),
+  sessionId: z.string().uuid(),
+  exp: z.number().int().positive()
+});
+
+const databaseUserSchema = z.object({
+  id: z.string().uuid(),
+  tenant_id: z.string().uuid(),
+  role: roleSchema
+});
+
 export async function authenticate(
   req: Request,
   _res: Response,
@@ -30,21 +51,40 @@ export async function authenticate(
 
     if (!header?.startsWith("Bearer ")) {
       throw new AppError(
-        401, "UNAUTHORIZED", "Authentication required"
+        401,
+        "UNAUTHORIZED",
+        "Authentication required"
       );
     }
 
-    let payload: AuthUser;
+    const token = header.slice(7);
+
+    if (!token || token.length > 4096) {
+      throw new AppError(
+        401,
+        "INVALID_TOKEN",
+        "Invalid or expired token"
+      );
+    }
+
+    let payload: z.infer<typeof tokenClaimsSchema>;
 
     try {
-      payload = jwt.verify(
-        header.slice(7),
+      const decoded = jwt.verify(
+        token,
         env.JWT_ACCESS_SECRET,
-        { algorithms: ["HS256"] }
-      ) as AuthUser;
+        {
+          algorithms: ["HS256"]
+        }
+      );
+
+      payload = tokenClaimsSchema.parse(decoded);
+
     } catch {
       throw new AppError(
-        401, "INVALID_TOKEN", "Invalid or expired token"
+        401,
+        "INVALID_TOKEN",
+        "Invalid or expired token"
       );
     }
 
@@ -57,24 +97,40 @@ export async function authenticate(
         AND s.revoked_at IS NULL
         AND s.expires_at > NOW()
         AND u.active = TRUE
-    `, [payload.sessionId, payload.id]);
+    `, [
+      payload.sessionId,
+      payload.id
+    ]);
 
     if (!result.rowCount) {
       throw new AppError(
-        401, "SESSION_REVOKED", "Session is no longer active"
+        401,
+        "SESSION_REVOKED",
+        "Session is no longer active"
       );
     }
 
-    const user = result.rows[0];
+    const parsed = databaseUserSchema.safeParse(
+      result.rows[0]
+    );
+
+    if (!parsed.success) {
+      throw new AppError(
+        403,
+        "INVALID_IDENTITY",
+        "Account identity is not authorized"
+      );
+    }
 
     req.user = {
-      id: user.id,
-      tenantId: user.tenant_id,
-      role: user.role,
+      id: parsed.data.id,
+      tenantId: parsed.data.tenant_id,
+      role: parsed.data.role,
       sessionId: payload.sessionId
     };
 
     next();
+
   } catch (error) {
     next(error);
   }
@@ -86,10 +142,23 @@ export function requireRoles(...roles: string[]) {
     _res: Response,
     next: NextFunction
   ) => {
-    if (!req.user || !roles.includes(req.user.role)) {
+    if (!req.user) {
       next(new AppError(
-        403, "FORBIDDEN", "Insufficient permissions"
+        401,
+        "UNAUTHORIZED",
+        "Authentication required"
       ));
+
+      return;
+    }
+
+    if (!roles.includes(req.user.role)) {
+      next(new AppError(
+        403,
+        "FORBIDDEN",
+        "Insufficient permissions"
+      ));
+
       return;
     }
 
