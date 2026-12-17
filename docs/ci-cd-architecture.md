@@ -211,3 +211,55 @@ the final deployment stage.
   immutable commit SHA references.
 - Production deployment and release signing remain
   pending.
+
+
+## 14. Repository Secret Scan and Finding Resolution
+
+### Initial scan
+
+Gitleaks v8.24.3 scanned nine Git commits and
+approximately 1.66 MB of repository history.
+
+Two generic-api-key findings were reported.
+
+### Finding classification
+
+| Finding | Classification |
+|---|---|
+| Historical .env.example configuration | Synthetic placeholder |
+| AI assistant unsafe-output test | Intentional synthetic credential |
+
+The AI assistant test fixture intentionally contains
+a fabricated API key to verify credential leakage
+prevention.
+
+### Corrective action
+
+A .gitleaksignore file was introduced containing
+only the exact fingerprints of the verified
+historical false positives.
+
+No complete file, directory or detection rule
+was excluded from secret scanning.
+
+The GitHub security workflow explicitly loads
+the fingerprint exclusion file.
+
+### Final verification
+
+The repository history was scanned again.
+
+- Initial findings: 2
+- Verified synthetic exclusions: 2
+- Remaining findings: 0
+- Final result: PASS
+
+Evidence:
+
+evidence/batch05_ci_secret_scan.txt
+
+Secret scanning remains enabled for future
+repository changes.
+
+A passing scan does not guarantee the absence
+of every possible credential or sensitive value.
